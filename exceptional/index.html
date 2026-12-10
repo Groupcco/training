@@ -313,7 +313,7 @@ function course(x){ $('#ttl').textContent='Training'; const K=C[x.c]; const sk='
 
 async function boot(){ try{ C=await (await fetch('courses.json',{cache:'no-cache'})).json() }catch(e){ C={} } go('home') }
 async function start(){ const h=new URLSearchParams(location.hash.slice(1)); const enc=h.get('e'); if(enc){ signIn(enc); return } P=null;
-  if(!P){ document.querySelector('.app').innerHTML=''; const e=el('div','err'); e.appendChild(el('b',null,'This link is not complete.')); e.appendChild(el('div',null,'Open the full link from your email, or ask your supervisor to send it again.')); document.querySelector('.app').appendChild(e); return }
+  if(!P){ document.querySelector('.app').innerHTML=''; document.querySelector('.app').style.display='block'; const e=el('div','err'); e.appendChild(el('b',null,'This link is not complete.')); e.appendChild(el('div',null,'Open the full link from your email, or ask your supervisor to send it again.')); document.querySelector('.app').appendChild(e); return }
   await boot() }
 start();
 })();
