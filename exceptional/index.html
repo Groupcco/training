@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Learning Hub · Exceptional Abilities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14233f;--navy2:#1d3156;--ink:#1d2433;--muted:#5d6678;--line:#e6e9f0;--bg:#f7f5f0;--card:#fff;
+ --blue:#1a9ad6;--blue-d:#0b6fa0;--blue-s:#e4f3fb;--green:#4caf3f;--ok:#2f7a2f;--ok-s:#e6f4e3;--red:#e5545c;--bad:#b3261e;--bad-s:#fdecea;--yellow:#f5c400;--yel-s:#fff6d6;--orange:#f08a3c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,a{font:inherit}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh;background:linear-gradient(to right,var(--navy) 232px,var(--bg) 232px)}
+.card .row{justify-content:space-between}
+.side{background:var(--navy);color:#cfd8ea;padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{background:#fff;border-radius:14px;padding:10px;display:flex;justify-content:center;margin-bottom:14px}
+.brand img{height:54px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#cfd8ea;padding:11px 12px;border-radius:12px;cursor:pointer;font-weight:700;text-align:left;font-size:.98rem}
+.nav svg{width:20px;height:20px;flex:none}
+.nav:hover{background:var(--navy2);color:#fff}
+.nav.on{background:var(--yellow);color:var(--navy)}
+.nav .cnt{margin-left:auto;background:var(--red);color:#fff;border-radius:99px;font-size:.72rem;padding:1px 8px}
+.side .foot{margin-top:auto;font-size:.8rem;color:#8e9ab3;padding:0 6px}
+main{min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 32px 6px}
+.top h1{margin:0;font-size:1.75rem;font-weight:900;letter-spacing:-.01em}
+.who{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--muted)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
+#view{padding:10px 32px 40px;max-width:1180px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:linear-gradient(120deg,#fff 0%,#fff 55%,var(--yel-s) 100%);border:1px solid var(--line);border-radius:22px;padding:24px 28px;position:relative;overflow:hidden}
+.hero h2{margin:0 0 6px;font-size:1.6rem;font-weight:900}
+.hero h2 em{font-style:normal;color:var(--orange)}
+.hero p{margin:0 0 14px;color:var(--muted);max-width:560px}
+.ring{width:120px;height:120px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem;font-weight:900}
+.ring small{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:.7rem;color:var(--muted);font-weight:700}
+.next{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;margin-top:4px}
+.next .lbl{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);font-weight:900}
+.next b{display:block;font-size:1.05rem}
+.next .sp{flex:1;min-width:180px}
+h3.sec{font-size:1.2rem;font-weight:900;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+h3.sec span{font-size:.8rem;font-weight:800;color:var(--muted);background:#ece8df;border-radius:99px;padding:2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tile{background:var(--card);border:2px solid #f6e3a8;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;transition:transform .12s,box-shadow .12s;position:relative;color:inherit}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,35,63,.08)}
+.tile .art{height:118px;border-radius:12px;background:var(--blue-s);display:grid;place-items:center;overflow:hidden}
+.tile .art svg{height:100%;width:auto}
+.tile h4{margin:2px 0 0;font-size:1.08rem;font-weight:900}
+.tile p{margin:0;color:var(--muted);font-size:.9rem}
+.tile .tag{position:absolute;top:22px;right:22px}
+.tile.locked{opacity:.62;cursor:default}
+.tile.locked:hover{transform:none;box-shadow:none}
+.bar{height:8px;background:#eef0f4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.pill{font-size:.75rem;font-weight:900;border-radius:99px;padding:3px 10px;white-space:nowrap;display:inline-block}
+.pill.late{background:var(--bad);color:#fff}.pill.soon{background:var(--yel-s);color:#6b5400;border:1px solid #ecd36a}.pill.done{background:var(--ok-s);color:var(--ok)}.pill.sent{background:var(--blue-s);color:var(--blue-d)}.pill.office{background:#eef0f4;color:var(--muted)}.pill.lock{background:#eef0f4;color:var(--muted)}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ccard .cover{height:132px;background:var(--blue-s);position:relative;display:grid;place-items:center;overflow:hidden}
+.ccard .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ccard .cover .pill{position:absolute;top:10px;left:10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.ccard .cover .src{font-weight:900;font-size:1.05rem;color:var(--navy);text-align:center;padding:10px}
+.ccard .cover .src small{display:block;font-weight:700;color:var(--muted);font-size:.78rem}
+.ccard .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ccard h4{margin:0;font-size:1.02rem;font-weight:900;line-height:1.3}
+.ccard .meta{color:var(--muted);font-size:.85rem}
+.ccard .acts{margin-top:auto}
+.ccard.late{border:2px solid var(--red)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font-weight:800;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--orange);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.blue{background:var(--blue)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid #cdd3de}
+.btn.light{background:#fff;color:var(--navy)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chip{border:1.5px solid #d9d4c7;background:#fff;border-radius:99px;padding:6px 14px;font-weight:800;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.step .num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--blue)}
+.step.done .num{background:var(--green)}.step.lock .num{background:#b9c0cc}
+.step h4{margin:8px 0 4px;font-size:1.12rem;font-weight:900}
+.fitem{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;padding:10px 0;border-top:1px dashed var(--line)}
+.fitem:first-of-type{border-top:0}
+.fitem .t{font-weight:800}
+.fitem .w{color:var(--muted);font-size:.88rem}
+.fitem .acts{margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.note{background:var(--yel-s);border:1px solid #ecd36a;border-radius:14px;padding:12px 14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.steps span{padding:6px 12px;border-radius:99px;background:#ece8df;color:var(--muted);font-size:.85rem;font-weight:800}
+.steps span.on{background:var(--navy);color:#fff}.steps span.done{background:var(--ok-s);color:var(--ok)}
+.slide{width:100%;border-radius:14px;border:1px solid var(--line);background:#eef2f7;display:block;min-height:200px}
+.att{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;background:#fff}
+.att input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+.q p{margin:0 0 8px;font-weight:800}
+.q label{display:flex;gap:10px;align-items:center;min-height:40px;padding:4px 8px;border-radius:8px;cursor:pointer}
+.q label:hover{background:#f4f6fa}.q input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+.q.right{border-color:var(--ok);background:#f2faf1}.q.wrong{border-color:var(--bad);background:#fdf1f0}
+.why{font-size:.9rem;margin-top:6px}
+.score{font-size:1.05rem;font-weight:900;padding:10px 14px;border-radius:12px;margin:10px 0}.score.ok{background:var(--ok-s);color:var(--ok)}.score.bad{background:var(--bad-s);color:var(--bad)}
+.err{background:var(--bad-s);border:1px solid var(--bad);color:var(--bad);border-radius:14px;padding:16px;margin:30px}
+@media (max-width:820px){
+ .app{grid-template-columns:1fr;background:var(--bg)}
+ .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;gap:2px}
+ .brand,.side .foot{display:none}
+ .nav{flex-direction:column;gap:2px;font-size:.72rem;padding:6px 4px;width:auto;flex:1;align-items:center;text-align:center;position:relative}
+ .nav .cnt{position:absolute;top:2px;right:18%;margin:0}
+ .top{padding:16px 16px 4px}.top h1{font-size:1.35rem}
+ .who span{display:none}
+ #view{padding:8px 16px 96px}
+ .hero{grid-template-columns:1fr;padding:18px}
+ .ring{width:96px;height:96px}
+ .hero h2{font-size:1.3rem}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .tile .art{height:84px}
+}
+@media (max-width:420px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side"><div class="brand"><img src="logo.jpg" alt="Exceptional Abilities"></div><div id="nav" style="display:contents"></div><div class="foot">Exceptional Abilities<br>Staff learning hub</div></aside>
+  <main><div class="top"><h1 id="ttl">Learning hub</h1><div class="who" id="who"></div></div><div id="view"></div></main>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e };
+const fD=d=>{ try{ return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) }catch(e){ return d } };
+const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') };
+const store={ get(k,def){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):def }catch(e){ return def } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} } };
+const svg=s=>{ const d=document.createElement('div'); d.innerHTML=s.trim(); return d.firstChild };
+let P=null, C=null, timer=null, view='home', filt='todo';
+
+/* Original artwork in the Exceptional colors. */
+const ART={
+ apply:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="160" cy="30" r="18" fill="#f5c400" opacity=".35"/><rect x="62" y="14" width="76" height="96" rx="8" fill="#fff" stroke="#14233f" stroke-width="2.5"/><rect x="84" y="8" width="32" height="12" rx="4" fill="#1a9ad6"/><g stroke="#cdd3de" stroke-width="4" stroke-linecap="round"><line x1="76" y1="40" x2="124" y2="40"/><line x1="76" y1="56" x2="118" y2="56"/><line x1="76" y1="72" x2="122" y2="72"/></g><path d="M78 90l8 8 16-18" fill="none" stroke="#4caf3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="128" y="58" width="10" height="46" rx="3" transform="rotate(28 133 81)" fill="#f08a3c"/></svg>',
+ review:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="28" r="14" fill="#e5545c" opacity=".25"/><rect x="40" y="26" width="92" height="76" rx="10" fill="#fff" stroke="#14233f" stroke-width="2.5"/><g stroke="#cdd3de" stroke-width="4" stroke-linecap="round"><line x1="54" y1="46" x2="112" y2="46"/><line x1="54" y1="62" x2="100" y2="62"/><line x1="54" y1="78" x2="106" y2="78"/></g><circle cx="132" cy="70" r="24" fill="#e4f3fb" stroke="#1a9ad6" stroke-width="6"/><line x1="149" y1="88" x2="168" y2="107" stroke="#14233f" stroke-width="9" stroke-linecap="round"/><path d="M121 70l8 8 14-15" fill="none" stroke="#4caf3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ hire:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="165" cy="92" r="16" fill="#4caf3f" opacity=".25"/><path d="M40 36h40l10 10h70v58H40z" fill="#f5c400"/><path d="M40 48h120v56H40z" fill="#ffd84d"/><rect x="60" y="22" width="80" height="64" rx="6" fill="#fff" stroke="#14233f" stroke-width="2.5"/><g stroke="#cdd3de" stroke-width="4" stroke-linecap="round"><line x1="72" y1="38" x2="126" y2="38"/><line x1="72" y1="52" x2="114" y2="52"/></g><path d="M74 72c8-10 12 8 20-2s10 4 18-4" fill="none" stroke="#1a9ad6" stroke-width="3.5" stroke-linecap="round"/></svg>',
+ train:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="36" cy="30" r="16" fill="#1a9ad6" opacity=".2"/><rect x="42" y="22" width="116" height="72" rx="8" fill="#14233f"/><rect x="50" y="30" width="100" height="56" rx="4" fill="#e4f3fb"/><path d="M92 44v28l24-14z" fill="#f08a3c"/><path d="M30 98h140l-10 10H40z" fill="#cdd3de"/><rect x="152" y="12" width="26" height="26" rx="13" fill="#4caf3f"/><path d="M158 25l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ help:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="24" width="88" height="50" rx="14" fill="#1a9ad6"/><path d="M52 74l-6 16 20-16z" fill="#1a9ad6"/><g fill="#fff"><circle cx="60" cy="49" r="5"/><circle cx="78" cy="49" r="5"/><circle cx="96" cy="49" r="5"/></g><rect x="92" y="56" width="76" height="42" rx="14" fill="#f5c400"/><path d="M150 98l6 12-18-12z" fill="#f5c400"/><text x="130" y="84" font-family="Nunito,Arial" font-weight="900" font-size="22" fill="#14233f" text-anchor="middle">?</text></svg>'};
+const IC={home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+ steps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+ train:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 3 9 3 12 0v-5"/></svg>',
+ help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>'};
+
+/* The personal link: #p=<base64url of deflate-raw JSON> made by the tracker. */
+async function readPayload(){ const h=new URLSearchParams(location.hash.slice(1)); const raw=h.get('p')||new URLSearchParams(location.search).get('p'); if(!raw) return null;
+  const b=atob(raw.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((raw.length+3)%4)); const u=Uint8Array.from(b,c=>c.charCodeAt(0));
+  if(u[0]===123) return JSON.parse(new TextDecoder().decode(u));
+  const ds=new DecompressionStream('deflate-raw'); const s=new Blob([u]).stream().pipeThrough(ds); return JSON.parse(await new Response(s).text()) }
+function sentKey(){ return 'ea-sent-'+P.c }
+function sent(){ return store.get(sentKey(),{}) }
+function markSent(k){ const s=sent(); s[k]=today(); store.set(sentKey(),s) }
+function formUrl(vals){ const f=P.f||{}; if(!f.u) return ''; const a=f.a||{}; const q=new URLSearchParams(); Object.entries(vals).forEach(([k,v])=>{ if(v!=null&&v!==''&&a[k]) q.set(a[k],String(v)) }); return f.u+(f.u.includes('?')?'&':'?')+q.toString() }
+function zDate(iso){ const f=(P.f&&P.f.df)||'dd-MMM-yyyy'; const d=new Date(iso+'T12:00:00'); const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return f.replace('yyyy',d.getFullYear()).replace('MMM',M[d.getMonth()]).replace('MM',String(d.getMonth()+1).padStart(2,'0')).replace('dd',String(d.getDate()).padStart(2,'0')) }
+
+/* ---------- data helpers ---------- */
+const ST=()=>P.st||3;
+function forms(){ const S=sent(); return (P.F||[]).map(f=>Object.assign({},f,{sent:f.k&&S['f:'+f.k]})) }
+function items(){ const S=sent(); return (P.i||[]).map(x=>Object.assign({},x,{sent:S[x.k]})) }
+const fState=f=>f.s==='d'?'done':f.sent?'sent':f.s==='w'?'sent':f.s==='o'?'office':'soon';
+const tState=x=>x.s==='d'?'done':x.sent?'sent':x.s==='l'?'late':'soon';
+function counts(){ const F=forms().filter(f=>f.g<=ST()&&f.s!=='o'); const I=items(); const tot=F.length+I.length; const done=F.filter(f=>f.s==='d').length+I.filter(x=>x.s==='d').length; return {tot,done,late:I.filter(x=>tState(x)==='late').length} }
+function nextUp(){ const F=forms().filter(f=>f.g<=ST()); const f=F.find(f=>f.s==='n'&&!f.sent)||F.find(f=>f.s==='w'&&!f.sent); if(f) return {t:f.t,sub:f.w||'',act:()=>go('steps'),lab:'Open my steps'};
+  const I=items().filter(x=>x.s!=='d'&&!x.sent&&x.ty!=='p').sort((a,b)=>(a.s==='l'?0:1)-(b.s==='l'?0:1)||String(a.due||'9').localeCompare(String(b.due||'9'))); const x=I[0]; if(!x) return null;
+  return {t:x.t,sub:(x.s==='l'?'Past due':x.due?'Due '+fD(x.due):'')+(x.h?' · about '+x.h+(x.h==1?' hour':' hours'):''),act:()=>x.ty==='c'?course(x):upload(x),lab:x.ty==='c'?'▶ Start':'Open',late:x.s==='l',x} }
+
+/* ---------- shell ---------- */
+function shell(){ const nav=$('#nav'); nav.textContent=''; const c=counts();
+  [['home','Home'],['steps','My steps'],['train','Trainings'],['help','Help']].forEach(([k,t])=>{ const b=el('button','nav'+(view===k?' on':'')); b.type='button'; b.appendChild(svg(IC[k])); b.appendChild(el('span',null,t)); if(k==='train'&&c.late) b.appendChild(el('span','cnt',String(c.late))); b.onclick=()=>go(k); nav.appendChild(b) });
+  const first=(P.n||'').split(' ')[0]; $('#who').textContent=''; $('#who').appendChild(el('span',null,P.n)); $('#who').appendChild(el('div','av',(first[0]||'?').toUpperCase()+((P.n||'').split(' ').slice(-1)[0]||'')[0].toUpperCase())) }
+function go(v){ clearInterval(timer); view=v; shell(); const V=$('#view'); V.textContent=''; window.scrollTo(0,0); ({home,steps,train:trainings,help})[v](V) }
+
+/* ---------- home ---------- */
+function home(V){ $('#ttl').textContent='Learning hub'; const first=(P.n||'').split(' ')[0]; const c=counts(); const pct=c.tot?Math.round(100*c.done/c.tot):0;
+  const h=el('div','hero'); const L=el('div'); const h2=el('h2'); h2.append('Welcome, ',Object.assign(el('em'),{textContent:first}),'!'); L.appendChild(h2);
+  L.appendChild(el('p',null,ST()<3?'Here is your next step, and your trainings are open any time. You can start them while we review your application.':'Your paperwork and trainings are all here. Work from the top down; past-due items come first.'));
+  const n=nextUp(); if(n){ const nx=el('div','next'); const sp=el('div','sp'); sp.appendChild(el('div','lbl','Next up')); sp.appendChild(el('b',null,n.t)); if(n.sub) sp.appendChild(el('div',null,n.sub)); const b=el('button','btn'+(n.late?'':' light'),n.lab); b.type='button'; b.onclick=n.act; nx.append(sp,b); L.appendChild(nx) }
+  h.appendChild(L); const R=el('div','ring'); R.appendChild(svg('<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#ece8df" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#4caf3f" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(pct*0.974).toFixed(1)+' 100"/></svg>')); R.appendChild(el('b',null,pct+'%')); R.appendChild(el('small',null,c.done+' of '+c.tot+' done')); h.appendChild(R); V.appendChild(h);
+  V.appendChild(Object.assign(el('h3','sec'),{textContent:'Your journey'}));
+  const g=el('div','grid'); const F=forms();
+  const tile=(art,title,sub,stage,onclick)=>{ const locked=stage&&stage>ST(); const t=el('button','tile'+(locked?' locked':'')); t.type='button'; const a=el('div','art'); a.appendChild(svg(ART[art])); t.appendChild(a); t.appendChild(el('h4',null,title)); t.appendChild(el('p',null,sub));
+    let tag; if(locked) tag=el('span','pill lock','🔒 Locked'); else if(stage){ const L=F.filter(f=>f.g===stage&&f.s!=='o'); const d=L.filter(f=>f.s==='d').length; tag=el('span','pill '+(L.length&&d===L.length?'done':'soon'),L.length?(d===L.length?'✓ Done':d+' of '+L.length):'Office'); } if(tag){ tag.classList.add('tag'); t.appendChild(tag) }
+    if(!locked) t.onclick=onclick; return t };
+  if(P.F){ if(ST()>=1) g.appendChild(tile('apply','1 · Apply','Application or resume, Form 2912, background check form and ID copies.',1,()=>go('steps')));
+    if(ST()>=2) g.appendChild(tile('review','2 · Review and offer','Background check, your conditional offer to sign, and the drug screen at our office.',2,()=>go('steps')));
+    if(ST()>=3) g.appendChild(tile('hire','3 · Hire paperwork','One e-sign packet, the notarized Form 2985, and a few uploads.',3,()=>go('steps'))) }
+  const I=items(); const tt=tile('train','Trainings',I.filter(x=>x.s==='d').length+' of '+I.length+' on file'+(c.late?' · '+c.late+' past due':''),0,()=>go('train')); if(c.late){ const tg=el('span','pill late tag',c.late+' past due'); tt.appendChild(tg) } g.appendChild(tt);
+  g.appendChild(tile('help','Help','How uploads work, who to call, and what happens to your certificates.',0,()=>go('help')));
+  V.appendChild(g) }
+
+/* ---------- my steps ---------- */
+function steps(V){ $('#ttl').textContent='My steps'; const F=forms();
+  if(!P.F){ V.appendChild(el('div','card','Your paperwork is handled with the office. Your trainings are under Trainings.')); return }
+  [[1,'Apply','Send in your application and forms.'],[2,'Review and offer','The office reviews and runs your background check. Then you sign your conditional offer.'],[3,'Hire paperwork','Sign your hire packet, get Form 2985 notarized and upload a few documents.']].forEach(([g,t,sub])=>{ if(g>ST()) return; const L=F.filter(f=>f.g===g); const locked=false; const done=L.length&&L.filter(f=>f.s!=='o').every(f=>f.s==='d');
+    const s=el('div','step'+(locked?' lock':done?' done':'')); s.appendChild(el('div','num',done?'✓':String(g))); const b=el('div'); b.appendChild(el('h4',null,t)); b.appendChild(el('div','hint',locked?'🔒 '+(g===2?'Opens after you finish step 1.':'Opens as soon as you sign your conditional offer.'):sub)); s.appendChild(b);
+    if(!locked) L.forEach(f=>{ const st=fState(f); const r=el('div','fitem'); const l=el('div'); l.style.flex='1 1 260px'; l.appendChild(el('div','t',f.t)); if(st!=='done'&&f.w) l.appendChild(el('div','w',f.w));
+      const a=el('div','acts'); if(st!=='done'){ if(f.l){ const o=el('a','btn ghost','↗ '+(f.lt||'Open')); o.href=f.l; o.target='_blank'; o.rel='noopener'; a.appendChild(o) } if(f.up&&f.k){ const u=el('button','btn','⬆ Upload'+(/resume/i.test(f.t)?' resume':'')); u.type='button'; u.onclick=()=>upload({k:f.k,t:f.t,form:true}); a.appendChild(u) } } if(a.childNodes.length) l.appendChild(a);
+      r.appendChild(l); r.appendChild(el('span','pill '+(st==='office'?'office':st),st==='done'?'✓ Done':f.sent?'Sent '+fD(f.sent):f.s==='w'?'Check your email':st==='office'?'Office step':'To do')); b.appendChild(r) });
+    V.appendChild(s) }) }
+
+/* ---------- trainings ---------- */
+function hostLabel(u){ try{ const h=new URL(u).hostname; return /hhs\.texas/.test(h)?'Texas HHS Learning Portal':/connecteam/.test(h)?'Connecteam':/tamu|agrilife/.test(h)?'Texas A&M AgriLife':/4kids4families/.test(h)?'4Kids4Families':/learnworlds|txspc/.test(h)?'Texas Suicide Prevention':h.replace(/^www\./,'') }catch(e){ return 'Online' } }
+function trainings(V){ $('#ttl').textContent='Trainings';
+  const I=items(); const late=I.filter(x=>tState(x)==='late'), todo=I.filter(x=>tState(x)==='soon').sort((a,b)=>String(a.due||'9').localeCompare(String(b.due||'9'))), wait=I.filter(x=>tState(x)==='sent'), done=I.filter(x=>x.s==='d');
+  if(filt==='todo'&&!late.length&&!todo.length) filt=wait.length?'sent':'done';
+  const ch=el('div','chips'); [['todo','To do',late.length+todo.length],['sent','Sent',wait.length],['done','On file',done.length]].forEach(([k,t,n])=>{ const b=el('button','chip'+(filt===k?' on':''),t+' ('+n+')'); b.type='button'; b.onclick=()=>{ filt=k; go('train') }; ch.appendChild(b) }); V.appendChild(ch);
+  const show=(title,L)=>{ if(!L.length) return; if(title) V.appendChild(Object.assign(el('h3','sec'),{textContent:title})); const g=el('div','grid'); L.forEach(x=>g.appendChild(ccard(x))); V.appendChild(g) };
+  if(filt==='todo'){ if(late.length) show('Past due',late); show(late.length?'Coming up':'',todo); if(!late.length&&!todo.length) V.appendChild(el('div','card','You are all caught up. Thank you!')) }
+  if(filt==='sent'){ V.appendChild(el('div','hint','Sent to the office. Your file is updated once it is received, and your certificate is emailed to you and to Extended Reach.')); show('',wait) }
+  if(filt==='done') show('',done) }
+function ccard(x){ const st=tState(x); const c=el('div','ccard'+(st==='late'?' late':'')); const cv=el('div','cover');
+  const K=x.ty==='c'&&C[x.c]; if(K){ const im=el('img'); im.alt=''; im.loading='lazy'; im.src='slides/'+K.pdf+'/s-01.jpg'; cv.appendChild(im) } else { cv.style.background=x.ty==='l'?'#eef6ea':'#fff4e8'; const s=el('div','src'); s.append(x.ty==='l'?'🌐':'🏫'); s.appendChild(el('div',null,x.ty==='l'?hostLabel(x.l||''):'At the office')); s.appendChild(el('small',null,x.ty==='l'?'online training':'with your supervisor')); cv.appendChild(s) }
+  cv.appendChild(el('span','pill '+st,st==='done'?'✓ On file':st==='sent'?'Sent '+fD(x.sent):st==='late'?'PAST DUE'+(x.due?' · '+fD(x.due):''):x.due?'Due '+fD(x.due):'To do')); c.appendChild(cv);
+  const b=el('div','body'); b.appendChild(el('h4',null,x.t)); const m=[]; if(x.h) m.push('about '+x.h+(x.h==1?' hour':' hours')); m.push(x.ty==='c'?'built-in · slides and quiz':x.ty==='l'?'online · upload your certificate':'in person'); b.appendChild(el('div','meta',m.join(' · ')));
+  if(st!=='done'){ const a=el('div','acts');
+    if(K){ const bt=el('button','btn',x.sent?'Take it again':'▶ Start'); bt.type='button'; bt.onclick=()=>course(x); a.appendChild(bt) }
+    else if(x.ty==='l'){ if(x.l){ const o=el('a','btn ghost','↗ Open'); o.href=x.l; o.target='_blank'; o.rel='noopener'; a.appendChild(o) } const u=el('button','btn blue','⬆ Upload'); u.type='button'; u.onclick=()=>upload(x); a.appendChild(u) }
+    else b.appendChild(el('div','meta',x.w||'Your supervisor will schedule this with you.'));
+    if(a.childNodes.length) b.appendChild(a) }
+  c.appendChild(b); return c }
+
+/* ---------- help ---------- */
+function help(V){ $('#ttl').textContent='Help'; const c=el('div','card'); const add=(h,p)=>{ c.appendChild(el('h4',null,h)); c.appendChild(el('p',null,p)) };
+  add('Built-in trainings','Press Start. View every slide in order, confirm you reviewed them, then take the quiz. When you pass, press Send my result and submit the short form that opens. The office issues your certificate and emails it to you and to Extended Reach.');
+  add('Online trainings','Press Open, finish the training on that website and download your certificate. Then press Upload, attach the certificate and submit.');
+  add('E-sign forms','Forms to sign come from Zoho Sign by email. Open the email, fill in every box and sign.');
+  add('Office steps','SAMA, CPR/First Aid, the drug screen and the I-9 are done at our office. We will call you to set a time.');
+  add('This page','This page is only for '+P.n+'. Please do not share the link. It shows your list as of '+fD(P.d||today())+'; the office sends you a new link when steps change.');
+  c.querySelectorAll('h4').forEach(h=>h.style.margin='12px 0 2px'); V.appendChild(c) }
+
+/* ---------- upload ---------- */
+function upload(x){ clearInterval(timer); $('#ttl').textContent='Upload'; const url=formUrl({code:P.c,name:P.n,training:x.t,kind:'upload;'+x.k,completed:zDate(today())}); const what=x.form?'document':'certificate'; const V=$('#view'); V.textContent=''; window.scrollTo(0,0);
+  if(!url){ V.appendChild(el('div','card','The upload form is not set up yet. Email your '+what+' to your supervisor.')); return }
+  const c=el('div','card'); c.appendChild(el('h3',null,x.t)); const ol=el('ol'); ['Press Open the upload form. It opens in a new tab with your name and '+(x.form?'the document':'the training')+' filled in.',x.form?'Set the date (for insurance, the policy expiration date).':'Set the date you finished the training.','Attach your '+what+' (PDF or a clear photo) and press Submit.','Come back to this tab and press I submitted it.'].forEach(s=>ol.appendChild(el('li',null,s))); c.appendChild(ol);
+  const r=el('div','row'); const bk=el('button','btn ghost','◀ Back'); bk.type='button'; bk.onclick=()=>go(x.form?'steps':'train'); const op=el('a','btn blue','⬆ Open the upload form'); op.href=url; op.target='_blank'; op.rel='noopener'; const dn=el('button','btn ghost','✓ I submitted it'); dn.type='button'; dn.onclick=()=>{ markSent((x.form?'f:':'')+x.k); go(x.form?'steps':'train') }; r.append(bk,op,dn); c.appendChild(r); V.appendChild(c) }
+
+/* ---------- built-in course ---------- */
+function course(x){ $('#ttl').textContent='Training'; const K=C[x.c]; const sk='ea-crs-'+P.c+'-'+x.c; let st=store.get(sk,null)||{step:0,max:-1,cur:0,att:{},ans:{},tries:0};
+  const save=()=>store.set(sk,st); const N=['Slides','Attest','Quiz','Send'];
+  function draw(){ clearInterval(timer); const V=$('#view'); V.textContent=''; const steps=el('div','steps'); N.forEach((n,i)=>steps.appendChild(el('span',i===st.step?'on':i<st.step?'done':'',(i<st.step?'✓ ':'')+n)));
+    const head=el('div','card'); head.appendChild(el('h2',null,K.t)); head.style.marginBottom='0'; head.appendChild(el('div','hint',(K.hrs?'About '+K.hrs+(K.hrs==1?' hour':' hours')+' · ':'')+K.n+' slides · '+K.quiz.length+'-question quiz')); V.appendChild(head); V.appendChild(steps);
+    const c=el('div','card'); V.appendChild(c);
+    const back=el('button','btn ghost','◀ Trainings'); back.type='button'; back.onclick=()=>go('train');
+    if(st.step===0){ const n=K.n; c.appendChild(el('div','hint','Slide '+(st.cur+1)+' of '+n)); const bar=el('div','bar'); const bi=el('i'); bi.style.width=((Math.max(st.max,st.cur-1)+1)/n*100)+'%'; bar.appendChild(bi); c.appendChild(bar);
+      const im=el('img','slide'); im.alt='Slide '+(st.cur+1); im.src='slides/'+K.pdf+'/s-'+String(st.cur+1).padStart(2,'0')+'.jpg'; c.appendChild(im);
+      if(st.cur+1<n){ const pre=new Image(); pre.src='slides/'+K.pdf+'/s-'+String(st.cur+2).padStart(2,'0')+'.jpg' }
+      const r=el('div','row'); const bk=el('button','btn ghost','◀ Back'); bk.type='button'; bk.disabled=st.cur===0; bk.onclick=()=>{ st.cur--; save(); draw() };
+      const last=st.cur===n-1; const nx=el('button','btn',last?'Finish slides ✓':'Next ▶'); nx.type='button'; const h=el('span','hint'); r.append(bk,h,nx); c.appendChild(r); const r2=el('div','row'); r2.appendChild(back); c.appendChild(r2);
+      const until=st.cur>st.max?Date.now()+(K.minSec||5)*1000:0; const tick=()=>{ const left=Math.ceil((until-Date.now())/1000); nx.disabled=left>0; h.textContent=left>0?'Read this slide. Next unlocks in '+left+' s':'Slides go in order.' }; tick(); timer=setInterval(tick,300);
+      nx.onclick=()=>{ if(nx.disabled) return; st.max=Math.max(st.max,st.cur); if(last) st.step=1; else st.cur++; save(); draw(); window.scrollTo(0,0) } }
+    if(st.step===1){ c.appendChild(el('h2',null,'Attest')); const A=[['rev','I viewed every slide of the '+K.t+' training.'],['und','I understand the material and how it applies to my job.'],['own','I will take the quiz myself, without help.']];
+      const go=el('button','btn','Start the quiz ▶'); go.type='button';
+      A.forEach(([k,tx])=>{ const l=el('label','att'); const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!st.att[k]; cb.onchange=()=>{ st.att[k]=cb.checked; save(); go.disabled=!A.every(a=>st.att[a[0]]) }; l.append(cb,el('span',null,tx)); c.appendChild(l) });
+      go.disabled=!A.every(a=>st.att[a[0]]); go.onclick=()=>{ st.step=2; save(); draw(); window.scrollTo(0,0) };
+      const r=el('div','row'); const bk=el('button','btn ghost','◀ Review slides'); bk.type='button'; bk.onclick=()=>{ st.step=0; st.cur=0; save(); draw() }; r.append(bk,go); c.appendChild(r) }
+    if(st.step===2){ c.appendChild(el('h2',null,'Knowledge check')); c.appendChild(el('div','hint','Answer all '+K.quiz.length+' questions. You need '+K.pass+' correct to pass. You can try again.'));
+      const res=el('div'); c.appendChild(res); const qs=[];
+      K.quiz.forEach((q,qi)=>{ const b=el('div','q'); b.appendChild(el('p',null,(qi+1)+'. '+q[0])); q[1].forEach((o,oi)=>{ const l=el('label'); const r=document.createElement('input'); r.type='radio'; r.name='q'+qi; r.checked=st.ans[qi]===oi; r.onchange=()=>{ st.ans[qi]=oi; save() }; l.append(r,el('span',null,o)); b.appendChild(l) }); const w=el('div','why'); b.appendChild(w); qs.push([b,w]); c.appendChild(b) });
+      const r=el('div','row'); r.appendChild(back); const go=el('button','btn','Check my answers'); go.type='button'; r.appendChild(go); c.appendChild(r);
+      go.onclick=()=>{ const miss=K.quiz.findIndex((q,qi)=>st.ans[qi]==null); if(miss>=0){ alert('Answer question '+(miss+1)+' first.'); qs[miss][0].scrollIntoView({behavior:'smooth',block:'center'}); return }
+        st.tries++; let n=0; K.quiz.forEach((q,qi)=>{ if(st.ans[qi]===q[2]) n++ }); const pass=n>=K.pass;
+        K.quiz.forEach((q,qi)=>{ const ok=st.ans[qi]===q[2]; qs[qi][0].className='q '+(ok?'right':'wrong'); qs[qi][1].textContent=ok?'✓ Correct.':pass?'✗ '+q[3]:'✗ Not correct. Review the slides and try again.' });
+        res.textContent=''; if(pass){ st.score=n; st.date=today(); save(); res.appendChild(el('div','score ok','Passed: '+n+' of '+K.quiz.length+' correct.')); go.textContent='Send my result ▶'; go.onclick=()=>{ st.step=3; save(); draw(); window.scrollTo(0,0) } }
+        else { save(); res.appendChild(el('div','score bad','Not yet: '+n+' of '+K.quiz.length+' correct. You need '+K.pass+'. Change the answers marked in red and check again.')) }
+        res.scrollIntoView({behavior:'smooth'}) } }
+    if(st.step===3){ c.appendChild(el('h2',null,'Send your result to the office'));
+      const ans=K.quiz.map((q,qi)=>(qi+1)+'='+String.fromCharCode(65+st.ans[qi])+(st.ans[qi]===q[2]?'':'*')).join(' ');
+      const url=formUrl({code:P.c,name:P.n,training:K.t,kind:'course;'+x.c+';'+x.k,completed:zDate(st.date||today()),score:st.score+'/'+K.quiz.length,answers:ans+' ; tries '+st.tries});
+      c.appendChild(el('p',null,'Press Send my result. A short form opens in a new tab with everything filled in. Press Submit there, then come back and press I submitted it.'));
+      c.appendChild(el('p','hint','Your certificate is made by the office and emailed to you and to Extended Reach.'));
+      const r=el('div','row'); r.appendChild(back); const op=el('a','btn blue','📨 Send my result'); if(url){ op.href=url; op.target='_blank'; op.rel='noopener' } else { op.href='#'; op.onclick=e=>{ e.preventDefault(); alert('The result form is not set up yet. Tell your supervisor you passed.') } }
+      const dn=el('button','btn ghost','✓ I submitted it'); dn.type='button'; dn.onclick=()=>{ markSent(x.k); go('train') }; r.append(op,dn); c.appendChild(r) } }
+  draw(); window.scrollTo(0,0) }
+
+
+
+async function start(){ try{ P=await readPayload() }catch(e){ P=null }
+  if(!P){ document.querySelector('.app').innerHTML=''; const e=el('div','err'); e.appendChild(el('b',null,'This link is not complete.')); e.appendChild(el('div',null,'Open the full link from your email, or ask your supervisor to send it again.')); document.querySelector('.app').appendChild(e); return }
+  try{ C=await (await fetch('courses.json',{cache:'no-cache'})).json() }catch(e){ C={} }
+  go('home') }
+start();
+})();
+</script>
+</body>
+</html>
