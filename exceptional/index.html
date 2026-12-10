@@ -128,6 +128,7 @@ h3.sec span{font-size:.8rem;font-weight:800;color:var(--muted);background:#ece8d
  .tile .art{height:84px}
 }
 @media (max-width:420px){ .grid{grid-template-columns:1fr} }
+.fld{display:block;margin:10px 0}.fld span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}.fld input{font:inherit;padding:8px;border:1px solid #cfd6e4;border-radius:10px;width:100%;max-width:420px;box-sizing:border-box;background:#fff}
 </style>
 </head>
 <body>
@@ -187,6 +188,15 @@ function sentKey(){ return 'ea-sent-'+P.c }
 function sent(){ return store.get(sentKey(),{}) }
 function markSent(k){ const s=sent(); s[k]=today(); store.set(sentKey(),s) }
 function formUrl(vals){ const f=P.f||{}; if(!f.u) return ''; const a=f.a||{}; const q=new URLSearchParams(); Object.entries(vals).forEach(([k,v])=>{ if(v!=null&&v!==''&&a[k]) q.set(a[k],String(v)) }); return f.u+(f.u.includes('?')?'&':'?')+q.toString() }
+function isFS(){ return /formsubmit\.co\//.test((P.f&&P.f.u)||'') }
+function fsSend(vals,fileInput){ return new Promise((res,rej)=>{ const nm='fs'+Date.now(); const ifr=document.createElement('iframe'); ifr.name=nm; ifr.style.display='none'; document.body.appendChild(ifr);
+  const f=document.createElement('form'); f.method='POST'; f.action=P.f.u; f.target=nm; f.enctype='multipart/form-data'; f.style.display='none';
+  const add=(k,v)=>{ const i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=v; f.appendChild(i) };
+  add('_subject','EA TRAINING: '+vals.training+' - '+vals.name); add('_captcha','false'); add('_template','table');
+  [['CODE','code'],['KIND','kind'],['NAME','name'],['TRAINING','training'],['COMPLETED','completed'],['SCORE','score'],['ANSWERS','answers']].forEach(([k,v])=>{ if(vals[v]) add(k,String(vals[v])) });
+  if(fileInput){ fileInput.name='attachment'; f.appendChild(fileInput) } document.body.appendChild(f);
+  let done=false; setTimeout(()=>{ ifr.onload=()=>{ if(done) return; done=true; res(); setTimeout(()=>{ ifr.remove(); f.remove() },3000) }; f.submit() },60);
+  setTimeout(()=>{ if(!done){ done=true; rej(new Error('No answer from the send service. Check your internet and try again.')) } },90000) }) }
 function zDate(iso){ const f=(P.f&&P.f.df)||'dd-MMM-yyyy'; const d=new Date(iso+'T12:00:00'); const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return f.replace('yyyy',d.getFullYear()).replace('MMM',M[d.getMonth()]).replace('MM',String(d.getMonth()+1).padStart(2,'0')).replace('dd',String(d.getDate()).padStart(2,'0')) }
 
@@ -267,6 +277,14 @@ function help(V){ $('#ttl').textContent='Help'; const c=el('div','card'); const 
 
 /* ---------- upload ---------- */
 function upload(x){ clearInterval(timer); $('#ttl').textContent='Upload'; const url=formUrl({code:P.c,name:P.n,training:x.t,kind:'upload;'+x.k,completed:zDate(today())}); const what=x.form?'document':'certificate'; const V=$('#view'); V.textContent=''; window.scrollTo(0,0);
+  if(isFS()){ const c=el('div','card'); c.appendChild(el('h3',null,x.t)); c.appendChild(el('p',null,'Attach your '+what+' (PDF or a clear photo, up to 10 MB) and press Send. It goes straight to the office.'));
+    const fl=el('label','fld'); fl.appendChild(el('span',null,x.form?'Document':'Certificate')); const fi=document.createElement('input'); fi.type='file'; fi.accept='.pdf,image/*'; fl.appendChild(fi); c.appendChild(fl);
+    const dl=el('label','fld'); dl.appendChild(el('span',null,x.form?'Date (for insurance: the policy expiration date)':'Date you finished the training')); const di=document.createElement('input'); di.type='date'; di.value=today(); di.max=x.form?'':today(); dl.appendChild(di); c.appendChild(dl);
+    const msg=el('div','hint'); c.appendChild(msg); const r=el('div','row'); const bk=el('button','btn ghost','◀ Back'); bk.type='button'; bk.onclick=()=>go(x.form?'steps':'train'); const sb=el('button','btn blue','⬆ Send to the office'); sb.type='button';
+    sb.onclick=async()=>{ const fobj=fi.files&&fi.files[0]; if(!fobj){ msg.textContent='Choose the file first.'; return } if(fobj.size>10*1024*1024){ msg.textContent='That file is over 10 MB. Take a smaller photo or a PDF.'; return } if(!di.value){ msg.textContent='Set the date.'; return }
+      sb.disabled=true; bk.disabled=true; msg.textContent='Sending…'; try{ await fsSend({code:P.c,name:P.n,training:x.t,kind:'upload;'+x.k,completed:zDate(di.value)},fi); markSent((x.form?'f:':'')+x.k); c.textContent=''; c.appendChild(el('h3',null,'✓ Sent')); c.appendChild(el('p',null,'The office got your '+what+' for '+x.t+'. It shows as on file once the office tracker picks it up, usually within the hour.')); const b2=el('button','btn','Done'); b2.type='button'; b2.onclick=()=>go(x.form?'steps':'train'); c.appendChild(b2) }
+      catch(e){ sb.disabled=false; bk.disabled=false; msg.textContent=e.message } };
+    r.append(bk,sb); c.appendChild(r); V.appendChild(c); return }
   if(!url){ V.appendChild(el('div','card','The upload form is not set up yet. Email your '+what+' to your supervisor.')); return }
   const c=el('div','card'); c.appendChild(el('h3',null,x.t)); const ol=el('ol'); ['Press Open the upload form. It opens in a new tab with your name and '+(x.form?'the document':'the training')+' filled in.',x.form?'Set the date (for insurance, the policy expiration date).':'Set the date you finished the training.','Attach your '+what+' (PDF or a clear photo) and press Submit.','Come back to this tab and press I submitted it.'].forEach(s=>ol.appendChild(el('li',null,s))); c.appendChild(ol);
   const r=el('div','row'); const bk=el('button','btn ghost','◀ Back'); bk.type='button'; bk.onclick=()=>go(x.form?'steps':'train'); const op=el('a','btn blue','⬆ Open the upload form'); op.href=url; op.target='_blank'; op.rel='noopener'; const dn=el('button','btn ghost','✓ I submitted it'); dn.type='button'; dn.onclick=()=>{ markSent((x.form?'f:':'')+x.k); go(x.form?'steps':'train') }; r.append(bk,op,dn); c.appendChild(r); V.appendChild(c) }
@@ -303,6 +321,10 @@ function course(x){ $('#ttl').textContent='Training'; const K=C[x.c]; const sk='
     if(st.step===3){ c.appendChild(el('h2',null,'Send your result to the office'));
       const ans=K.quiz.map((q,qi)=>(qi+1)+'='+String.fromCharCode(65+st.ans[qi])+(st.ans[qi]===q[2]?'':'*')).join(' ');
       const url=formUrl({code:P.c,name:P.n,training:K.t,kind:'course;'+x.c+';'+x.k,completed:zDate(st.date||today()),score:st.score+'/'+K.quiz.length,answers:ans+' ; tries '+st.tries});
+      if(isFS()){ c.appendChild(el('p',null,'Press Send my result. Your score goes straight to the office.')); c.appendChild(el('p','hint','Your certificate is made by the office and emailed to you and to Extended Reach.'));
+        const msg=el('div','hint'); const r=el('div','row'); r.appendChild(back); const sb=el('button','btn blue','📨 Send my result'); sb.type='button'; r.appendChild(sb); c.append(r,msg);
+        sb.onclick=async()=>{ sb.disabled=true; msg.textContent='Sending…'; try{ await fsSend({code:P.c,name:P.n,training:K.t,kind:'course;'+x.c+';'+x.k,completed:zDate(st.date||today()),score:st.score+'/'+K.quiz.length,answers:ans+' ; tries '+st.tries}); markSent(x.k); c.textContent=''; c.appendChild(el('h2',null,'✓ Result sent')); c.appendChild(el('p',null,'Great work. The office got your result for '+K.t+'. Your certificate will be emailed to you.')); const b2=el('button','btn','Back to trainings'); b2.type='button'; b2.onclick=()=>go('train'); c.appendChild(b2) }
+          catch(e){ sb.disabled=false; msg.textContent=e.message } }; return }
       c.appendChild(el('p',null,'Press Send my result. A short form opens in a new tab with everything filled in. Press Submit there, then come back and press I submitted it.'));
       c.appendChild(el('p','hint','Your certificate is made by the office and emailed to you and to Extended Reach.'));
       const r=el('div','row'); r.appendChild(back); const op=el('a','btn blue','📨 Send my result'); if(url){ op.href=url; op.target='_blank'; op.rel='noopener' } else { op.href='#'; op.onclick=e=>{ e.preventDefault(); alert('The result form is not set up yet. Tell your supervisor you passed.') } }
