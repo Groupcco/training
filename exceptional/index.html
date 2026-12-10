@@ -134,6 +134,7 @@ h3.sec span{font-size:.8rem;font-weight:800;color:var(--muted);background:#ece8d
 .sigbox canvas{display:block;width:100%;max-width:520px;aspect-ratio:600/188;border:2px dashed #b9c0cc;border-radius:12px;background:#fff;touch-action:none;margin:6px 0}
 .mrow .mchk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;padding:4px 0}.mrow .mchk input{width:20px;height:20px}
 .rev h4{margin:14px 0 4px}.rv{display:grid;grid-template-columns:minmax(140px,40%) 1fr;gap:10px;padding:5px 0;border-top:1px dashed var(--line);font-size:14px}.rv span{color:#5b6475}.sigimg{max-width:260px;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+.phead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 4px;padding-top:14px;border-top:3px solid var(--line)}.phead h3{margin:0;font-size:1.2rem;font-weight:900}.phead.pre{border-top-color:#e5545c}.phead.pre h3{color:#b3261e}
 </style>
 </head>
 <body>
@@ -261,7 +262,11 @@ function trainings(V){ $('#ttl').textContent='Trainings';
   if(filt==='todo'&&!late.length&&!todo.length) filt=wait.length?'sent':'done';
   const ch=el('div','chips'); [['todo','To do',late.length+todo.length],['sent','Sent',wait.length],['done','On file',done.length]].forEach(([k,t,n])=>{ const b=el('button','chip'+(filt===k?' on':''),t+' ('+n+')'); b.type='button'; b.onclick=()=>{ filt=k; go('train') }; ch.appendChild(b) }); V.appendChild(ch);
   const show=(title,L)=>{ if(!L.length) return; if(title) V.appendChild(Object.assign(el('h3','sec'),{textContent:title})); const g=el('div','grid'); L.forEach(x=>g.appendChild(ccard(x))); V.appendChild(g) };
-  if(filt==='todo'){ if(late.length) show('Past due',late); show(late.length?'Coming up':'',todo); if(!late.length&&!todo.length) V.appendChild(el('div','card','You are all caught up. Thank you!')) }
+  if(filt==='todo'){ const all=late.concat(todo);
+    if(all.some(x=>x.p)){ const PH=[['pre','Before you work with youth (pre-service)','Finish these first. You cannot work with youth until they are done.'],['d30','Within 30 days of hire',''],['d90','Within 90 days of hire',''],['a90','After your first 90 days (within 6 months)',''],['ojt','On the job',''],['ongoing','Ongoing','']];
+      PH.forEach(([k,t,sub])=>{ const L=all.filter(x=>(x.p||'ongoing')===k||(k==='ongoing'&&!PH.some(q=>q[0]===x.p))); if(!L.length) return; const h=el('div','phead'+(k==='pre'?' pre':'')); h.appendChild(el('h3',null,t)); const nl=L.filter(x=>tState(x)==='late').length; h.appendChild(el('span','pill '+(nl?'late':'soon'),nl?nl+' past due':L.length+' to do')); V.appendChild(h); if(sub) V.appendChild(el('div','hint',sub)); show('',L) }) }
+    else { if(late.length) show('Past due',late); show(late.length?'Coming up':'',todo) }
+    if(!all.length) V.appendChild(el('div','card','You are all caught up. Thank you!')) }
   if(filt==='sent'){ V.appendChild(el('div','hint','Sent to the office. Your file is updated once it is received, and your certificate is emailed to you and to Extended Reach.')); show('',wait) }
   if(filt==='done') show('',done) }
 function ccard(x){ const st=tState(x); const c=el('div','ccard'+(st==='late'?' late':'')); const cv=el('div','cover');
