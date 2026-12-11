@@ -365,7 +365,7 @@ function board(JOBS){
   var C=JOBS;
   if(!C||!C.posts){document.getElementById("bgrid").innerHTML='<p>Job listings are being updated. Please check back soon.</p>';return}
   var okImg=function(s){return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(s||"")};
-  var PROG={GRO:"Group home",Shelter:"Emergency shelter",RTC:"Residential treatment",CPA:"Foster care agency"};
+  var PROG={GRO:"Group home",RTC:"Residential treatment",CPA:"Foster care agency"};
   var roleOf=function(p){return C.roles[p.role]||{title:p.role,summary:"",quals:[],duties:[],status:"",reports:""}};
   var locOf=function(p){for(var i=0;i<C.locs.length;i++)if(C.locs[i].id===p.loc)return C.locs[i];return{name:"",city:"",program:"",short:""}};
   var fill=function(t,l){return String(t||"").split("{org}").join(l.name)};
@@ -390,12 +390,12 @@ function board(JOBS){
     document.getElementById("bcnt").textContent=L.length+" open job"+(L.length===1?"":"s");
     document.getElementById("bgrid").innerHTML=L.length?L.map(function(p){var r=roleOf(p),l=locOf(p),sh=shifts(p);
       return '<button class="card" data-job="'+esc(p.id)+'"><div class="hd">'+logo(l)+'<div><h3>'+esc(r.title)+'</h3><div class="who">'+esc(l.name)+' · '+esc(l.city)+'</div></div></div>'+
-        '<div class="tags"><span class="tg p">'+esc(PROG[l.short]||l.program)+'</span><span class="tg">'+esc(r.status)+'</span>'+sh.slice(0,2).map(function(t){return '<span class="tg g">'+t+'</span>'}).join("")+'</div>'+
+        '<div class="tags">'+((PROG[l.short]||l.program)?'<span class="tg p">'+esc(PROG[l.short]||l.program)+'</span>':'')+'<span class="tg">'+esc(r.status)+'</span>'+sh.slice(0,2).map(function(t){return '<span class="tg g">'+t+'</span>'}).join("")+'</div>'+
         '<p>'+esc(fill(r.summary,l))+'</p><div class="ft"><span>'+(p.pay?esc(p.pay):"Pay discussed at interview")+'</span><span>'+ago(p.posted)+'</span></div></button>'}).join("")
       :'<p>No matching jobs. Try another keyword or location.</p>';
   }
   function openJob(id){var p=null;C.posts.forEach(function(x){if(x.id===id)p=x});if(!p)return;var r=roleOf(p),l=locOf(p),u=applyUrl(p),w=web(l);
-    document.getElementById("jp").innerHTML='<div class="jph"><button class="x" data-close aria-label="Close">✕</button><div class="hd" style="display:flex;gap:12px;align-items:center">'+logo(l)+'<div><h2>'+esc(r.title)+'</h2><div class="who">'+esc(l.name)+'</div><div class="ci">'+esc(l.city)+' · '+esc(l.program)+(w?' · <a href="'+esc(w)+'" target="_blank" rel="noopener">Visit website ↗</a>':'')+'</div></div></div><a class="apl" href="'+esc(u)+'" target="_top">Apply now</a></div>'+
+    document.getElementById("jp").innerHTML='<div class="jph"><button class="x" data-close aria-label="Close">✕</button><div class="hd" style="display:flex;gap:12px;align-items:center">'+logo(l)+'<div><h2>'+esc(r.title)+'</h2><div class="who">'+esc(l.name)+'</div><div class="ci">'+esc([l.city,l.program].filter(Boolean).join(' · '))+(w?' · <a href="'+esc(w)+'" target="_blank" rel="noopener">Visit website ↗</a>':'')+'</div></div></div><a class="apl" href="'+esc(u)+'" target="_top">Apply now</a></div>'+
       '<div class="jpb"><div class="fx"><div><b>Pay</b>'+esc(p.pay||"Discussed at interview")+'</div><div><b>Job type</b>'+esc(r.status)+'</div>'+(p.shifts?'<div><b>Shifts</b>'+esc(p.shifts)+'</div>':'')+'<div><b>Reports to</b>'+esc(r.reports)+'</div></div>'+
       (p.note?'<h4>From the hiring team</h4><p>'+esc(p.note)+'</p>':'')+'<h4>About the role</h4><p>'+esc(fill(r.summary,l))+'</p><h4>Qualifications</h4><ul>'+r.quals.map(function(q){return '<li>'+esc(fill(q,l))+'</li>'}).join("")+'</ul><h4>Responsibilities</h4><ul>'+r.duties.map(function(q){return '<li>'+esc(fill(q,l))+'</li>'}).join("")+'</ul>'+
       '<h4>How hiring works</h4><ol><li>Apply online and take the short assessment (about 30–45 minutes).</li><li>Interview, background check, drug screen and TB screening.</li><li>Orientation and training before you work with children.</li></ol>'+(C.disclosure?'<p class="dis">'+esc(C.disclosure)+'</p>':'')+'<a class="apl" href="'+esc(u)+'" target="_top">Apply now</a></div>';
