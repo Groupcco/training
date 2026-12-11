@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Careers | Group CCO</title>
+<meta name="description" content="Open jobs at Group CCO programs in Beaumont, Katy and Tyler, Texas. Read the full job description and apply online.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cg:#0a2419;--cg2:#113626;--au:#c9a24a;--au2:#e8cd7e;--pg:#f3f5f2;--cd:#fff;--cl:#e3e8e4;--cm:#5f6b64;--ink:#0b1a12;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3,legend{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.015em}
+.top{background:var(--cg);color:#fff;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;right:-160px;top:-240px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.22),transparent 62%)}
+.w{max-width:860px;margin:0 auto;padding:0 20px;position:relative}
+.top .w{padding-top:26px;padding-bottom:26px}
+.eyebrow{color:var(--au2);font-weight:600;font-size:14px}
+.top h1{font-size:clamp(28px,5vw,42px);margin:6px 0 4px;line-height:1.08}
+.top p{color:#c9d8cf;margin:0}
+.steps{display:flex;gap:8px;margin-top:20px}
+.steps div{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.15)}
+.steps div.on{background:var(--au)}
+.stepname{color:#c9d8cf;font-size:14px;margin-top:8px}
+form{padding:26px 0 60px}
+fieldset{border:1px solid var(--cl);background:var(--cd);border-radius:18px;padding:20px 20px 8px;margin:0 0 16px}
+legend{font-weight:800;font-size:19px;padding:0 6px;color:var(--cg)}
+.f{margin:0 0 16px}
+.f>span,.q{display:block;font-weight:600;margin-bottom:6px}
+.f small,.hint{display:block;color:var(--cm);font-size:14px;margin:-2px 0 6px}
+.req::after{content:" *";color:var(--red)}
+input[type=search],input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;border:1px solid #cfd8d2;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(201,162,74,.5);border-color:var(--au)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.opt{display:flex;align-items:flex-start;gap:10px;border:1px solid #cfd8d2;border-radius:12px;padding:11px 14px;margin:0 0 8px;cursor:pointer;background:#fff}
+.yn .opt{margin:0;min-width:96px}
+.opt input{margin-top:3px;width:18px;height:18px;accent-color:var(--cg);flex:none}
+.opt:has(input:checked){border-color:var(--cg);background:#eef3ef;box-shadow:inset 0 0 0 1px var(--cg)}
+.mc{border-top:1px solid var(--cl);padding-top:16px;margin-top:4px}
+.mc:first-of-type{border-top:0;padding-top:0}
+.err{color:var(--red);font-size:14px;font-weight:600;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad textarea,.bad select,.bad .opt{border-color:var(--red)}
+.cond{display:none}.cond.show{display:block}
+.att{background:#faf6ea;border:1px solid #efe0b4;border-radius:12px;padding:14px;font-size:15px;margin-bottom:14px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+button{font:inherit;font-weight:800;border-radius:99px;min-height:50px;padding:0 26px;cursor:pointer;border:1px solid var(--cl);background:#fff;color:var(--ink)}
+button.pri{background:var(--au);border-color:var(--au);color:var(--cg)}
+button:disabled{opacity:.6;cursor:default}
+.pg[hidden]{display:none}
+.done{text-align:center;background:#fff;border:1px solid var(--cl);border-radius:22px;padding:44px 24px;margin:30px 0}
+.done .ck{width:64px;height:64px;border-radius:50%;background:var(--cg);color:var(--au2);display:grid;place-items:center;font-size:30px;margin:0 auto 14px}
+.banner{background:#fdeceb;color:var(--red);border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:14px;display:none}
+.saved{color:var(--cm);font-size:13px;text-align:right;margin-top:6px;min-height:20px}
+
+/* job board */
+.bv .top .w{padding-bottom:34px}
+.bnav{display:flex;align-items:center;gap:12px;margin-bottom:18px}.bnav img{height:46px;border-radius:8px}.bnav b{font:800 18px "Plus Jakarta Sans",sans-serif;color:#fff}.bnav small{display:block;color:var(--au2);font-size:12px;font-weight:600}
+.bv h1 em{font-style:normal;color:var(--cg);background:var(--au2);padding:0 .25em;border-radius:.35em}
+.sbar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;background:#fff;border-radius:99px;padding:6px;margin-top:20px;box-shadow:0 16px 34px rgba(0,0,0,.25)}
+.sbar input,.sbar select{border:0!important;background:transparent!important;min-height:46px;padding:0 16px!important;outline:0}
+.sbar select{border-left:1px solid #e3e8e4!important;border-radius:0!important}
+.sbar button{min-height:46px}
+@media(max-width:640px){.sbar{grid-template-columns:1fr;border-radius:18px}.sbar select{border-left:0!important;border-top:1px solid #e3e8e4!important}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}.chips button{min-height:40px;padding:0 16px;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--cg);color:var(--au2);border-color:var(--cg)}
+.cnt{color:var(--cm);font-size:14px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;padding-bottom:40px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--cl);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:9px}
+.card:hover{box-shadow:0 12px 26px rgba(10,36,25,.12)}.card:focus-visible{outline:3px solid var(--au)}
+.card .hd{display:flex;gap:11px;align-items:center}.lg{width:48px;height:48px;border-radius:12px;border:1px solid var(--cl);background:#fff;object-fit:contain;padding:3px;flex:none}
+.ini{display:grid;place-items:center;background:var(--cg);color:var(--au2);font:800 15px "Plus Jakarta Sans",sans-serif}
+.card h3{margin:0;font-size:16px;line-height:1.2}.card .who{font-size:13px;color:var(--cm)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}.tg{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#eef3ef;color:#1f5a3f}.tg.g{background:#faf1da;color:#8a6512}.tg.p{background:#efeaf8;color:#5b3fa0}
+.card p{margin:0;font-size:14px;color:var(--cm);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .ft{margin-top:auto;padding-top:8px;border-top:1px solid var(--cl);font-size:13px;color:var(--cm);display:flex;justify-content:space-between;gap:8px}
+.jov{position:fixed;inset:0;background:rgba(4,14,9,.55);display:flex;justify-content:flex-end;z-index:9}
+.jov[hidden]{display:none}
+.jp{background:var(--pg);width:min(760px,100%);height:100%;overflow-y:auto}
+.jph{background:var(--cg);color:#fff;padding:20px 22px 24px;position:relative}.jph .x{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;background:rgba(255,255,255,.12);border:0;color:#fff}
+.jph h2{margin:8px 44px 2px 0;font-size:26px;line-height:1.1}.jph .who{color:var(--au2);font-weight:600}.jph .ci{color:#c9d8cf;font-size:14px}.jph .ci a{color:var(--au2)}
+.apl{display:inline-flex;align-items:center;margin-top:14px;min-height:48px;padding:0 24px;border-radius:99px;background:var(--au);color:var(--cg);font-weight:800;text-decoration:none}
+.jpb{padding:18px 22px 36px}.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.fx div{background:#fff;border:1px solid var(--cl);border-radius:12px;padding:10px 12px;font-size:14px}.fx b{display:block;font-size:12px;color:var(--cm);font-weight:600}
+.jpb h4{font:700 17px "Plus Jakarta Sans",sans-serif;margin:20px 0 6px}.jpb ul{padding-left:20px;margin:0}.jpb li{margin:5px 0}.dis{font-size:13px;color:var(--cm);border-top:1px solid var(--cl);margin-top:20px;padding-top:12px}
+.bfoot{background:var(--cg);color:#b9cbbf;font-size:14px;padding:22px 0}
+</style>
+</head>
+<body>
+<div class="bv" id="boardV" hidden>
+<div class="top"><div class="w" style="max-width:1180px">
+  <div class="bnav"><img id="bLogo" alt="" hidden><div><b id="bOrg">Careers</b><small>Careers</small></div></div>
+  <h1>Find work that <em>changes</em> a child's story</h1>
+  <p>Join the teams caring for children and youth across Southeast Texas. Browse open roles, read the full job description, and apply in about 30 minutes.</p>
+  <form class="sbar" id="bs"><input id="bkw" type="search" placeholder="Job title or keyword" aria-label="Job title or keyword"><select id="blc" aria-label="Location"><option value="">All locations</option></select><button class="pri" type="submit">Search</button></form>
+</div></div>
+<div class="w" style="max-width:1180px">
+  <div class="chips" id="bchips" role="group" aria-label="Program"></div>
+  <div class="cnt" id="bcnt"></div>
+  <div class="grid" id="bgrid"></div>
+</div>
+<div class="bfoot"><div class="w" style="max-width:1180px" id="bcopy"></div></div>
+<div class="jov" id="jov" hidden><div class="jp" id="jp" role="dialog" aria-modal="true" aria-label="Job details"></div></div>
+</div>
+<div id="appV">
+<div class="top"><div class="w">
+  <div class="eyebrow">Online application</div>
+  <h1 id="pos">Apply</h1>
+  <p>About 30–45 minutes. Your answers are saved on this device as you go, so you can finish later on the same device.</p>
+  <div class="steps"><div id="s1" class="on"></div><div id="s2"></div><div id="s3"></div></div>
+  <div class="stepname" id="sn">Step 1 of 3 · Application</div>
+</div></div>
+<div class="w">
+<form id="f" novalidate>
+<div class="banner" id="banner"></div>
+
+<!-- STEP 1: APPLICATION -->
+<div class="pg" id="p1">
+  <fieldset><legend>Applicant information</legend>
+    <div class="grid2">
+      <label class="f"><span class="req">Full name</span><input type="text" name="Full Name" required autocomplete="name"></label>
+      <label class="f"><span class="req">Date of birth</span><input type="date" name="Date of Birth" required></label>
+      <label class="f"><span class="req">Phone number</span><input type="tel" name="Phone Number" required autocomplete="tel"></label>
+      <label class="f"><span class="req">Email address</span><input type="email" name="Email Address" required autocomplete="email"></label>
+    </div>
+    <label class="f"><span class="req">Current address</span><textarea name="Current Address" required rows="2" style="min-height:70px" autocomplete="street-address"></textarea></label>
+    <label class="f"><span class="req">Position applying for</span><input type="text" name="Position applying for" id="posIn" required></label>
+    <div class="grid2">
+      <label class="f"><span class="req">Date available to start</span><input type="date" name="Date available to start" required></label>
+      <label class="f"><span class="req">Desired pay rate</span><input type="text" name="Desired pay rate" required></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>Work eligibility</legend>
+    <div data-yn="Are you legally authorized to work in the United States?"></div>
+    <div data-yn="Are you at least 21 years old?"></div>
+    <div data-yn="Do you have a valid Texas Driver’s License?" data-cond="lic"></div>
+    <label class="f cond" id="lic"><span class="req">License # and expiration date</span><input type="text" name="If yes, License # and Expiration Date"></label>
+    <div data-yn="Do you have reliable transportation?"></div>
+  </fieldset>
+  <fieldset><legend>Education</legend>
+    <label class="f"><span class="req">Highest level of education completed</span><input type="text" name="Highest level of education completed" required></label>
+    <label class="f"><span class="req">School name(s) and graduation dates</span><textarea name="School name(s) and graduation dates" required></textarea></label>
+  </fieldset>
+  <fieldset><legend>Employment history</legend>
+    <small class="hint">For each employer: company, your title, dates, supervisor and phone, and reason for leaving. Write "None" if not applicable.</small>
+    <label class="f"><span class="req">Employer #1 – Details</span><textarea name="Employer #1 – Details" required></textarea></label>
+    <label class="f"><span class="req">Employer #2 – Details</span><textarea name="Employer #2 – Details" required></textarea></label>
+    <label class="f"><span class="req">Employer #3 – Details</span><textarea name="Employer #3 – Details" required></textarea></label>
+    <div data-yn="I authorize contact with my previous employers"></div>
+  </fieldset>
+  <fieldset><legend>Background information</legend>
+    <div data-yn="Have you ever been convicted of a crime?" data-cond="crime"></div>
+    <label class="f cond" id="crime"><span class="req">Explain (offense, date, outcome)</span><textarea name="If yes, explain (offense, date, outcome)"></textarea></label>
+    <div data-yn="Have you ever been accused, investigated, or convicted of child abuse, neglect, or exploitation?"></div>
+    <div data-yn="Are you currently on probation or parole?" data-cond="prob"></div>
+    <label class="f cond" id="prob"><span class="req">Details and officer contact info</span><textarea name="If yes, provide details and officer contact info"></textarea></label>
+  </fieldset>
+  <fieldset><legend>References</legend>
+    <small class="hint">Name and phone number for each. Not related to you.</small>
+    <label class="f"><span class="req">Reference #1</span><input type="text" name="Reference #1  Name and Phone Number" required></label>
+    <label class="f"><span class="req">Reference #2</span><input type="text" name="Reference #2  Name and Phone Number" required></label>
+    <label class="f"><span class="req">Reference #3</span><input type="text" name="Reference #3  Name and Phone Number" required></label>
+  </fieldset>
+  <fieldset><legend>Availability</legend>
+    <div class="f" data-cb="Which shifts are you available for?" data-opts="Day Shift|Evening Shift|Overnight Shift|Weekends|On Call"></div>
+    <div data-yn="Are you willing to work holidays if needed?"></div>
+  </fieldset>
+  <fieldset><legend>Additional questions</legend>
+    <label class="f"><span class="req">Why do you want to work in a group home environment?</span><textarea name="Why do you want to work in a group home environment?" required></textarea></label>
+    <label class="f"><span class="req">Describe any experience working with youth, individuals with disabilities, or residential care.</span><textarea name="Describe any experience working with youth, individuals with disabilities, or residential care." required></textarea></label>
+    <label class="f"><span class="req">What do you consider your strengths when working with others in a care setting?</span><textarea name="What do you consider your strengths when working with others in a care setting?" required></textarea></label>
+    <label class="f"><span class="req">Describe how you handle crisis or conflict situations.</span><textarea name="Describe how you handle crisis or conflict situations." required></textarea></label>
+  </fieldset>
+  <div class="nav"><span></span><button type="button" class="pri" data-go="2">Continue to assessment →</button></div>
+</div>
+
+<!-- STEP 2: ASSESSMENT -->
+<div class="pg" id="p2" hidden>
+  <div class="att">This assessment looks at judgment, communication, professionalism, dependability, documentation and follow-up in a youth-care setting. Answer every question honestly and on your own. Written answers should be complete and specific.</div>
+  <fieldset><legend>Section one · Follow-up and follow-through</legend><div id="mc1"></div></fieldset>
+  <fieldset><legend>Section two · Common sense and professional judgment</legend><div id="mc2"></div></fieldset>
+  <fieldset><legend>Section three · Documentation</legend><div id="mc3"></div></fieldset>
+  <fieldset><legend>Section four · Written responses</legend><small class="hint">Each response is reviewed by our hiring team.</small><div id="wr"></div></fieldset>
+  <fieldset><legend>Position-specific questions</legend>
+    <label class="f"><span class="req">Which best describes the position you're applying for?</span>
+      <select id="ptype" required><option value="">Choose one</option></select></label>
+    <div id="psq"></div>
+  </fieldset>
+  <div class="nav"><button type="button" data-go="1">← Back</button><button type="button" class="pri" data-go="3">Continue to sign →</button></div>
+</div>
+
+<!-- STEP 3: SIGN -->
+<div class="pg" id="p3" hidden>
+  <fieldset><legend>Acknowledgement and signature</legend>
+    <div class="att">I certify that the information provided is true and complete to the best of my knowledge. I authorize the verification of all statements contained in this application and understand that false or misleading information may result in disqualification or termination. I also certify that the answers in the assessment are my own and accurately reflect how I would perform in the workplace.</div>
+    <label class="opt f" id="agreeBox"><input type="checkbox" id="agree"><span>I agree to the above statement</span></label>
+    <div class="err" id="agreeErr">Please check the box to agree.</div>
+    <label class="f"><span class="req">Electronic signature (type your full legal name)</span><input type="text" id="sig" required></label>
+    <p class="hint">Date signed: <b id="today"></b></p>
+  </fieldset>
+  <div class="nav"><button type="button" data-go="2">← Back</button><button type="submit" class="pri" id="submit">Submit application</button></div>
+</div>
+<div class="saved" id="saved"></div>
+</form>
+<div class="done" id="done" hidden><div class="ck">✓</div><h2>Application received</h2><p>Thank you for applying. We emailed you a confirmation, and our hiring team will contact you by email.</p><p><a id="backJobs" style="color:#1f5a3f;font-weight:700">See all open jobs</a></p></div>
+</div>
+</div>
+
+<script>
+var API = "https://script.google.com/macros/s/AKfycbwTd7BPH33sqJpt_wZ91uDvkcG4RkOKjwYnxp0MWQgMG59WH41W3t9rG1CRrrAJRd1jjA/exec";
+var JOB = (new URLSearchParams(location.search).get("job") || "").slice(0, 200);
+var MC = [
+ ["Your supervisor gives you an assignment that is due by 3:00 p.m., but one part of the instructions is unclear. What should you do?",["Wait until the deadline and explain that you were confused.","Complete only the parts you understand.","Ask for clarification as soon as possible and confirm the deadline.","Ask a coworker to complete it for you."]],
+ ["After completing an important assignment, what is the best next step?",["Assume your supervisor knows it was completed.","Notify the appropriate person, provide the completed work, and document completion when needed.","Wait for someone to ask about it.","Leave it on your desk."]],
+ ["You emailed someone requesting a document needed for a deadline, but they have not responded. What should you do?",["Do nothing because you already sent one email.","Wait until after the deadline to follow up.","Follow up using an appropriate method and keep your supervisor informed if the delay may affect the deadline.","Report the person for refusing to cooperate."]],
+ ["You notice that you entered incorrect information in a record. What should you do?",["Delete the record without telling anyone.","Correct it according to agency procedures and notify the appropriate person if necessary.","Leave it alone because it was an accident.","Ask a coworker to change it under their login."]],
+ ["You realize that you agreed to complete two assignments at the same time. What should you do first?",["Ignore the less important assignment.","Decide which one you prefer doing.","Review the deadlines and priorities, then communicate immediately with your supervisor.","Call in sick."]],
+ ["You cannot complete an assignment by its deadline because information is missing. What is the best response?",["Say nothing until the deadline passes.","Notify your supervisor early, explain what is missing, document your attempts, and request guidance.","Submit incomplete information without explanation.","Blame the person who did not provide the information."]],
+ ["When receiving verbal instructions for a detailed assignment, what should you do?",["Depend on your memory.","Write down the instructions and repeat the important details back for confirmation.","Ask another employee later.","Wait for the supervisor to remind you."]],
+ ["You have several tasks due on the same day. What is the best way to manage them?",["Complete the easiest tasks first, regardless of importance.","Prioritize by urgency, safety, importance, and deadline.","Wait until the end of the day to begin.","Work on whichever task someone mentions most recently."]],
+ ["You missed a deadline. What should you do?",["Avoid discussing it unless someone notices.","Change the completion date.","Notify the appropriate person, accept responsibility, complete the task, and explain how you will prevent it from happening again.","Say another employee caused the problem."]],
+ ["Which statement best describes dependable follow-through?",["Starting assignments quickly.","Completing assignments only when reminded.","Completing assignments accurately, communicating updates, meeting deadlines, and confirming completion.","Taking on as many assignments as possible."]],
+ ["Two employees begin arguing in front of the youth. What should you do?",["Join the discussion so both sides can be heard.","Tell the youth which employee is correct.","Redirect the disagreement away from the youth and address it professionally in private.","Record the argument and share it with other staff."]],
+ ["A friend asks you about a youth receiving services at the agency. What should you do?",["Share general information as long as you do not use the youth's last name.","Explain that the information is confidential and cannot be discussed.","Share information if your friend promises not to repeat it.","Show your friend a picture instead."]],
+ ["A youth tells you that someone has abused or neglected them. What should you do?",["Investigate the allegation yourself before reporting it.","Promise the youth that you will not tell anyone.","Ensure immediate safety and follow mandatory reporting and agency notification procedures without delay.","Wait to see whether the youth mentions it again."]],
+ ["A youth says, \"I do not want to live anymore.\" What is the most appropriate response?",["Tell the youth not to say things like that.","Leave the youth alone to calm down.","Take the statement seriously, maintain appropriate supervision, and immediately follow suicide-risk and emergency procedures.","Tell the youth that other people have bigger problems."]],
+ ["You discover that the medication count does not match the medication record. What should you do?",["Change the record so the numbers match.","Ignore it if only one dose is missing.","Secure the medication and immediately follow medication-error and notification procedures.","Ask the youth whether they took it."]],
+ ["A youth leaves the facility without permission. What should staff do first?",["Wait to see whether the youth returns.","Follow runaway or elopement procedures immediately, including required searches and notifications.","Post the youth's information on social media.","Drive around alone without notifying anyone."]],
+ ["A coworker asks to use your username and password because they cannot access the system. What should you do?",["Share it because they are an employee.","Log in for them and leave the computer open.","Refuse to share your credentials and direct them to the proper person for assistance.","Write your password on a note for future use."]],
+ ["You notice water on the floor in a hallway where someone could slip. What should you do?",["Assume housekeeping will eventually see it.","Walk around it and continue working.","Protect the area, address the hazard, and notify the appropriate person.","Wait until someone complains."]],
+ ["A youth refuses a reasonable direction and begins raising their voice. What is the best response?",["Raise your voice so the youth knows you are in charge.","Threaten the youth with consequences.","Remain calm, use approved de-escalation techniques, offer reasonable choices, and follow the youth's service plan.","Argue until the youth follows the direction."]],
+ ["A caseworker, parent, or guardian calls and is angry about a situation. What should you do?",["Match their tone so they understand the seriousness of the situation.","Listen, remain professional, gather the facts, document the concern, and notify the appropriate person.","Hang up.","Discuss confidential information about other youth to explain the situation."]],
+ ["Which progress-note entry is most appropriate?",["Jordan was bad and had a terrible attitude all day.","Jordan is always disrespectful.","At 4:15 p.m., Jordan raised their voice, declined the requested chore, and went to their bedroom. Staff offered two choices and reviewed expectations. Jordan completed the chore at 4:40 p.m.","Jordan acted crazy again."]],
+ ["You forgot to complete a required note before leaving your shift. What should you do?",["Ask another employee to write it as though they witnessed the event.","Follow the agency's late-entry procedure and complete an accurate note as soon as possible.","Change the date and time so it appears on time.","Do not complete the note."]],
+ ["Documentation should be:",["Based on opinions and personal feelings.","Objective, accurate, timely, specific, and related to services provided.","Written with as few details as possible.","Copied from the previous day."]],
+ ["A serious incident occurs near the end of your shift. What should you do?",["Leave it for the next shift.","Complete all required immediate notifications and documentation before leaving unless directed otherwise during an emergency.","Mention it casually to a coworker.","Wait until your next scheduled shift."]],
+ ["Why is copying and pasting the same daily note for several days inappropriate?",["It takes too much time.","Notes should reflect the actual services, behaviors, interventions, and events from each specific day.","The computer may freeze.","There is nothing wrong with copying notes."]]
+];
+var WR = [
+ "Your supervisor asks you to obtain three missing employee documents by Friday. By Thursday afternoon, you have received only one document. Explain exactly what steps you would take before the deadline.",
+ "You arrive for your shift and notice that the employee you are relieving appears ready to leave, but the required shift information has not been communicated. What would you do?",
+ "Describe a time when you made a mistake at work. Explain how you handled it, what you learned, and what you did to prevent the mistake from happening again.",
+ "Explain how you keep track of deadlines, appointments, required documents, follow-up tasks, or assignments.",
+ "You send an important request to a coworker, but they respond with only, \"Okay.\" You are unsure whether they understand what is required or when it is due. What would you say or do next?",
+ "Why are you interested in working for an organization that serves children, youth, families, or residential-care programs?",
+ "What does being dependable mean to you? Give one specific example."
+];
+var PS = {
+ "Direct-Care Staff":["A youth refuses to attend school and says they are not leaving their room. Explain how you would respond.","During shift change, what information should be communicated to the incoming employee?","A coworker tells you not to document a minor incident because \"it will make the shift look bad.\" What would you do?"],
+ "Case Manager":["A youth's service plan is due in three days, but two members of the treatment team have not submitted their information. Explain what you would do.","A caseworker requests an update regarding a youth. What information would you review before responding?","How would you document your attempts to contact a parent, caseworker, school, therapist, or other provider?"],
+ "Program Administrator or Licensed Administrator":["You discover that several employee training certificates have expired. What immediate and long-term actions would you take?","A serious incident was reported verbally, but the written report is incomplete. Explain how you would handle the situation.","How would you hold an employee accountable while still providing support and clear direction?"],
+ "Office Manager or Onboarding Coordinator":["A new employee is scheduled to begin work, but their hiring file is incomplete. What would you do?","Explain how you would track missing documents, expiration dates, and required follow-up.","An applicant has submitted the same incomplete form twice. How would you communicate what is still needed?"],
+ "Trainer or Compliance Support":["An employee completes a training but does not pass the knowledge assessment. What would you do?","During a file review, you discover missing documentation that may affect compliance. Explain your next steps.","How would you determine whether employees understood a training instead of simply attending it?"],
+ "Other Position":["Enter the position title and describe the primary responsibilities you understand this role to include.","Describe how you would handle an urgent assignment when part of the instructions is unclear and the deadline is approaching.","How would you make sure your work is accurate, documented, completed on time, and communicated to the appropriate person?"]
+};
+var L = "ABCD";
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+
+// build yes/no and checkbox groups
+document.querySelectorAll("[data-yn]").forEach(function(el,i){
+  var q=el.getAttribute("data-yn");el.className="f";el.setAttribute("data-q",q);el.setAttribute("data-req","1");
+  el.innerHTML='<span class="q req">'+esc(q)+'</span><div class="yn">'+["Yes","No"].map(function(v){return '<label class="opt"><input type="radio" name="yn'+i+'" value="'+v+'"><span>'+v+'</span></label>'}).join("")+'</div><div class="err">Please choose one.</div>';
+});
+document.querySelectorAll("[data-cb]").forEach(function(el,i){
+  var q=el.getAttribute("data-cb");el.setAttribute("data-q",q);el.setAttribute("data-req","1");el.setAttribute("data-multi","1");
+  el.innerHTML='<span class="q req">'+esc(q)+'</span><small>Choose all that apply.</small>'+el.getAttribute("data-opts").split("|").map(function(v){return '<label class="opt"><input type="checkbox" name="cb'+i+'" value="'+esc(v)+'"><span>'+esc(v)+'</span></label>'}).join("")+'<div class="err">Please choose at least one.</div>';
+});
+// assessment
+function mcHtml(n,q,opts){return '<div class="f mc" data-mc="'+n+'" data-req="1"><span class="q req">'+n+'. '+esc(q)+'</span>'+opts.map(function(o,k){return '<label class="opt"><input type="radio" name="mc'+n+'" value="'+L[k]+'. '+esc(o)+'"><span><b>'+L[k]+'.</b> '+esc(o)+'</span></label>'}).join("")+'<div class="err">Please choose an answer.</div></div>'}
+$("#mc1").innerHTML=MC.slice(0,10).map(function(x,i){return mcHtml(i+1,x[0],x[1])}).join("");
+$("#mc2").innerHTML=MC.slice(10,20).map(function(x,i){return mcHtml(i+11,x[0],x[1])}).join("");
+$("#mc3").innerHTML=MC.slice(20).map(function(x,i){return mcHtml(i+21,x[0],x[1])}).join("");
+$("#wr").innerHTML=WR.map(function(q,i){var n=i+26;return '<label class="f"><span class="req">'+n+'. '+esc(q)+'</span><textarea data-wr="'+n+'" data-q="'+esc(n+". "+q)+'" required></textarea><div class="err">Please answer this question.</div></label>'}).join("");
+$("#ptype").innerHTML='<option value="">Choose one</option>'+Object.keys(PS).map(function(k){return '<option>'+esc(k)+'</option>'}).join("");
+function drawPS(){var k=$("#ptype").value;$("#psq").innerHTML=k?PS[k].map(function(q,i){return '<label class="f"><span class="req">'+esc(q)+'</span><textarea data-ps="'+i+'" data-q="'+esc(q)+'" required></textarea><div class="err">Please answer this question.</div></label>'}).join(""):"";restore()}
+$("#ptype").addEventListener("change",function(){drawPS();save()});
+function guessType(t){t=(t||"").toLowerCase();return /direct.?care/.test(t)?"Direct-Care Staff":/case manager|plsp|cpms/.test(t)?"Case Manager":/administrator|lcca|lcpaa|director/.test(t)?"Program Administrator or Licensed Administrator":/office|onboarding/.test(t)?"Office Manager or Onboarding Coordinator":/trainer|compliance/.test(t)?"Trainer or Compliance Support":t?"Other Position":""}
+// conditional fields
+document.addEventListener("change",function(e){
+  var g=e.target.closest("[data-cond]");if(g){var on=e.target.value==="Yes";var c=document.getElementById(g.getAttribute("data-cond"));c.classList.toggle("show",on);c.querySelector("input,textarea").required=on}
+  var b=e.target.closest(".bad");if(b)b.classList.remove("bad");
+  save();
+});
+document.addEventListener("input",function(e){var b=e.target.closest(".bad");if(b)b.classList.remove("bad");saveSoon()});
+
+// header / position
+$("#today").textContent=new Date().toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
+if(JOB){$("#pos").textContent=JOB.split(" — ")[0];$("#posIn").value=JOB}
+
+// draft save
+var KEY="gcco-apply-"+(JOB||"general");
+function collectDraft(){var d={};document.querySelectorAll("#f input,#f textarea,#f select").forEach(function(el){var k=el.name||el.id||el.getAttribute("data-q");if(!k)return;if(el.type==="radio"||el.type==="checkbox"){if(el.checked)d[k+"|"+el.value]=1}else d[k]=el.value});return d}
+var tmr;function saveSoon(){clearTimeout(tmr);tmr=setTimeout(save,600)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(collectDraft()));$("#saved").textContent="Draft saved on this device"}catch(e){}}
+var draft=null;try{draft=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+function restore(){if(!draft)return;document.querySelectorAll("#f input,#f textarea,#f select").forEach(function(el){var k=el.name||el.id||el.getAttribute("data-q");if(!k)return;if(el.type==="radio"||el.type==="checkbox"){if(draft[k+"|"+el.value]){el.checked=true;el.dispatchEvent(new Event("change",{bubbles:true}))}}else if(draft[k]!=null&&el.id!=="ptype"&&!(el.id==="posIn"&&JOB))el.value=draft[k]})}
+if(draft&&draft.ptype)$("#ptype").value=draft.ptype;else $("#ptype").value=guessType(JOB);
+drawPS();restore();
+
+// validation
+function check(page){
+  var bad=[];
+  page.querySelectorAll("[data-req]").forEach(function(g){if(g.closest(".cond:not(.show)"))return;if(!g.querySelector("input:checked")){g.classList.add("bad");bad.push(g)}});
+  page.querySelectorAll("input[required],textarea[required],select[required]").forEach(function(el){if(el.closest(".cond:not(.show)"))return;var ok=el.value.trim()!==""&&(el.type!=="email"||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));var w=el.closest(".f")||el.parentElement;if(!ok){w.classList.add("bad");if(!w.querySelector(".err"))w.insertAdjacentHTML("beforeend",'<div class="err">'+(el.type==="email"?"Please enter a valid email.":"This is required.")+'</div>');bad.push(w)}});
+  if(bad.length){bad[0].scrollIntoView({behavior:"smooth",block:"center"});var i=bad[0].querySelector("input,textarea,select");if(i)i.focus({preventScroll:true})}
+  return!bad.length;
+}
+var NAMES=["Application","Assessment","Review and sign"];
+function go(n){
+  for(var i=1;i<=3;i++){$("#p"+i).hidden=i!==n;$("#s"+i).className=i<=n?"on":""}
+  $("#sn").textContent="Step "+n+" of 3 · "+NAMES[n-1];window.scrollTo(0,0);
+  if(n===3&&!$("#sig").value)$("#sig").value=$('[name="Full Name"]').value;
+}
+document.addEventListener("mousedown",function(e){if(e.target.closest("[data-go],#submit"))e.preventDefault()});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(!b)return;var n=+b.getAttribute("data-go"),cur=+document.querySelector(".pg:not([hidden])").id.slice(1);if(n>cur&&!check($("#p"+cur)))return;go(n)});
+
+// gather answers in the same shape as the Google Forms
+function val(el){return el?el.value.trim():""}
+function gather(){
+  var app=[],f=$("#f");
+  function add(q,t,a){app.push({q:q,t:t,a:a})}
+  var ordered=f.querySelectorAll("#p1 [name], #p1 [data-q]");
+  var seen={};
+  ordered.forEach(function(el){
+    if(el.hasAttribute("data-q")&&el.hasAttribute("data-req")){var q=el.getAttribute("data-q");if(seen[q])return;seen[q]=1;
+      var v=[].map.call(el.querySelectorAll("input:checked"),function(x){return x.value}).join(", ");add(q,el.hasAttribute("data-multi")?"CHECKBOX":"MULTIPLE_CHOICE",v);return}
+    if(el.name&&!el.name.match(/^(yn|cb)\d/)){if(seen[el.name])return;seen[el.name]=1;add(el.name,el.tagName==="TEXTAREA"?"PARAGRAPH_TEXT":el.type==="date"?"DATE":"TEXT",val(el))}
+  });
+  add("I agree to the above statement","CHECKBOX",$("#agree").checked?"Yes":"No");
+  add("Electronic Signature (type your full legal name)","TEXT",val($("#sig")));
+  add("Date Signed","DATE",today());
+  var g=function(n){return val(f.querySelector('[name="'+n+'"]'))};
+  var as=[{q:"Applicant Name",t:"TEXT",a:g("Full Name")},{q:"Assessment Date",t:"DATE",a:today()},{q:"Phone Number",t:"TEXT",a:g("Phone Number")},{q:"Email Address",t:"TEXT",a:g("Email Address")}];
+  MC.forEach(function(x,i){var c=f.querySelector('input[name="mc'+(i+1)+'"]:checked');as.push({q:(i+1)+". "+x[0],t:"MULTIPLE_CHOICE",a:c?c.value:""})});
+  f.querySelectorAll("[data-wr]").forEach(function(t){as.push({q:t.getAttribute("data-q"),t:"PARAGRAPH_TEXT",a:val(t)})});
+  as.push({q:"Position Applied For",t:"MULTIPLE_CHOICE",a:$("#ptype").value});
+  f.querySelectorAll("[data-ps]").forEach(function(t){as.push({q:t.getAttribute("data-q"),t:"PARAGRAPH_TEXT",a:val(t)})});
+  as.push({q:"Type your full legal name as your electronic signature",t:"TEXT",a:val($("#sig"))});
+  as.push({q:"Certification Date",t:"DATE",a:today()});
+  return{app:app,assess:as};
+}
+$("#f").addEventListener("submit",function(e){
+  e.preventDefault();
+  var ok=check($("#p3"));
+  if(!$("#agree").checked){$("#agreeBox").parentElement.classList.add("bad");$("#agreeErr").style.display="block";ok=false}else $("#agreeErr").style.display="none";
+  if(!ok)return;
+  for(var i=1;i<=2;i++){if(!check($("#p"+i))){go(i);check($("#p"+i));return}}
+  var btn=$("#submit");btn.disabled=true;btn.textContent="Submitting…";$("#banner").style.display="none";
+  var ok_=function(){try{localStorage.removeItem(KEY)}catch(x){}$("#f").hidden=true;$("#done").hidden=false;$("#backJobs").href=BASE;$("#backJobs").target="_top";$("#s1").className=$("#s2").className=$("#s3").className="on";$("#sn").textContent="Submitted";window.scrollTo(0,0)};
+  var fail_=function(err){btn.disabled=false;btn.textContent="Submit application";var b=$("#banner");b.textContent="Your application didn't go through: "+(err&&err.message||err)+" Your answers are still here, so please try again.";b.style.display="block";window.scrollTo(0,0)};
+  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(gather())})
+    .then(function(r){return r.json()}).then(function(res){if(res&&res.ok)ok_();else fail_({message:(res&&res.error)||"Please try again."})})
+    .catch(function(){fail_({message:"We couldn't reach the server. Check your connection."})});
+});
+// ---------- job board ----------
+var BASE = location.origin + location.pathname;
+if(!JOB){document.getElementById("appV").hidden=true;document.getElementById("boardV").hidden=false;document.getElementById("bgrid").innerHTML='<p>Loading open jobs\u2026</p>';
+  fetch(API+"?api=jobs",{credentials:"omit"}).then(function(r){return r.json()}).then(board).catch(function(){board(null)})}
+function board(JOBS){
+  var B=document.getElementById("boardV");
+  var C=JOBS;
+  if(!C||!C.posts){document.getElementById("bgrid").innerHTML='<p>Job listings are being updated. Please check back soon.</p>';return}
+  var okImg=function(s){return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(s||"")};
+  var PROG={GRO:"Group home",Shelter:"Emergency shelter",RTC:"Residential treatment",CPA:"Foster care agency"};
+  var roleOf=function(p){return C.roles[p.role]||{title:p.role,summary:"",quals:[],duties:[],status:"",reports:""}};
+  var locOf=function(p){for(var i=0;i<C.locs.length;i++)if(C.locs[i].id===p.loc)return C.locs[i];return{name:"",city:"",program:"",short:""}};
+  var fill=function(t,l){return String(t||"").split("{org}").join(l.name)};
+  var logo=function(l){return okImg(l.logo)?'<img class="lg" src="'+l.logo+'" alt="'+esc(l.name)+' logo">':'<span class="lg ini">'+esc(l.name.split(/\s+/).filter(function(w){return /^[A-Z]/.test(w)}).slice(0,2).map(function(w){return w[0]}).join(""))+'</span>'};
+  var web=function(l){return /^https:\/\/[^\s"<>]+$/.test(l.web||"")?l.web:""};
+  var title=function(p){return roleOf(p).title+" — "+locOf(p).name+" ("+locOf(p).city+")"};
+  var applyUrl=function(p){return BASE+"?job="+encodeURIComponent(title(p))};
+  var ago=function(d){if(!d)return"";var n=Math.floor((Date.now()-new Date(d+"T12:00"))/864e5);return n<=0?"Posted today":n===1?"Posted 1 day ago":n<30?"Posted "+n+" days ago":"Posted 30+ days ago"};
+  var shifts=function(p){return ["Weekdays","Day","Evening","Overnight","Weekends","Holidays","On call"].filter(function(k){return new RegExp(k==="On call"?"on.?call":k==="Weekdays"?"weekday|monday":"\\b"+k,"i").test(p.shifts||"")})};
+  if(okImg(C.brandLogo)){var bl=document.getElementById("bLogo");bl.src=C.brandLogo;bl.alt=(C.org||"")+" logo";bl.hidden=false}
+  document.getElementById("bOrg").textContent=C.org||"Careers";document.title="Careers | "+(C.org||"");
+  document.getElementById("bcopy").textContent="© "+new Date().getFullYear()+" "+(C.org||"");
+  document.getElementById("blc").insertAdjacentHTML("beforeend",C.locs.map(function(l){return '<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>'}).join(""));
+  var st={kw:"",lc:"",prog:""};
+  function draw(){
+    var on=C.posts.filter(function(p){return p.on});
+    var have={};C.locs.forEach(function(l){have[l.short]=1});
+    document.getElementById("bchips").innerHTML=[["","All jobs"]].concat(Object.keys(PROG).filter(function(k){return have[k]}).map(function(k){return[k,PROG[k]]})).map(function(x){return '<button type="button" data-prog="'+x[0]+'" aria-pressed="'+(st.prog===x[0])+'">'+x[1]+'</button>'}).join("");
+    var kw=st.kw.toLowerCase();
+    var L=on.filter(function(p){var r=roleOf(p),l=locOf(p);if(st.lc&&p.loc!==st.lc)return false;if(st.prog&&l.short!==st.prog)return false;return!kw||[r.title,r.summary,l.name,l.city,l.program,p.shifts,p.note].join(" ").toLowerCase().indexOf(kw)>=0})
+      .sort(function(a,b){return (b.posted||"").localeCompare(a.posted||"")||roleOf(a).title.localeCompare(roleOf(b).title)});
+    document.getElementById("bcnt").textContent=L.length+" open job"+(L.length===1?"":"s");
+    document.getElementById("bgrid").innerHTML=L.length?L.map(function(p){var r=roleOf(p),l=locOf(p),sh=shifts(p);
+      return '<button class="card" data-job="'+esc(p.id)+'"><div class="hd">'+logo(l)+'<div><h3>'+esc(r.title)+'</h3><div class="who">'+esc(l.name)+' · '+esc(l.city)+'</div></div></div>'+
+        '<div class="tags"><span class="tg p">'+esc(PROG[l.short]||l.program)+'</span><span class="tg">'+esc(r.status)+'</span>'+sh.slice(0,2).map(function(t){return '<span class="tg g">'+t+'</span>'}).join("")+'</div>'+
+        '<p>'+esc(fill(r.summary,l))+'</p><div class="ft"><span>'+(p.pay?esc(p.pay):"Pay discussed at interview")+'</span><span>'+ago(p.posted)+'</span></div></button>'}).join("")
+      :'<p>No matching jobs. Try another keyword or location.</p>';
+  }
+  function openJob(id){var p=null;C.posts.forEach(function(x){if(x.id===id)p=x});if(!p)return;var r=roleOf(p),l=locOf(p),u=applyUrl(p),w=web(l);
+    document.getElementById("jp").innerHTML='<div class="jph"><button class="x" data-close aria-label="Close">✕</button><div class="hd" style="display:flex;gap:12px;align-items:center">'+logo(l)+'<div><h2>'+esc(r.title)+'</h2><div class="who">'+esc(l.name)+'</div><div class="ci">'+esc(l.city)+' · '+esc(l.program)+(w?' · <a href="'+esc(w)+'" target="_blank" rel="noopener">Visit website ↗</a>':'')+'</div></div></div><a class="apl" href="'+esc(u)+'" target="_top">Apply now</a></div>'+
+      '<div class="jpb"><div class="fx"><div><b>Pay</b>'+esc(p.pay||"Discussed at interview")+'</div><div><b>Job type</b>'+esc(r.status)+'</div>'+(p.shifts?'<div><b>Shifts</b>'+esc(p.shifts)+'</div>':'')+'<div><b>Reports to</b>'+esc(r.reports)+'</div></div>'+
+      (p.note?'<h4>From the hiring team</h4><p>'+esc(p.note)+'</p>':'')+'<h4>About the role</h4><p>'+esc(fill(r.summary,l))+'</p><h4>Qualifications</h4><ul>'+r.quals.map(function(q){return '<li>'+esc(fill(q,l))+'</li>'}).join("")+'</ul><h4>Responsibilities</h4><ul>'+r.duties.map(function(q){return '<li>'+esc(fill(q,l))+'</li>'}).join("")+'</ul>'+
+      '<h4>How hiring works</h4><ol><li>Apply online and take the short assessment (about 30–45 minutes).</li><li>Interview, background check, drug screen and TB screening.</li><li>Orientation and training before you work with children.</li></ol>'+(C.disclosure?'<p class="dis">'+esc(C.disclosure)+'</p>':'')+'<a class="apl" href="'+esc(u)+'" target="_top">Apply now</a></div>';
+    document.getElementById("jov").hidden=false;document.getElementById("jp").scrollTop=0}
+  B.addEventListener("click",function(e){var j=e.target.closest("[data-job]");if(j){openJob(j.getAttribute("data-job"));return}
+    var c=e.target.closest("[data-prog]");if(c){st.prog=c.getAttribute("data-prog");draw();return}
+    if(e.target.closest("[data-close]")||e.target.id==="jov")document.getElementById("jov").hidden=true});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("jov").hidden=true});
+  document.getElementById("bs").addEventListener("submit",function(e){e.preventDefault();st.kw=document.getElementById("bkw").value.trim();st.lc=document.getElementById("blc").value;draw()});
+  document.getElementById("blc").addEventListener("change",function(){st.lc=this.value;draw()});
+  draw();
+}
+
+</script>
+</body>
+</html>
