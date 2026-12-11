@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Learning Hub · Aspire 2 Dream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#2a1740;--navy2:#3d2259;--ink:#1d2433;--muted:#5d6678;--line:#e6e9f0;--bg:#f7f5f0;--card:#fff;
+ --blue:#9b30c9;--blue-d:#6c1f8f;--blue-s:#f4e8fb;--green:#4caf3f;--ok:#2f7a2f;--ok-s:#e6f4e3;--red:#e5545c;--bad:#b3261e;--bad-s:#fdecea;--yellow:#f5c400;--yel-s:#fff6d6;--orange:#f08a3c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,a{font:inherit}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh;background:linear-gradient(to right,var(--navy) 232px,var(--bg) 232px)}
+.card .row{justify-content:space-between}
+.side{background:var(--navy);color:#cfd8ea;padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{background:#fff;border-radius:14px;padding:10px;display:flex;justify-content:center;margin-bottom:14px}
+.brand img{height:54px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#cfd8ea;padding:11px 12px;border-radius:12px;cursor:pointer;font-weight:700;text-align:left;font-size:.98rem}
+.nav svg{width:20px;height:20px;flex:none}
+.nav:hover{background:var(--navy2);color:#fff}
+.nav.on{background:var(--yellow);color:var(--navy)}
+.nav .cnt{margin-left:auto;background:var(--red);color:#fff;border-radius:99px;font-size:.72rem;padding:1px 8px}
+.side .foot{margin-top:auto;font-size:.8rem;color:#8e9ab3;padding:0 6px}
+main{min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 32px 6px}
+.top h1{margin:0;font-size:1.75rem;font-weight:900;letter-spacing:-.01em}
+.who{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--muted)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
+#view{padding:10px 32px 40px;max-width:1180px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:linear-gradient(120deg,#fff 0%,#fff 55%,var(--yel-s) 100%);border:1px solid var(--line);border-radius:22px;padding:24px 28px;position:relative;overflow:hidden}
+.hero h2{margin:0 0 6px;font-size:1.6rem;font-weight:900}
+.hero h2 em{font-style:normal;color:var(--orange)}
+.hero p{margin:0 0 14px;color:var(--muted);max-width:560px}
+.ring{width:120px;height:120px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem;font-weight:900}
+.ring small{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:.7rem;color:var(--muted);font-weight:700}
+.next{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;margin-top:4px}
+.next .lbl{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);font-weight:900}
+.next b{display:block;font-size:1.05rem}
+.next .sp{flex:1;min-width:180px}
+h3.sec{font-size:1.2rem;font-weight:900;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+h3.sec span{font-size:.8rem;font-weight:800;color:var(--muted);background:#ece8df;border-radius:99px;padding:2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tile{background:var(--card);border:2px solid #f6e3a8;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;transition:transform .12s,box-shadow .12s;position:relative;color:inherit}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,35,63,.08)}
+.tile .art{height:118px;border-radius:12px;background:var(--blue-s);display:grid;place-items:center;overflow:hidden}
+.tile .art svg{height:100%;width:auto}
+.tile h4{margin:2px 0 0;font-size:1.08rem;font-weight:900}
+.tile p{margin:0;color:var(--muted);font-size:.9rem}
+.tile .tag{position:absolute;top:22px;right:22px}
+.tile.locked{opacity:.62;cursor:default}
+.tile.locked:hover{transform:none;box-shadow:none}
+.bar{height:8px;background:#eef0f4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.pill{font-size:.75rem;font-weight:900;border-radius:99px;padding:3px 10px;white-space:nowrap;display:inline-block}
+.pill.late{background:var(--bad);color:#fff}.pill.soon{background:var(--yel-s);color:#6b5400;border:1px solid #ecd36a}.pill.done{background:var(--ok-s);color:var(--ok)}.pill.sent{background:var(--blue-s);color:var(--blue-d)}.pill.office{background:#eef0f4;color:var(--muted)}.pill.lock{background:#eef0f4;color:var(--muted)}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ccard .cover{height:132px;background:var(--blue-s);position:relative;display:grid;place-items:center;overflow:hidden}
+.ccard .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ccard .cover .pill{position:absolute;top:10px;left:10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.ccard .cover .src{font-weight:900;font-size:1.05rem;color:var(--navy);text-align:center;padding:10px}
+.ccard .cover .src small{display:block;font-weight:700;color:var(--muted);font-size:.78rem}
+.ccard .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ccard h4{margin:0;font-size:1.02rem;font-weight:900;line-height:1.3}
+.ccard .meta{color:var(--muted);font-size:.85rem}
+.ccard .acts{margin-top:auto}
+.ccard.late{border:2px solid var(--red)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font-weight:800;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--orange);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.blue{background:var(--blue)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid #cdd3de}
+.btn.light{background:#fff;color:var(--navy)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chip{border:1.5px solid #d9d4c7;background:#fff;border-radius:99px;padding:6px 14px;font-weight:800;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.step .num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--blue)}
+.step.done .num{background:var(--green)}.step.lock .num{background:#b9c0cc}
+.step h4{margin:8px 0 4px;font-size:1.12rem;font-weight:900}
+.fitem{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;padding:10px 0;border-top:1px dashed var(--line)}
+.fitem:first-of-type{border-top:0}
+.fitem .t{font-weight:800}
+.fitem .w{color:var(--muted);font-size:.88rem}
+.fitem .acts{margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.note{background:var(--yel-s);border:1px solid #ecd36a;border-radius:14px;padding:12px 14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.steps span{padding:6px 12px;border-radius:99px;background:#ece8df;color:var(--muted);font-size:.85rem;font-weight:800}
+.steps span.on{background:var(--navy);color:#fff}.steps span.done{background:var(--ok-s);color:var(--ok)}
+.slide{width:100%;border-radius:14px;border:1px solid var(--line);background:#eef2f7;display:block;min-height:200px}
+.att{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;background:#fff}
+.att input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+.q p{margin:0 0 8px;font-weight:800}
+.q label{display:flex;gap:10px;align-items:center;min-height:40px;padding:4px 8px;border-radius:8px;cursor:pointer}
+.q label:hover{background:#f4f6fa}.q input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+.q.right{border-color:var(--ok);background:#f2faf1}.q.wrong{border-color:var(--bad);background:#fdf1f0}
+.why{font-size:.9rem;margin-top:6px}
+.score{font-size:1.05rem;font-weight:900;padding:10px 14px;border-radius:12px;margin:10px 0}.score.ok{background:var(--ok-s);color:var(--ok)}.score.bad{background:var(--bad-s);color:var(--bad)}
+.err{background:var(--bad-s);border:1px solid var(--bad);color:var(--bad);border-radius:14px;padding:16px;margin:30px}
+.login{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy) 45%,var(--bg) 45%)}
+.lcard{background:#fff;border-radius:22px;padding:28px 26px;width:100%;max-width:420px;box-shadow:0 18px 50px rgba(20,35,63,.18);text-align:center}
+.lcard img{height:74px;margin-bottom:8px}.lcard h1{margin:0 0 6px;font-size:1.4rem;font-weight:900}.lcard p{margin:0 0 16px;color:var(--muted)}
+.lcard form{display:grid;gap:12px;text-align:left}.lcard label{display:grid;gap:4px;font-weight:800;font-size:.92rem}
+.lcard input[type=email],.lcard input[type=text]{font:inherit;min-height:46px;padding:8px 12px;border:1.5px solid #cdd3de;border-radius:12px}
+.lcard .rm{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--muted)}.lcard .rm input{width:18px;height:18px;accent-color:var(--blue)}
+.lmsg{color:var(--bad);font-weight:700;font-size:.9rem;min-height:0}
+@media (max-width:820px){
+ .app{grid-template-columns:1fr;background:var(--bg)}
+ .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;gap:2px}
+ .brand,.side .foot{display:none}
+ .nav{flex-direction:column;gap:2px;font-size:.72rem;padding:6px 4px;width:auto;flex:1;align-items:center;text-align:center;position:relative}
+ .nav .cnt{position:absolute;top:2px;right:18%;margin:0}
+ .top{padding:16px 16px 4px}.top h1{font-size:1.35rem}
+ .who span{display:none}
+ #view{padding:8px 16px 96px}
+ .hero{grid-template-columns:1fr;padding:18px}
+ .ring{width:96px;height:96px}
+ .hero h2{font-size:1.3rem}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .tile .art{height:84px}
+}
+@media (max-width:420px){ .grid{grid-template-columns:1fr} }
+.fld{display:block;margin:10px 0}.fld span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}.fld input{font:inherit;padding:8px;border:1px solid #cfd6e4;border-radius:10px;width:100%;max-width:420px;box-sizing:border-box;background:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px}.sform select,.sform textarea{font:inherit;padding:8px;border:1px solid #cfd6e4;border-radius:10px;width:100%;box-sizing:border-box;background:#fff}.sform .fld input{max-width:none}
+.sform h3{margin:18px 0 4px;font-size:1.05rem}.repbox{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:#fbfaf7}.mrow{display:flex;flex-wrap:wrap;gap:4px 16px}
+.sigbox canvas{display:block;width:100%;max-width:520px;aspect-ratio:600/188;border:2px dashed #b9c0cc;border-radius:12px;background:#fff;touch-action:none;margin:6px 0}
+.mrow .mchk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;padding:4px 0}.mrow .mchk input{width:20px;height:20px}
+.rev h4{margin:14px 0 4px}.rv{display:grid;grid-template-columns:minmax(140px,40%) 1fr;gap:10px;padding:5px 0;border-top:1px dashed var(--line);font-size:14px}.rv span{color:#5b6475}.sigimg{max-width:260px;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+.phead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 4px;padding-top:14px;border-top:3px solid var(--line)}.phead h3{margin:0;font-size:1.2rem;font-weight:900}.phead.pre{border-top-color:#e5545c}.phead.pre h3{color:#b3261e}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side"><div class="brand"><img src="logo.jpg" alt="Aspire 2 Dream"></div><div id="nav" style="display:contents"></div><div class="foot">Aspire 2 Dream<br>Staff learning hub</div></aside>
+  <main><div class="top"><h1 id="ttl">Learning hub</h1><div class="who" id="who"></div></div><div id="view"></div></main>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e };
+const fD=d=>{ try{ return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) }catch(e){ return d } };
+const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') };
+const store={ get(k,def){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):def }catch(e){ return def } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} } };
+const svg=s=>{ const d=document.createElement('div'); d.innerHTML=s.trim(); return d.firstChild };
+let P=null, C=null, timer=null, view='home', filt='todo';
+
+/* Original artwork in the Aspire 2 Dream colors. */
+const ART={
+ apply:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="160" cy="30" r="18" fill="#f5c400" opacity=".35"/><rect x="62" y="14" width="76" height="96" rx="8" fill="#fff" stroke="#14233f" stroke-width="2.5"/><rect x="84" y="8" width="32" height="12" rx="4" fill="#1a9ad6"/><g stroke="#cdd3de" stroke-width="4" stroke-linecap="round"><line x1="76" y1="40" x2="124" y2="40"/><line x1="76" y1="56" x2="118" y2="56"/><line x1="76" y1="72" x2="122" y2="72"/></g><path d="M78 90l8 8 16-18" fill="none" stroke="#4caf3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="128" y="58" width="10" height="46" rx="3" transform="rotate(28 133 81)" fill="#f08a3c"/></svg>',
+ review:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="28" r="14" fill="#e5545c" opacity=".25"/><rect x="40" y="26" width="92" height="76" rx="10" fill="#fff" stroke="#14233f" stroke-width="2.5"/><g stroke="#cdd3de" stroke-width="4" stroke-linecap="round"><line x1="54" y1="46" x2="112" y2="46"/><line x1="54" y1="62" x2="100" y2="62"/><line x1="54" y1="78" x2="106" y2="78"/></g><circle cx="132" cy="70" r="24" fill="#e4f3fb" stroke="#1a9ad6" stroke-width="6"/><line x1="149" y1="88" x2="168" y2="107" stroke="#14233f" stroke-width="9" stroke-linecap="round"/><path d="M121 70l8 8 14-15" fill="none" stroke="#4caf3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ hire:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="165" cy="92" r="16" fill="#4caf3f" opacity=".25"/><path d="M40 36h40l10 10h70v58H40z" fill="#f5c400"/><path d="M40 48h120v56H40z" fill="#ffd84d"/><rect x="60" y="22" width="80" height="64" rx="6" fill="#fff" stroke="#14233f" stroke-width="2.5"/><g stroke="#cdd3de" stroke-width="4" stroke-linecap="round"><line x1="72" y1="38" x2="126" y2="38"/><line x1="72" y1="52" x2="114" y2="52"/></g><path d="M74 72c8-10 12 8 20-2s10 4 18-4" fill="none" stroke="#1a9ad6" stroke-width="3.5" stroke-linecap="round"/></svg>',
+ train:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="36" cy="30" r="16" fill="#1a9ad6" opacity=".2"/><rect x="42" y="22" width="116" height="72" rx="8" fill="#14233f"/><rect x="50" y="30" width="100" height="56" rx="4" fill="#e4f3fb"/><path d="M92 44v28l24-14z" fill="#f08a3c"/><path d="M30 98h140l-10 10H40z" fill="#cdd3de"/><rect x="152" y="12" width="26" height="26" rx="13" fill="#4caf3f"/><path d="M158 25l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ help:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="24" width="88" height="50" rx="14" fill="#1a9ad6"/><path d="M52 74l-6 16 20-16z" fill="#1a9ad6"/><g fill="#fff"><circle cx="60" cy="49" r="5"/><circle cx="78" cy="49" r="5"/><circle cx="96" cy="49" r="5"/></g><rect x="92" y="56" width="76" height="42" rx="14" fill="#f5c400"/><path d="M150 98l6 12-18-12z" fill="#f5c400"/><text x="130" y="84" font-family="Nunito,Arial" font-weight="900" font-size="22" fill="#14233f" text-anchor="middle">?</text></svg>'};
+const IC={home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+ steps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+ train:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 3 9 3 12 0v-5"/></svg>',
+ help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>'};
+
+/* The personal link: #p=<base64url of deflate-raw JSON> made by the tracker. */
+function b64u(s){ const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)); return Uint8Array.from(b,c=>c.charCodeAt(0)) }
+async function inflate(u){ const ds=new DecompressionStream('deflate-raw'); const s=new Blob([u]).stream().pipeThrough(ds); return new Uint8Array(await new Response(s).arrayBuffer()) }
+/* Locked link: #e=<flag|salt|iv|AES-GCM ciphertext>; the key comes from the person's email + access code. */
+async function unlock(raw,email,code){ const all=b64u(raw); const z=all[0], salt=all.slice(1,17), iv=all.slice(17,29), ct=all.slice(29);
+  const sec=String(email||'').trim().toLowerCase()+'|'+String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,''); SEC=sec;
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(sec),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  let u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct)); if(z) u=await inflate(u); return JSON.parse(new TextDecoder().decode(u)) }
+function signIn(raw){ const app=document.querySelector('.app'); app.style.display='none'; const w=el('div','login'); document.body.appendChild(w);
+  const c=el('div','lcard'); const lg=el('img'); lg.src='logo.jpg'; lg.alt='Aspire 2 Dream'; c.appendChild(lg); c.appendChild(el('h1',null,'Staff learning hub')); c.appendChild(el('p',null,'Sign in with the email address the office has for you and the access code from your email.'));
+  const f=document.createElement('form'); const l1=el('label',null,'Email address'); const e=document.createElement('input'); e.type='email'; e.autocomplete='email'; e.required=true; l1.appendChild(e);
+  const l2=el('label',null,'Access code'); const k=document.createElement('input'); k.type='text'; k.autocomplete='one-time-code'; k.placeholder='XXXX-XXXX'; k.required=true; k.style.textTransform='uppercase'; l2.appendChild(k);
+  const rm=el('label','rm'); const cb=document.createElement('input'); cb.type='checkbox'; rm.append(cb,el('span',null,'Keep me signed in on this device'));
+  const msg=el('div','lmsg'); const b=el('button','btn','Open my page'); b.type='submit'; f.append(l1,l2,rm,msg,b); c.appendChild(f); w.appendChild(c);
+  const saved=store.get('ea-signin',null); if(saved&&saved.e){ e.value=saved.e; if(saved.k){ k.value=saved.k; cb.checked=true } }
+  f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; b.disabled=true; b.textContent='Checking…';
+    try{ P=await unlock(raw,e.value,k.value) }catch(err){ P=null }
+    b.disabled=false; b.textContent='Open my page';
+    if(!P){ msg.textContent='That email and access code do not match this link. Check the email from the office, or ask your supervisor for a new link.'; return }
+    store.set('ea-signin',cb.checked?{e:e.value.trim(),k:k.value.trim()}:{e:e.value.trim()}); w.remove(); app.style.display=''; await boot() };
+  if(saved&&saved.k) setTimeout(()=>f.requestSubmit(),50); else (saved&&saved.e?k:e).focus() }
+async function readPayload(){ const h=new URLSearchParams(location.hash.slice(1)); const raw=h.get('p')||new URLSearchParams(location.search).get('p'); if(!raw) return null;
+  const b=atob(raw.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((raw.length+3)%4)); const u=Uint8Array.from(b,c=>c.charCodeAt(0));
+  if(u[0]===123) return JSON.parse(new TextDecoder().decode(u));
+  const ds=new DecompressionStream('deflate-raw'); const s=new Blob([u]).stream().pipeThrough(ds); return JSON.parse(await new Response(s).text()) }
+function sentKey(){ return 'ea-sent-'+P.c }
+function sent(){ return store.get(sentKey(),{}) }
+function markSent(k){ const s=sent(); s[k]=today(); store.set(sentKey(),s) }
+function formUrl(vals){ const f=P.f||{}; if(!f.u) return ''; const a=f.a||{}; const q=new URLSearchParams(); Object.entries(vals).forEach(([k,v])=>{ if(v!=null&&v!==''&&a[k]) q.set(a[k],String(v)) }); return f.u+(f.u.includes('?')?'&':'?')+q.toString() }
+function isFS(){ return /formsubmit\.co\/|script\.google\.com\//.test((P.f&&P.f.u)||'') }
+function gsSend(vals,fileInput){ return new Promise((res,rej)=>{ const body=new URLSearchParams(); [['CODE','code'],['KIND','kind'],['NAME','name'],['TRAINING','training'],['COMPLETED','completed'],['SCORE','score'],['ANSWERS','answers']].forEach(([k,v])=>{ if(vals[v]) body.set(k,String(vals[v])) });
+  const go=()=>{ const c=new AbortController(); const t=setTimeout(()=>c.abort(),120000); fetch(P.f.u,{method:'POST',mode:'no-cors',body,signal:c.signal}).then(()=>{ clearTimeout(t); res() }).catch(e=>{ clearTimeout(t); rej(new Error('Could not send. Check your internet and try again.')) }) };
+  const fo=fileInput&&fileInput.files&&fileInput.files[0]; if(!fo) return go();
+  const rd=new FileReader(); rd.onload=()=>{ const d=String(rd.result); body.set('fileData',d.slice(d.indexOf(',')+1)); body.set('fileName',fo.name||'upload'); body.set('fileType',fo.type||'application/octet-stream'); go() }; rd.onerror=()=>rej(new Error('Could not read that file.')); rd.readAsDataURL(fo) }) }
+function fsSend(vals,fileInput){ if(/script\.google\.com\//.test(P.f.u)) return gsSend(vals,fileInput); return new Promise((res,rej)=>{ const nm='fs'+Date.now(); const ifr=document.createElement('iframe'); ifr.name=nm; ifr.style.display='none'; document.body.appendChild(ifr);
+  const f=document.createElement('form'); f.method='POST'; f.action=P.f.u; f.target=nm; f.enctype='multipart/form-data'; f.style.display='none';
+  const add=(k,v)=>{ const i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=v; f.appendChild(i) };
+  add('_subject','EA TRAINING: '+vals.training+' - '+vals.name); add('_captcha','false'); add('_template','table');
+  [['CODE','code'],['KIND','kind'],['NAME','name'],['TRAINING','training'],['COMPLETED','completed'],['SCORE','score'],['ANSWERS','answers']].forEach(([k,v])=>{ if(vals[v]) add(k,String(vals[v])) });
+  if(fileInput){ fileInput.name='attachment'; f.appendChild(fileInput) } document.body.appendChild(f);
+  let done=false; setTimeout(()=>{ ifr.onload=()=>{ if(done) return; done=true; res(); setTimeout(()=>{ ifr.remove(); f.remove() },3000) }; f.submit() },60);
+  setTimeout(()=>{ if(!done){ done=true; rej(new Error('No answer from the send service. Check your internet and try again.')) } },90000) }) }
+function zDate(iso){ const f=(P.f&&P.f.df)||'dd-MMM-yyyy'; const d=new Date(iso+'T12:00:00'); const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return f.replace('yyyy',d.getFullYear()).replace('MMM',M[d.getMonth()]).replace('MM',String(d.getMonth()+1).padStart(2,'0')).replace('dd',String(d.getDate()).padStart(2,'0')) }
+
+/* ---------- data helpers ---------- */
+const ST=()=>P.st||3;
+function forms(){ const S=sent(); return (P.F||[]).filter(f=>!(f.sf==='app'||/resume or completed application/i.test(f.k||'')||/employment application or resume/i.test(f.t||''))).map(f=>Object.assign({},f,{sent:(f.sf&&S['sf:'+f.sf])||(f.k&&S['f:'+f.k])})) }
+function items(){ const S=sent(); return (P.i||[]).map(x=>Object.assign({},x,{sent:S[x.k]})) }
+const fState=f=>f.s==='d'?'done':f.sent?'sent':f.s==='w'?'sent':f.s==='o'?'office':'soon';
+const tState=x=>x.s==='d'?'done':x.sent?'sent':x.s==='l'?'late':'soon';
+function counts(){ const F=forms().filter(f=>f.g<=ST()&&f.s!=='o'); const I=items(); const tot=F.length+I.length; const done=F.filter(f=>f.s==='d').length+I.filter(x=>x.s==='d').length; return {tot,done,late:I.filter(x=>tState(x)==='late').length} }
+function nextUp(){ const F=forms().filter(f=>f.g<=ST()); const f=F.find(f=>f.s==='n'&&!f.sent)||F.find(f=>f.s==='w'&&!f.sent); if(f) return {t:f.t,sub:f.w||'',act:()=>go('steps'),lab:'Open my steps'};
+  const I=items().filter(x=>x.s!=='d'&&!x.sent&&x.ty!=='p').sort((a,b)=>(a.s==='l'?0:1)-(b.s==='l'?0:1)||String(a.due||'9').localeCompare(String(b.due||'9'))); const x=I[0]; if(!x) return null;
+  return {t:x.t,sub:(x.s==='l'?'Past due':x.due?'Due '+fD(x.due):'')+(x.h?' · about '+x.h+(x.h==1?' hour':' hours'):''),act:()=>x.ty==='c'?course(x):upload(x),lab:x.ty==='c'?'▶ Start':'Open',late:x.s==='l',x} }
+
+/* ---------- shell ---------- */
+function shell(){ const nav=$('#nav'); nav.textContent=''; const c=counts();
+  [['home','Home'],['steps','My steps'],['train','Trainings'],['help','Help']].forEach(([k,t])=>{ const b=el('button','nav'+(view===k?' on':'')); b.type='button'; b.appendChild(svg(IC[k])); b.appendChild(el('span',null,t)); if(k==='train'&&c.late) b.appendChild(el('span','cnt',String(c.late))); b.onclick=()=>go(k); nav.appendChild(b) });
+  const first=(P.n||'').split(' ')[0]; $('#who').textContent=''; $('#who').appendChild(el('span',null,P.n)); $('#who').appendChild(el('div','av',(first[0]||'?').toUpperCase()+((P.n||'').split(' ').slice(-1)[0]||'')[0].toUpperCase())) }
+function go(v){ clearInterval(timer); view=v; shell(); const V=$('#view'); V.textContent=''; window.scrollTo(0,0); ({home,steps,train:trainings,help})[v](V) }
+
+/* ---------- home ---------- */
+function home(V){ $('#ttl').textContent='Learning hub'; const first=(P.n||'').split(' ')[0]; const c=counts(); const pct=c.tot?Math.round(100*c.done/c.tot):0;
+  const h=el('div','hero'); const L=el('div'); const h2=el('h2'); h2.append('Welcome, ',Object.assign(el('em'),{textContent:first}),'!'); L.appendChild(h2);
+  L.appendChild(el('p',null,ST()<3?'Here is your next step, and your trainings are open any time. You can start them while we review your application.':'Your paperwork and trainings are all here. Work from the top down; past-due items come first.'));
+  const n=nextUp(); if(n){ const nx=el('div','next'); const sp=el('div','sp'); sp.appendChild(el('div','lbl','Next up')); sp.appendChild(el('b',null,n.t)); if(n.sub) sp.appendChild(el('div',null,n.sub)); const b=el('button','btn'+(n.late?'':' light'),n.lab); b.type='button'; b.onclick=n.act; nx.append(sp,b); L.appendChild(nx) }
+  h.appendChild(L); const R=el('div','ring'); R.appendChild(svg('<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#ece8df" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#4caf3f" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(pct*0.974).toFixed(1)+' 100"/></svg>')); R.appendChild(el('b',null,pct+'%')); R.appendChild(el('small',null,c.done+' of '+c.tot+' done')); h.appendChild(R); V.appendChild(h);
+  V.appendChild(Object.assign(el('h3','sec'),{textContent:'Your journey'}));
+  const g=el('div','grid'); const F=forms();
+  const tile=(art,title,sub,stage,onclick)=>{ const locked=stage&&stage>ST(); const t=el('button','tile'+(locked?' locked':'')); t.type='button'; const a=el('div','art'); a.appendChild(svg(ART[art])); t.appendChild(a); t.appendChild(el('h4',null,title)); t.appendChild(el('p',null,sub));
+    let tag; if(locked) tag=el('span','pill lock','🔒 Locked'); else if(stage){ const L=F.filter(f=>f.g===stage&&f.s!=='o'); const d=L.filter(f=>f.s==='d').length; tag=el('span','pill '+(L.length&&d===L.length?'done':'soon'),L.length?(d===L.length?'✓ Done':d+' of '+L.length):'Office'); } if(tag){ tag.classList.add('tag'); t.appendChild(tag) }
+    if(!locked) t.onclick=onclick; return t };
+  if(P.F){ if(ST()>=1) g.appendChild(tile('apply','1 · Apply','Form 2912, background check form and ID copies.',1,()=>go('steps')));
+    if(ST()>=2) g.appendChild(tile('review','2 · Review and offer','Background check, your offer to sign, your W-4, I-9 and direct deposit, and the drug screen.',2,()=>go('steps')));
+    if(ST()>=3) g.appendChild(tile('hire','3 · Hire paperwork','One e-sign packet, the notarized Form 2985, and a few uploads.',3,()=>go('steps'))) }
+  const I=items(); const tt=tile('train','Trainings',I.filter(x=>x.s==='d').length+' of '+I.length+' on file'+(c.late?' · '+c.late+' past due':''),0,()=>go('train')); if(c.late){ const tg=el('span','pill late tag',c.late+' past due'); tt.appendChild(tg) } g.appendChild(tt);
+  g.appendChild(tile('help','Help','How uploads work, who to call, and what happens to your certificates.',0,()=>go('help')));
+  V.appendChild(g) }
+
+/* ---------- my steps ---------- */
+function steps(V){ $('#ttl').textContent='My steps'; const F=forms();
+  if(!P.F){ V.appendChild(el('div','card','Your paperwork is handled with the office. Your trainings are under Trainings.')); return }
+  [[1,'Apply','Send in your forms and ID copies.'],[2,'Review and offer','Once your background check clears: sign your conditional offer, and fill out your W-4, I-9 and direct deposit here.'],[3,'Hire paperwork','Sign your hire packet, get Form 2985 notarized and upload a few documents.']].forEach(([g,t,sub])=>{ if(g>ST()) return; const L=F.filter(f=>f.g===g); const locked=false; const done=L.length&&L.filter(f=>f.s!=='o').every(f=>f.s==='d');
+    const s=el('div','step'+(locked?' lock':done?' done':'')); s.appendChild(el('div','num',done?'✓':String(g))); const b=el('div'); b.appendChild(el('h4',null,t)); b.appendChild(el('div','hint',locked?'🔒 '+(g===2?'Opens after you finish step 1.':'Opens as soon as you sign your conditional offer.'):sub)); s.appendChild(b);
+    if(!locked) L.forEach(f=>{ const st=fState(f); const r=el('div','fitem'); const l=el('div'); l.style.flex='1 1 260px'; l.appendChild(el('div','t',f.t)); if(st!=='done'&&f.w) l.appendChild(el('div','w',f.w));
+      const a=el('div','acts'); if(st!=='done'){ if(f.l){ const o=el('a','btn ghost','↗ '+(f.lt||'Open')); o.href=f.l; o.target='_blank'; o.rel='noopener'; a.appendChild(o) } if(f.sf){ const w=el('button','btn','✍ Fill out on screen'); w.type='button'; w.onclick=()=>sform(f.sf); a.appendChild(w) } if(f.up&&f.k){ const u=el('button',f.sf?'btn ghost':'btn','⬆ Upload'+(/resume/i.test(f.t)?' resume':'')); u.type='button'; u.onclick=()=>upload({k:f.k,t:f.t,form:true}); a.appendChild(u) } } if(a.childNodes.length) l.appendChild(a);
+      r.appendChild(l); r.appendChild(el('span','pill '+(st==='office'?'office':st),st==='done'?'✓ Done':f.sent?'Sent '+fD(f.sent):f.s==='w'?'Check your email':st==='office'?'Office step':'To do')); b.appendChild(r) });
+    V.appendChild(s) }) }
+
+/* ---------- trainings ---------- */
+function hostLabel(u){ try{ const h=new URL(u).hostname; return /hhs\.texas/.test(h)?'Texas HHS Learning Portal':/connecteam/.test(h)?'Connecteam':/tamu|agrilife/.test(h)?'Texas A&M AgriLife':/4kids4families/.test(h)?'4Kids4Families':/learnworlds|txspc/.test(h)?'Texas Suicide Prevention':h.replace(/^www\./,'') }catch(e){ return 'Online' } }
+function trainings(V){ $('#ttl').textContent='Trainings';
+  const I=items(); const late=I.filter(x=>tState(x)==='late'), todo=I.filter(x=>tState(x)==='soon').sort((a,b)=>String(a.due||'9').localeCompare(String(b.due||'9'))), wait=I.filter(x=>tState(x)==='sent'), done=I.filter(x=>x.s==='d');
+  if(filt==='todo'&&!late.length&&!todo.length) filt=wait.length?'sent':'done';
+  const ch=el('div','chips'); [['todo','To do',late.length+todo.length],['sent','Sent',wait.length],['done','On file',done.length]].forEach(([k,t,n])=>{ const b=el('button','chip'+(filt===k?' on':''),t+' ('+n+')'); b.type='button'; b.onclick=()=>{ filt=k; go('train') }; ch.appendChild(b) }); V.appendChild(ch);
+  const show=(title,L)=>{ if(!L.length) return; if(title) V.appendChild(Object.assign(el('h3','sec'),{textContent:title})); const g=el('div','grid'); L.forEach(x=>g.appendChild(ccard(x))); V.appendChild(g) };
+  if(filt==='todo'){ const all=late.concat(todo);
+    if(all.some(x=>x.p)){ const PH=[['pre','Before you work with youth (pre-service)','Finish these first. You cannot work with youth until they are done.'],['d30','Within 30 days of hire',''],['d90','Within 90 days of hire',''],['a90','After your first 90 days (within 6 months)',''],['ojt','On the job',''],['ongoing','Ongoing','']];
+      PH.forEach(([k,t,sub])=>{ const L=all.filter(x=>(x.p||'ongoing')===k||(k==='ongoing'&&!PH.some(q=>q[0]===x.p))); if(!L.length) return; const h=el('div','phead'+(k==='pre'?' pre':'')); h.appendChild(el('h3',null,t)); const nl=L.filter(x=>tState(x)==='late').length; h.appendChild(el('span','pill '+(nl?'late':'soon'),nl?nl+' past due':L.length+' to do')); V.appendChild(h); if(sub) V.appendChild(el('div','hint',sub)); show('',L) }) }
+    else { if(late.length) show('Past due',late); show(late.length?'Coming up':'',todo) }
+    if(!all.length) V.appendChild(el('div','card','You are all caught up. Thank you!')) }
+  if(filt==='sent'){ V.appendChild(el('div','hint','Sent to the office. Your file is updated once it is received, and your certificate is emailed to you and to Extended Reach.')); show('',wait) }
+  if(filt==='done') show('',done) }
+function ccard(x){ const st=tState(x); const c=el('div','ccard'+(st==='late'?' late':'')); const cv=el('div','cover');
+  const K=x.ty==='c'&&C[x.c]; if(K){ const im=el('img'); im.alt=''; im.loading='lazy'; im.src='../exceptional/slides/'+K.pdf+'/s-01.jpg'; cv.appendChild(im) } else { cv.style.background=x.ty==='l'?'#eef6ea':'#fff4e8'; const s=el('div','src'); s.append(x.ty==='l'?'🌐':'🏫'); s.appendChild(el('div',null,x.ty==='l'?hostLabel(x.l||''):'At the office')); s.appendChild(el('small',null,x.ty==='l'?'online training':'with your supervisor')); cv.appendChild(s) }
+  cv.appendChild(el('span','pill '+st,st==='done'?'✓ On file':st==='sent'?'Sent '+fD(x.sent):st==='late'?'PAST DUE'+(x.due?' · '+fD(x.due):''):x.due?'Due '+fD(x.due):'To do')); c.appendChild(cv);
+  const b=el('div','body'); b.appendChild(el('h4',null,x.t)); const m=[]; if(x.h) m.push('about '+x.h+(x.h==1?' hour':' hours')); m.push(x.ty==='c'?'built-in · slides and quiz':x.ty==='l'?'online · upload your certificate':'in person'); b.appendChild(el('div','meta',m.join(' · ')));
+  if(st!=='done'){ const a=el('div','acts');
+    if(K){ const bt=el('button','btn',x.sent?'Take it again':'▶ Start'); bt.type='button'; bt.onclick=()=>course(x); a.appendChild(bt) }
+    else if(x.ty==='l'){ if(x.l){ const o=el('a','btn ghost','↗ Open'); o.href=x.l; o.target='_blank'; o.rel='noopener'; a.appendChild(o) } const u=el('button','btn blue','⬆ Upload'); u.type='button'; u.onclick=()=>upload(x); a.appendChild(u) }
+    else b.appendChild(el('div','meta',x.w||'Your supervisor will schedule this with you.'));
+    if(a.childNodes.length) b.appendChild(a) }
+  c.appendChild(b); return c }
+
+/* ---------- help ---------- */
+function help(V){ $('#ttl').textContent='Help'; const c=el('div','card'); const add=(h,p)=>{ c.appendChild(el('h4',null,h)); c.appendChild(el('p',null,p)) };
+  add('Built-in trainings','Press Start. View every slide in order, confirm you reviewed them, then take the quiz. When you pass, press Send my result and submit the short form that opens. The office issues your certificate and emails it to you and to Extended Reach.');
+  add('Online trainings','Press Open, finish the training on that website and download your certificate. Then press Upload, attach the certificate and submit.');
+  add('E-sign forms','Forms to sign come from Zoho Sign by email. Open the email, fill in every box and sign.');
+  add('Office steps','SAMA, CPR/First Aid, the drug screen and the I-9 document check are done at our office. Bring your original ID documents. We will call you to set a time.');
+  add('This page','This page is only for '+P.n+'. Please do not share the link. It shows your list as of '+fD(P.d||today())+'; the office sends you a new link when steps change.');
+  c.querySelectorAll('h4').forEach(h=>h.style.margin='12px 0 2px'); V.appendChild(c) }
+
+/* ---------- on-screen forms: employment application, Form 2912, Form 2971c ----------
+   The answers are sealed with the person's email + access code (AES-GCM) and sent to the office inbox.
+   The office tracker opens them, builds the official PDFs, files them and sends them to Extended Reach. */
+let SEC='';
+async function seal(obj){ const raw=new TextEncoder().encode(JSON.stringify(obj)); let u=raw, z=0; try{ const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw')); u=new Uint8Array(await new Response(cs).arrayBuffer()); z=1 }catch(e){ u=raw; z=0 }
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)); const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(SEC),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']); const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,u));
+  const all=new Uint8Array(29+ct.length); all[0]=z; all.set(salt,1); all.set(iv,17); all.set(ct,29); let b=''; for(let i=0;i<all.length;i++) b+=String.fromCharCode(all[i]); return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') }
+const SF_NAME={app:'Employment application',f12:'Pre-employment affidavit (Form 2912)',f71:'Background check request (Form 2971c)',w4:'Form W-4 (tax withholding)',i9:'Form I-9, Section 1 (work eligibility)',dd:'Direct deposit authorization'};
+const SF_SECRET={w4:['ssn'],i9:['ssn','dob','lpr','anum','i94','pass'],dd:['bank','rt','acct','acctC','bank2','rt2','acct2','acctC2'],f71:['ssn','dob','idNo','idState','drvNo','drvState'],f12:['ans','c1','c1tf','c2','c2tf','adj','conv','dob','addr','aStreet','aCity','aState','aZip']};
+const YN=[['','Choose'],['yes','Yes'],['no','No']];
+function sfBlank(k){ const nm=(P.n||'').trim().split(/\s+/), first=nm[0]||'', last=nm.length>1?nm[nm.length-1]:'', mid=nm.length>2?nm.slice(1,-1).join(' '):''; const em=(store.get('ea-signin',{})||{}).e||'';
+  if(k==='app') return {first,last,email:em,emp:[{}],refs:[{},{},{}],sig:{}};
+  if(k==='f12') return {first,mid,last,state:'Texas',county:''};
+  if(k==='w4') return {first:[first,mid].filter(Boolean).join(' '),last};
+  if(k==='i9') return {first,last,mi:mid?mid[0]:'',st:'TX',email:em};
+  if(k==='dd') return {name:(P.n||'').trim(),acctType:'checking',split:'full',acctType2:'savings'};
+  return {first,mid,last,email:em,fbi:'init',race:[]} }
+function sfSchema(k,d){ const roles=[['','Choose a job role']].concat((P.roles||[]).map(r=>[r[0],r[1]]));
+  if(k==='app') return [
+    ['note','Fill in every section, then sign at the bottom. Do not enter a Social Security number or date of birth here.'],
+    ['h','Position'],['grid',[['sel','position','Position applied for',roles.length>1?roles:[['','Choose'],['Direct care staff','Direct care staff'],['Other','Other']]],['sel','empType','Employment wanted',[['','Choose'],['Full-time','Full-time'],['Part-time','Part-time'],['Either','Either']]],['t','avail','Date available to start','date'],['t','shifts','Shifts / days available']]],
+    ['h','About you'],['grid',[['t','first','First name'],['t','mid','Middle name'],['t','last','Last name'],['t','other','Other names used'],['t','addr','Street address'],['t','city','City, state, ZIP'],['t','phone','Phone','tel'],['t','email','Email','email']]],
+    ['h','Eligibility'],['grid',[['sel','age21','Are you 21 or older? (caregivers serving youth 13+ must be 21)',YN],['sel','hs','High school diploma or GED?',YN],['sel','dl','Valid driver\'s license?',YN],['sel','auth9','Legally authorized to work in the United States?',YN],['sel','bg','Able to pass the background checks, FBI fingerprints, TB screening and drug screen this job requires?',YN]]],
+    d.bg==='no'?['area','bgWhy','Please explain (eligibility is decided by the state background check, not by this answer alone)']:null,
+    ['h','Education'],['grid',[['sel','edu','Highest level completed',[['','Choose'],['High school / GED','High school / GED'],['Some college','Some college'],['Associate','Associate degree'],['Bachelor\'s','Bachelor\'s degree'],['Master\'s or higher','Master\'s or higher']]],['t','school','School(s)'],['t','major','Degree / major'],['t','lic','Licenses or certifications (CPR, LCCA, LPC, RN...)']]],
+    ['h','Work history (most recent first)'],['note','List every employer for at least the last 5 years, with a working phone number or email for each.'],['chk','noEmp','I have no previous employment'],
+    d.noEmp?null:['rep','emp','Employer',[['t','name','Employer name'],['t','city','City, state'],['t','phone','Phone','tel'],['t','email','Email','email'],['t','sup','Supervisor name and title'],['t','pos','Your position'],['t','start','Start (month/year)'],['t','end','End (month/year, or Present)'],['sel','kids','Did you care for or serve children in this job?',YN],['sel','ok','May we contact this employer?',YN],['t','duties','Main duties'],['t','why','Reason for leaving']],true],
+    d.noEmp?null:['area','gaps','Explain any gaps in employment'],['area','exp','Experience working with children or youth'],
+    ['h','References (3 required)'],['note','At least 2 must not be related to you. If you have worked with children, include a current or former supervisor from that work.'],
+    ['rep','refs','Reference',[['t','name','Name'],['t','how','How you know them'],['sel','rel','Related to you?',YN],['t','yrs','Years known'],['t','phone','Phone','tel'],['t','email','Email','email'],['sel','sup','Supervised your work with children?',YN]],false],
+    ['h','Certification and authorization'],['chk','auth','I authorize '+(P.o||'the agency')+' to contact my previous employers and the references listed above about my employment history and my suitability to work with children, and I release them from liability for the information they provide.'],
+    ['chk','cert','I certify that the information on this application is true and complete. I understand that false or missing information may disqualify me or lead to termination, and that employment depends on clearing the required background checks, pre-employment screening, TB screening and drug screen.']];
+  if(k==='w4') return [
+    ['note','This prints on the official 2026 IRS Form W-4 and goes to payroll only (never to Extended Reach). Complete Step 1 and sign. Steps 2 to 4 are optional: fill them in only if they apply to you. Help: irs.gov/W4App.'],
+    ['h','Step 1: Personal information'],['grid',[['t','first','First name and middle initial'],['t','last','Last name'],['t','addr','Address'],['t','city','City or town, state and ZIP'],['t','ssn','Social Security number','text','###-##-####'],['sel','fs','Filing status',[['','Choose'],['1','Single or Married filing separately'],['2','Married filing jointly or Qualifying surviving spouse'],['3','Head of household']]]]],
+    ['h','Step 2: Multiple jobs or spouse works (optional)'],['chk','two','There are only two jobs total and they pay about the same (check this on the W-4 for both jobs)'],
+    ['h','Step 3: Dependents (optional; income $200,000 or less, $400,000 if married filing jointly)'],['grid',[['t','kids','Qualifying children under 17 (number)','number'],['t','deps','Other dependents (number)','number'],['t','other','Other credits ($)','number']]],
+    ['h','Step 4: Other adjustments (optional)'],['grid',[['t','inc4a','Other income not from jobs ($ per year)','number'],['t','ded4b','Deductions beyond the standard deduction ($)','number'],['t','extra4c','Extra withholding each pay period ($)','number']]],
+    ['chk','exempt','I claim exemption from withholding for 2026 and certify that I meet both conditions on page 2 of the W-4'],
+    ['note','Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete.']];
+  if(k==='i9') return [
+    ['note','Form I-9, Section 1 (official edition 01/20/25). It goes to payroll only. On your first day, bring your original documents (for example a driver license and Social Security card, or a passport) so the office can complete Section 2.'],
+    ['h','Employee information'],['grid',[['t','last','Last name (family name)'],['t','first','First name (given name)'],['t','mi','Middle initial'],['t','other','Other last names used (if any)'],['t','addr','Address (street number and name)'],['t','apt','Apt. number (if any)'],['t','city','City or town'],['t','st','State'],['t','zip','ZIP code'],['t','dob','Date of birth','date'],['t','ssn','U.S. Social Security number','text','###-##-####'],['t','email','Email (optional)','email'],['t','phone','Telephone (optional)','tel']]],
+    ['h','Citizenship or immigration status'],['sel','cit','I attest, under penalty of perjury, that I am:',[['','Choose one'],['1','1. A citizen of the United States'],['2','2. A noncitizen national of the United States'],['3','3. A lawful permanent resident'],['4','4. A noncitizen authorized to work']]],
+    d.cit==='3'?['grid',[['t','lpr','USCIS or A-Number']]]:null,
+    d.cit==='4'?['grid',[['t','exp','Work authorization expires (if any)','date'],['t','anum','USCIS A-Number'],['t','i94','Form I-94 admission number'],['t','pass','Foreign passport number and country']]]:null,
+    ['note','I am aware that federal law provides for imprisonment and/or fines for false statements, or the use of false documents, in connection with the completion of this form. I attest, under penalty of perjury, that this information, including my selection of the box attesting to my citizenship or immigration status, is true and correct.']];
+  if(k==='dd') return [
+    ['note','Goes to payroll only (never to Extended Reach). Your bank numbers are sealed when sent and are not saved on this page or in the office tracker.'],
+    ['grid',[['t','name','Your name']]],
+    ['h','Account 1'],['grid',[['t','bank','Bank or credit union name'],['t','rt','Routing number (9 digits)'],['t','acct','Account number'],['t','acctC','Confirm account number'],['sel','acctType','Account type',[['checking','Checking'],['savings','Savings']]],['sel','split','Deposit',[['full','Entire net pay'],['amount','A set dollar amount'],['percent','A percentage of net pay']]],d.split&&d.split!=='full'?['t','amount',d.split==='amount'?'Amount ($)':'Percent (%)','number']:null]],
+    ['chk','two','Deposit the rest of my net pay to a second account'],
+    d.two?['grid',[['t','bank2','Bank name (account 2)'],['t','rt2','Routing number (account 2)'],['t','acct2','Account number (account 2)'],['t','acctC2','Confirm account number (account 2)'],['sel','acctType2','Account type (account 2)',[['checking','Checking'],['savings','Savings']]]]]:null,
+    ['note','I authorize '+(P.o||'the agency')+' and its payroll provider to deposit my net pay electronically into the account(s) listed, and, if an amount is deposited in error, to correct it by an adjusting entry to the same account. This authorization stays in effect until '+(P.o||'the agency')+' receives written notice from me to change or cancel it.'],
+    ['note','If payroll asks, bring a voided check or a bank letter showing the routing and account numbers.']];
+  if(k==='f12') return [
+    ['note','Texas HHSC Pre-Employment Affidavit (Human Resources Code §42.0563). No notary is needed. Your answers are sent to the office sealed and are not kept on this page.'],
+    ['h','I swear or affirm the following'],['sel','ans','Answer',[['','Choose'],['never','I have NEVER been charged with, adjudicated for, or convicted of having an inappropriate relationship with a minor'],['have','I HAVE been charged with, adjudicated for, or convicted of having an inappropriate relationship with a minor']]],
+    d.ans==='have'?['note','List all relevant facts (details about the incident, the responding law enforcement agency and the date). Write "none" where there is nothing.']:null,
+    d.ans==='have'?['area','c1','Charge 1: all relevant facts']:null, d.ans==='have'?['sel','c1tf','Charge 1 was determined to be',[['','Choose'],['t','True'],['f','False']]]:null,
+    d.ans==='have'?['area','c2','Charge 2: all relevant facts (or none)']:null, d.ans==='have'?['sel','c2tf','Charge 2 was determined to be',[['','Choose'],['t','True'],['f','False']]]:null,
+    d.ans==='have'?['area','adj','Adjudications: all relevant facts (or none)']:null, d.ans==='have'?['area','conv','Convictions: all relevant facts (or none)']:null,
+    ['h','Declaration of applicant'],['grid',[['t','first','First name'],['t','mid','Middle name'],['t','last','Last name'],['t','dob','Date of birth','date'],['t','aStreet','Street address'],['t','aCity','City'],['t','aState','State'],['t','aZip','ZIP code'],['t','state','Signed in state of'],['t','county','County of']]],
+    ['note','I declare under penalty of perjury that the foregoing is true and correct. I understand that failure to disclose the information required by this affidavit is grounds for termination of employment.']];
+  const ID=[['','Choose'],['dl','Driver license'],['sid','State ID'],['sin','Canadian SIN'],['pass','Passport'],['prc','Permanent residency card'],['mil','Military ID']];
+  return [
+    ['note','DFPS Form F-500-2971c, Request for Background Check. Type it from your Social Security card or driver license. It is sent to the office sealed; your Social Security number, ID numbers and date of birth are not saved on this page or in the office tracker.'],
+    ['h','Name'],['grid',[['t','first','First name'],['t','mid','Middle name'],['t','last','Last name']]],d.mid?null:['chk','noMid','No middle name'],['chk','noOther','No other names'],
+    d.noOther?null:['grid',[['t','oFirst','Other first names'],['t','oMid','Other middle names'],['t','oLast','Other last names (married, maiden, alias)']]],
+    ['h','Home address and personal details'],['grid',[['t','street','Home address (street)'],['t','city','City'],['t','st','State'],['t','zip','ZIP code'],['t','county','County of residence'],['t','phone','Telephone','tel'],['sel','ptype','Phone type',[['','Choose'],['r','Residence'],['c','Cell'],['b','Business']]],['t','dob','Date of birth','date'],['sel','gender','Gender',[['','Choose'],['m','Male'],['f','Female']]]]],
+    ['h','Social Security number'],['grid',[['sel','hasSsn','Do you have a Social Security number?',[['','Choose'],['y','Yes'],['n','No']]],d.hasSsn==='y'?['t','ssn','Social Security number','text','###-##-####']:null,d.hasSsn==='n'?['sel','idType','Alternate number type',ID]:null,d.hasSsn==='n'&&d.idType?['t','idNo','Number']:null,d.hasSsn==='n'&&(d.idType==='dl'||d.idType==='sid')?['t','idState','State']:null,d.hasSsn==='n'&&d.idType==='pass'?['t','idState','Country']:null]],
+    ['h','Residence history'],['grid',[['sel','outTx','Lived outside Texas in the last five years?',[['','Choose'],['y','Yes'],['n','No']]],['t','bCity','Birth city'],['t','bState','Birth state']]],['area','prior','All previous physical addresses'],
+    ['h','Ethnicity and race'],['sel','eth','Ethnicity (must accompany race)',[['','Choose'],['h','Hispanic'],['n','Non-Hispanic']]],['multi','race','Race (check all that apply)',[['white','White'],['black','Black'],['asian','Asian'],['aian','American Indian or Alaskan Native'],['nhpi','Native Hawaiian or Pacific Islander']]],
+    ['h','Driving and FBI check'],['grid',[['sel','drive','Will you ever drive DFPS clients?',[['','Choose'],['y','Yes'],['n','No']]],d.drive==='y'?['t','drvNo','Driver license number']:null,d.drive==='y'?['t','drvState','License state']:null,['t','email','Your email','email'],['sel','fbi','Type of FBI check',[['','Choose'],['init','Initial check'],['24','24-month check'],['prev','Previously completed an FBI fingerprint check through DFPS']]]]]] }
+const okContact=x=>/\d{7,}/.test(String(x.phone||'').replace(/\D/g,''))||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email||'');
+function sfMissing(k,d){ const m=[]; const sig=d.sig&&d.sig.img;
+  if(k==='app'){ if(!d.position) m.push('position'); if(!d.first||!d.last) m.push('first and last name'); if(!d.phone&&!d.email) m.push('your phone or email'); if(['age21','hs','auth9','bg'].some(x=>!d[x])) m.push('eligibility answers'); if(!d.edu) m.push('education');
+    if(!d.noEmp){ const es=(d.emp||[]).filter(e=>e.name); if(!es.length) m.push('at least one employer (or check no previous employment)'); es.forEach(e=>{ if(!okContact(e)) m.push('a phone or email for '+e.name); if(!e.kids) m.push('whether '+e.name+' involved children'); if(!e.ok) m.push('whether we may contact '+e.name) }) }
+    const rs=(d.refs||[]).filter(r=>r.name); if(rs.length<3) m.push('3 references'); rs.forEach(r=>{ if(!okContact(r)) m.push('a phone or email for '+r.name); if(!r.rel) m.push('whether '+r.name+' is related') }); if(rs.filter(r=>r.rel==='no').length<2) m.push('at least 2 unrelated references');
+    if(!d.noEmp&&(d.emp||[]).some(e=>e.name&&e.kids==='yes')&&!rs.some(r=>r.sup==='yes')) m.push('a reference who supervised your work with children'); if(!d.auth) m.push('authorization to contact'); if(!d.cert) m.push('certification') }
+  if(k==='f12'){ if(!d.ans) m.push('the sworn answer'); if(d.ans==='have'&&!(d.c1||'').trim()) m.push('the facts for each charge (or none)'); if(d.ans==='have'&&(d.c1||'').trim()&&!/^none\.?$/i.test(d.c1.trim())&&!d.c1tf) m.push('whether charge 1 was true or false'); if(d.ans==='have'&&(d.c2||'').trim()&&!/^none\.?$/i.test(d.c2.trim())&&!d.c2tf) m.push('whether charge 2 was true or false'); if(!d.first||!d.last) m.push('your name'); if(!d.dob) m.push('date of birth'); if(!d.aStreet||!d.aCity||!d.aState||!d.aZip) m.push('street, city, state and ZIP'); if(!d.state||!d.county) m.push('state and county') }
+  const aba=v=>{ const t=String(v||'').replace(/\D/g,''); if(t.length!==9) return false; const n=t.split('').map(Number); return (3*(n[0]+n[3]+n[6])+7*(n[1]+n[4]+n[7])+(n[2]+n[5]+n[8]))%10===0 };
+  if(k==='w4'){ if(!d.first||!d.last) m.push('first and last name'); if(!d.addr) m.push('address'); if(!d.city) m.push('city, state and ZIP'); if(!/^\d{3}-?\d{2}-?\d{4}$/.test((d.ssn||'').trim())) m.push('a 9-digit Social Security number'); if(!d.fs) m.push('filing status') }
+  if(k==='i9'){ if(!d.last||!d.first) m.push('first and last name'); if(!d.addr) m.push('address'); if(!d.city) m.push('city'); if(!d.zip) m.push('ZIP code'); if(!d.dob) m.push('date of birth'); if(d.ssn&&!/^\d{3}-?\d{2}-?\d{4}$/.test(d.ssn.trim())) m.push('a 9-digit Social Security number (or leave it blank)'); if(!d.cit) m.push('citizenship or immigration status'); if(d.cit==='3'&&!d.lpr) m.push('USCIS or A-Number'); if(d.cit==='4'&&!(d.anum||d.i94||d.pass)) m.push('A-Number, I-94 number or foreign passport') }
+  if(k==='dd'){ if(!d.name) m.push('your name'); if(!d.bank) m.push('bank name'); if(!aba(d.rt)) m.push('a valid 9-digit routing number'); if(!d.acct) m.push('account number'); else if(d.acct!==d.acctC) m.push('matching account numbers'); if(d.split&&d.split!=='full'&&!(+d.amount>0)) m.push('deposit amount');
+    if(d.two){ if(!d.bank2) m.push('bank name (account 2)'); if(!aba(d.rt2)) m.push('a valid routing number (account 2)'); if(!d.acct2) m.push('account number (account 2)'); else if(d.acct2!==d.acctC2) m.push('matching account numbers (account 2)') } }
+  if(k==='f71'){ if(!d.first||!d.last) m.push('first and last name'); if(!d.street||!d.city||!d.st||!d.zip) m.push('home address, city, state and ZIP'); if(!d.county) m.push('county of residence'); if(!d.dob) m.push('date of birth'); if(!d.gender) m.push('gender'); if(!d.hasSsn) m.push('whether you have a Social Security number'); if(d.hasSsn==='y'&&!/^\d{3}-?\d{2}-?\d{4}$/.test((d.ssn||'').trim())) m.push('a 9-digit Social Security number'); if(d.hasSsn==='n'&&(!d.idType||!d.idNo)) m.push('alternate ID type and number');
+    if(!d.outTx) m.push('lived outside Texas'); if(!d.bCity||!d.bState) m.push('birth city and state'); if(!d.eth) m.push('ethnicity'); if(!(d.race||[]).length) m.push('race'); if(!d.drive) m.push('whether you will drive DFPS clients'); if(d.drive==='y'&&!d.drvNo) m.push('driver license number'); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')) m.push('your email'); if(!d.fbi) m.push('type of FBI check') }
+  if(!sig) m.push('your signature'); return m }
+function sigPadEl(cur,onSet){ const w=el('div','sigbox'); const cv=document.createElement('canvas'); cv.width=600; cv.height=188; const cx=cv.getContext('2d'); const fill=()=>{ cx.fillStyle='#fff'; cx.fillRect(0,0,600,188) }; fill();
+  let drew=false, down=false, last=null; if(cur&&cur.img){ const im=new Image(); im.onload=()=>cx.drawImage(im,0,0,600,188); im.src=cur.img; drew=true }
+  const pt=e=>{ const r=cv.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return [(t.clientX-r.left)*600/r.width,(t.clientY-r.top)*188/r.height] };
+  const start=e=>{ e.preventDefault(); down=true; last=pt(e) }, move=e=>{ if(!down) return; e.preventDefault(); const p=pt(e); cx.strokeStyle='#0a1a40'; cx.lineWidth=3.2; cx.lineCap='round'; cx.beginPath(); cx.moveTo(last[0],last[1]); cx.lineTo(p[0],p[1]); cx.stroke(); last=p; drew=true }, end=()=>{ if(!down) return; down=false; if(drew) onSet(cv.toDataURL('image/jpeg',0.6)) };
+  cv.addEventListener('mousedown',start); cv.addEventListener('mousemove',move); window.addEventListener('mouseup',end); cv.addEventListener('touchstart',start,{passive:false}); cv.addEventListener('touchmove',move,{passive:false}); cv.addEventListener('touchend',end);
+  const clr=el('button','btn ghost','Clear signature'); clr.type='button'; clr.onclick=()=>{ fill(); drew=false; onSet('') };
+  w.append(el('div','hint','Sign with your finger or mouse in the box.'),cv,clr); return w }
+function sform(k){ clearInterval(timer); const dk='ea-form-'+P.c+'-'+k; let d=(k==='app'&&store.get(dk,null))||sfBlank(k); d.sig=d.sig||{}; let review=false;
+  const save=()=>{ if(k==='app') store.set(dk,d) };
+  const field=(f,obj,re)=>{ if(!f) return null; const [ty,key,lab,a,b]=f;
+    if(ty==='chk'){ const l=el('label','att'); const c=document.createElement('input'); c.type='checkbox'; c.checked=!!obj[key]; c.onchange=()=>{ obj[key]=c.checked; save(); re() }; l.append(c,el('span',null,lab)); return l }
+    const l=el('label','fld'); l.appendChild(el('span',null,lab)); let i;
+    if(ty==='sel'){ i=document.createElement('select'); a.forEach(([v,t])=>i.add(new Option(t,v))); i.value=obj[key]||''; i.onchange=()=>{ obj[key]=i.value; save(); re() } }
+    else { i=document.createElement(ty==='area'?'textarea':'input'); if(ty==='area') i.rows=3; else i.type=a||'text'; if(b) i.placeholder=b; i.value=obj[key]||''; i.oninput=()=>{ obj[key]=i.value; save() } }
+    l.appendChild(i); return l };
+  function draw(){ const V=$('#view'); V.textContent=''; $('#ttl').textContent=SF_NAME[k]; const c=el('div','card sform'); c.appendChild(el('h2',null,SF_NAME[k])); const re=()=>{ const y=window.scrollY; draw(); window.scrollTo(0,y) };
+    if(!review){ sfSchema(k,d).forEach(f=>{ if(!f) return; const [ty,a,b,cc,dd]=f;
+        if(ty==='h') c.appendChild(el('h3',null,a)); else if(ty==='note') c.appendChild(el('p','hint',a));
+        else if(ty==='grid'){ const g=el('div','fgrid'); a.forEach(x=>{ const e=field(x,d,re); if(e) g.appendChild(e) }); c.appendChild(g) }
+        else if(ty==='multi'){ const w=el('div','fld'); w.appendChild(el('span',null,b)); const r=el('div','mrow'); cc.forEach(([v,t])=>{ const l=el('label','mchk'); const x=document.createElement('input'); x.type='checkbox'; x.checked=(d[a]||[]).includes(v); x.onchange=()=>{ d[a]=(d[a]||[]).filter(q=>q!==v).concat(x.checked?[v]:[]); save() }; l.append(x,el('span',null,t)); r.appendChild(l) }); w.appendChild(r); c.appendChild(w) }
+        else if(ty==='rep'){ d[a]=d[a]&&d[a].length?d[a]:[{}]; d[a].forEach((o,i)=>{ const box=el('div','repbox'); box.appendChild(el('b',null,b+' '+(i+1))); const g=el('div','fgrid'); cc.forEach(x=>{ const e=field(x,o,re); if(e) g.appendChild(e) }); box.appendChild(g); if(dd&&d[a].length>1){ const rm=el('button','btn ghost','Remove'); rm.type='button'; rm.onclick=()=>{ d[a].splice(i,1); save(); re() }; box.appendChild(rm) } c.appendChild(box) }); if(dd){ const ad=el('button','btn ghost','+ Add another '+b.toLowerCase()); ad.type='button'; ad.onclick=()=>{ d[a].push({}); save(); re() }; c.appendChild(ad) } }
+        else { const e=field(f,d,re); if(e) c.appendChild(e) } });
+      c.appendChild(el('h3',null,'Signature')); c.appendChild(sigPadEl(d.sig,img=>{ d.sig=img?{img,w:600,h:188,name:[d.first,d.last].filter(Boolean).join(' ')||d.name||P.n||'',date:today()}:{}; save() }));
+      const msg=el('div','hint'); const r=el('div','row'); const bk=el('button','btn ghost','◀ My steps'); bk.type='button'; bk.onclick=()=>go('steps'); const nx=el('button','btn','Review ▶'); nx.type='button';
+      nx.onclick=()=>{ const m=sfMissing(k,d); if(m.length){ msg.textContent='Still needed: '+m.join(', ')+'.'; msg.style.color='#b3261e'; return } review=true; draw(); window.scrollTo(0,0) }; r.append(bk,nx); c.append(r,msg) }
+    else { c.appendChild(el('p',null,'Check your answers. Press Edit to fix anything, then press Sign and send.')); const tb=el('div','rev'); const show=(lab,v)=>{ if(v==null||v===''||v===false) return; const r=el('div','rv'); r.append(el('span',null,lab),el('b',null,v===true?'Yes':String(v))); tb.appendChild(r) };
+      const lab=(opts,v)=>{ const o=(opts||[]).find(x=>x[0]===v); return o?o[1]:v };
+      sfSchema(k,d).forEach(f=>{ if(!f) return; const [ty,a,b,cc]=f; if(ty==='h'){ tb.appendChild(el('h4',null,a)) } else if(ty==='grid') a.forEach(x=>{ if(x) show(x[2],x[0]==='sel'?lab(x[3],d[x[1]]):(x[1]==='ssn'?'•••-••-'+String(d.ssn||'').slice(-4):/^(acct|acctC|acct2|acctC2|rt|rt2)$/.test(x[1])&&d[x[1]]?'•••• '+String(d[x[1]]).slice(-4):d[x[1]])) }); else if(ty==='sel') show(b,lab(cc,d[a])); else if(ty==='chk') show(b,d[a]?true:''); else if(ty==='t'||ty==='area') show(b,d[a]); else if(ty==='multi') show(b,(d[a]||[]).map(v=>lab(cc,v)).join(', '));
+        else if(ty==='rep') (d[a]||[]).filter(o=>o.name).forEach((o,i)=>show(b+' '+(i+1),cc.map(x=>x[0]==='sel'?(o[x[1]]?x[2]+': '+lab(x[3],o[x[1]]):''):o[x[1]]).filter(Boolean).join(' · '))) });
+      if(d.sig&&d.sig.img){ const im=el('img','sigimg'); im.src=d.sig.img; im.alt='Your signature'; tb.appendChild(im) } c.appendChild(tb);
+      const msg=el('div','hint'); const r=el('div','row'); const ed=el('button','btn ghost','◀ Edit'); ed.type='button'; ed.onclick=()=>{ review=false; draw() }; const sb=el('button','btn blue','✍ Sign and send'); sb.type='button';
+      sb.onclick=async()=>{ sb.disabled=true; ed.disabled=true; msg.style.color=''; msg.textContent='Sending securely…';
+        try{ if(k==='f12') d.addr=[d.aStreet,d.aCity,[d.aState,d.aZip].filter(Boolean).join(' ')].filter(Boolean).join(', '); const sealed=await seal({k,v:1,at:new Date().toISOString(),d}); await fsSend({code:P.c,name:P.n,training:SF_NAME[k],kind:'form;'+k+';'+(P.fk&&P.fk[k]||''),completed:today(),answers:'ENC:'+sealed}); markSent('sf:'+k); if(k==='app') store.set(dk,null); (SF_SECRET[k]||[]).forEach(x=>d[x]=''); d.sig={};
+          c.textContent=''; c.appendChild(el('h2',null,'✓ Signed and sent')); c.appendChild(el('p',null,'The office received it. Once the office tracker files it (usually within the hour), a signed copy is emailed to you. It shows as done here the next time the office sends you your link.')); const b2=el('button','btn','Back to my steps'); b2.type='button'; b2.onclick=()=>go('steps'); c.appendChild(b2) }
+        catch(e){ sb.disabled=false; ed.disabled=false; msg.style.color='#b3261e'; msg.textContent=e.message||'Could not send. Try again.' } };
+      r.append(ed,sb); c.append(r,msg) }
+    V.appendChild(c) }
+  draw(); window.scrollTo(0,0) }
+
+/* ---------- upload ---------- */
+function upload(x){ clearInterval(timer); $('#ttl').textContent='Upload'; const url=formUrl({code:P.c,name:P.n,training:x.t,kind:'upload;'+x.k,completed:zDate(today())}); const what=x.form?'document':'certificate'; const V=$('#view'); V.textContent=''; window.scrollTo(0,0);
+  if(isFS()){ const c=el('div','card'); c.appendChild(el('h3',null,x.t)); c.appendChild(el('p',null,'Attach your '+what+' (PDF or a clear photo, up to 10 MB) and press Send. It goes straight to the office.'));
+    const fl=el('label','fld'); fl.appendChild(el('span',null,x.form?'Document':'Certificate')); const fi=document.createElement('input'); fi.type='file'; fi.accept='.pdf,image/*'; fl.appendChild(fi); c.appendChild(fl);
+    const dl=el('label','fld'); dl.appendChild(el('span',null,x.form?(/insurance/i.test(x.t)?'Policy expiration date':/driver license/i.test(x.t)?'Expiration date on the license':'Today\'s date'):'Date you finished the training')); const di=document.createElement('input'); di.type='date'; di.value=today(); di.max=(x.form&&/insurance|driver license/i.test(x.t))?'':today(); if(x.form&&/driver license/i.test(x.t)) di.value=''; dl.appendChild(di); c.appendChild(dl);
+    const msg=el('div','hint'); c.appendChild(msg); const r=el('div','row'); const bk=el('button','btn ghost','◀ Back'); bk.type='button'; bk.onclick=()=>go(x.form?'steps':'train'); const sb=el('button','btn blue','⬆ Send to the office'); sb.type='button';
+    sb.onclick=async()=>{ const fobj=fi.files&&fi.files[0]; if(!fobj){ msg.textContent='Choose the file first.'; return } if(fobj.size>10*1024*1024){ msg.textContent='That file is over 10 MB. Take a smaller photo or a PDF.'; return } if(!di.value){ msg.textContent='Set the date.'; return }
+      sb.disabled=true; bk.disabled=true; msg.textContent='Sending…'; try{ await fsSend({code:P.c,name:P.n,training:x.t,kind:'upload;'+x.k,completed:zDate(di.value)},fi); markSent((x.form?'f:':'')+x.k); c.textContent=''; c.appendChild(el('h3',null,'✓ Sent')); c.appendChild(el('p',null,'The office got your '+what+' for '+x.t+'. It shows as on file once the office tracker picks it up, usually within the hour.')); const b2=el('button','btn','Done'); b2.type='button'; b2.onclick=()=>go(x.form?'steps':'train'); c.appendChild(b2) }
+      catch(e){ sb.disabled=false; bk.disabled=false; msg.textContent=e.message } };
+    r.append(bk,sb); c.appendChild(r); V.appendChild(c); return }
+  if(!url){ V.appendChild(el('div','card','The upload form is not set up yet. Email your '+what+' to your supervisor.')); return }
+  const c=el('div','card'); c.appendChild(el('h3',null,x.t)); const ol=el('ol'); ['Press Open the upload form. It opens in a new tab with your name and '+(x.form?'the document':'the training')+' filled in.',x.form?'Set the date (for insurance, the policy expiration date).':'Set the date you finished the training.','Attach your '+what+' (PDF or a clear photo) and press Submit.','Come back to this tab and press I submitted it.'].forEach(s=>ol.appendChild(el('li',null,s))); c.appendChild(ol);
+  const r=el('div','row'); const bk=el('button','btn ghost','◀ Back'); bk.type='button'; bk.onclick=()=>go(x.form?'steps':'train'); const op=el('a','btn blue','⬆ Open the upload form'); op.href=url; op.target='_blank'; op.rel='noopener'; const dn=el('button','btn ghost','✓ I submitted it'); dn.type='button'; dn.onclick=()=>{ markSent((x.form?'f:':'')+x.k); go(x.form?'steps':'train') }; r.append(bk,op,dn); c.appendChild(r); V.appendChild(c) }
+
+/* ---------- built-in course ---------- */
+function course(x){ $('#ttl').textContent='Training'; const K=C[x.c]; const sk='ea-crs-'+P.c+'-'+x.c; let st=store.get(sk,null)||{step:0,max:-1,cur:0,att:{},ans:{},tries:0};
+  const save=()=>store.set(sk,st); const N=['Slides','Attest','Quiz','Send'];
+  function draw(){ clearInterval(timer); const V=$('#view'); V.textContent=''; const steps=el('div','steps'); N.forEach((n,i)=>steps.appendChild(el('span',i===st.step?'on':i<st.step?'done':'',(i<st.step?'✓ ':'')+n)));
+    const head=el('div','card'); head.appendChild(el('h2',null,K.t)); head.style.marginBottom='0'; head.appendChild(el('div','hint',(K.hrs?'About '+K.hrs+(K.hrs==1?' hour':' hours')+' · ':'')+K.n+' slides · '+K.quiz.length+'-question quiz')); V.appendChild(head); V.appendChild(steps);
+    const c=el('div','card'); V.appendChild(c);
+    const back=el('button','btn ghost','◀ Trainings'); back.type='button'; back.onclick=()=>go('train');
+    if(st.step===0){ const n=K.n; c.appendChild(el('div','hint','Slide '+(st.cur+1)+' of '+n)); const bar=el('div','bar'); const bi=el('i'); bi.style.width=((Math.max(st.max,st.cur-1)+1)/n*100)+'%'; bar.appendChild(bi); c.appendChild(bar);
+      const im=el('img','slide'); im.alt='Slide '+(st.cur+1); im.src='../exceptional/slides/'+K.pdf+'/s-'+String(st.cur+1).padStart(2,'0')+'.jpg'; c.appendChild(im);
+      if(st.cur+1<n){ const pre=new Image(); pre.src='../exceptional/slides/'+K.pdf+'/s-'+String(st.cur+2).padStart(2,'0')+'.jpg' }
+      const r=el('div','row'); const bk=el('button','btn ghost','◀ Back'); bk.type='button'; bk.disabled=st.cur===0; bk.onclick=()=>{ st.cur--; save(); draw() };
+      const last=st.cur===n-1; const nx=el('button','btn',last?'Finish slides ✓':'Next ▶'); nx.type='button'; const h=el('span','hint'); r.append(bk,h,nx); c.appendChild(r); const r2=el('div','row'); r2.appendChild(back); c.appendChild(r2);
+      const until=st.cur>st.max?Date.now()+(K.minSec||5)*1000:0; const tick=()=>{ const left=Math.ceil((until-Date.now())/1000); nx.disabled=left>0; h.textContent=left>0?'Read this slide. Next unlocks in '+left+' s':'Slides go in order.' }; tick(); timer=setInterval(tick,300);
+      nx.onclick=()=>{ if(nx.disabled) return; st.max=Math.max(st.max,st.cur); if(last) st.step=1; else st.cur++; save(); draw(); window.scrollTo(0,0) } }
+    if(st.step===1){ c.appendChild(el('h2',null,'Attest')); const A=[['rev','I viewed every slide of the '+K.t+' training.'],['und','I understand the material and how it applies to my job.'],['own','I will take the quiz myself, without help.']];
+      const go=el('button','btn','Start the quiz ▶'); go.type='button';
+      A.forEach(([k,tx])=>{ const l=el('label','att'); const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!st.att[k]; cb.onchange=()=>{ st.att[k]=cb.checked; save(); go.disabled=!A.every(a=>st.att[a[0]]) }; l.append(cb,el('span',null,tx)); c.appendChild(l) });
+      go.disabled=!A.every(a=>st.att[a[0]]); go.onclick=()=>{ st.step=2; save(); draw(); window.scrollTo(0,0) };
+      const r=el('div','row'); const bk=el('button','btn ghost','◀ Review slides'); bk.type='button'; bk.onclick=()=>{ st.step=0; st.cur=0; save(); draw() }; r.append(bk,go); c.appendChild(r) }
+    if(st.step===2){ c.appendChild(el('h2',null,'Knowledge check')); c.appendChild(el('div','hint','Answer all '+K.quiz.length+' questions. You need '+K.pass+' correct to pass. You can try again.'));
+      const res=el('div'); c.appendChild(res); const qs=[];
+      K.quiz.forEach((q,qi)=>{ const b=el('div','q'); b.appendChild(el('p',null,(qi+1)+'. '+q[0])); q[1].forEach((o,oi)=>{ const l=el('label'); const r=document.createElement('input'); r.type='radio'; r.name='q'+qi; r.checked=st.ans[qi]===oi; r.onchange=()=>{ st.ans[qi]=oi; save() }; l.append(r,el('span',null,o)); b.appendChild(l) }); const w=el('div','why'); b.appendChild(w); qs.push([b,w]); c.appendChild(b) });
+      const r=el('div','row'); r.appendChild(back); const go=el('button','btn','Check my answers'); go.type='button'; r.appendChild(go); c.appendChild(r);
+      go.onclick=()=>{ const miss=K.quiz.findIndex((q,qi)=>st.ans[qi]==null); if(miss>=0){ alert('Answer question '+(miss+1)+' first.'); qs[miss][0].scrollIntoView({behavior:'smooth',block:'center'}); return }
+        st.tries++; let n=0; K.quiz.forEach((q,qi)=>{ if(st.ans[qi]===q[2]) n++ }); const pass=n>=K.pass;
+        K.quiz.forEach((q,qi)=>{ const ok=st.ans[qi]===q[2]; qs[qi][0].className='q '+(ok?'right':'wrong'); qs[qi][1].textContent=ok?'✓ Correct.':pass?'✗ '+q[3]:'✗ Not correct. Review the slides and try again.' });
+        res.textContent=''; if(pass){ st.score=n; st.date=today(); save(); res.appendChild(el('div','score ok','Passed: '+n+' of '+K.quiz.length+' correct.')); go.textContent='Send my result ▶'; go.onclick=()=>{ st.step=3; save(); draw(); window.scrollTo(0,0) } }
+        else { save(); res.appendChild(el('div','score bad','Not yet: '+n+' of '+K.quiz.length+' correct. You need '+K.pass+'. Change the answers marked in red and check again.')) }
+        res.scrollIntoView({behavior:'smooth'}) } }
+    if(st.step===3){ c.appendChild(el('h2',null,'Send your result to the office'));
+      const ans=K.quiz.map((q,qi)=>(qi+1)+'='+String.fromCharCode(65+st.ans[qi])+(st.ans[qi]===q[2]?'':'*')).join(' ');
+      const url=formUrl({code:P.c,name:P.n,training:K.t,kind:'course;'+x.c+';'+x.k,completed:zDate(st.date||today()),score:st.score+'/'+K.quiz.length,answers:ans+' ; tries '+st.tries});
+      if(isFS()){ c.appendChild(el('p',null,'Press Send my result. Your score goes straight to the office.')); c.appendChild(el('p','hint',x.c==='hb'?'This is part 1 of your orientation. Your Orientation Certificate is issued after you finish the rest of orientation in person with your supervisor: the home walk-through, the supervision and safety review, and your signature. The certificate is then emailed to you and to Extended Reach.':'Your certificate is made by the office and emailed to you and to Extended Reach.'));
+        const msg=el('div','hint'); const r=el('div','row'); r.appendChild(back); const sb=el('button','btn blue','📨 Send my result'); sb.type='button'; r.appendChild(sb); c.append(r,msg);
+        sb.onclick=async()=>{ sb.disabled=true; msg.textContent='Sending…'; try{ await fsSend({code:P.c,name:P.n,training:K.t,kind:'course;'+x.c+';'+x.k,completed:zDate(st.date||today()),score:st.score+'/'+K.quiz.length,answers:ans+' ; tries '+st.tries}); markSent(x.k); c.textContent=''; c.appendChild(el('h2',null,'✓ Result sent')); c.appendChild(el('p',null,'Great work. The office got your result for '+K.t+'.'+(x.c==='hb'?'':' Your certificate will be emailed to you.'))); if(x.c==='hb'){ const nb=el('div','card'); nb.style.cssText='background:#fffbe6;border:2px solid #f5c400;margin:10px 0'; nb.appendChild(el('b',null,'Next: finish orientation in person')); nb.appendChild(el('p',null,'This is part 1 of your orientation. Your Orientation Certificate is issued after you finish the rest of orientation in person with your supervisor: the home walk-through, the supervision and safety review, and your signature. The certificate is then emailed to you and to Extended Reach.')); c.appendChild(nb) } const b2=el('button','btn','Back to trainings'); b2.type='button'; b2.onclick=()=>go('train'); c.appendChild(b2) }
+          catch(e){ sb.disabled=false; msg.textContent=e.message } }; return }
+      c.appendChild(el('p',null,'Press Send my result. A short form opens in a new tab with everything filled in. Press Submit there, then come back and press I submitted it.'));
+      c.appendChild(el('p','hint','Your certificate is made by the office and emailed to you and to Extended Reach.'));
+      const r=el('div','row'); r.appendChild(back); const op=el('a','btn blue','📨 Send my result'); if(url){ op.href=url; op.target='_blank'; op.rel='noopener' } else { op.href='#'; op.onclick=e=>{ e.preventDefault(); alert('The result form is not set up yet. Tell your supervisor you passed.') } }
+      const dn=el('button','btn ghost','✓ I submitted it'); dn.type='button'; dn.onclick=()=>{ markSent(x.k); go('train') }; r.append(op,dn); c.appendChild(r) } }
+  draw(); window.scrollTo(0,0) }
+
+
+
+async function boot(){ try{ C=await (await fetch('courses.json',{cache:'no-cache'})).json() }catch(e){ C={} } go('home') }
+async function start(){ const h=new URLSearchParams(location.hash.slice(1)); const enc=h.get('e'); if(enc){ signIn(enc); return } P=null;
+  if(!P){ document.querySelector('.app').innerHTML=''; document.querySelector('.app').style.display='block'; const e=el('div','err'); e.appendChild(el('b',null,'This link is not complete.')); e.appendChild(el('div',null,'Open the full link from your email, or ask your supervisor to send it again.')); document.querySelector('.app').appendChild(e); return }
+  await boot() }
+start();
+})();
+</script>
+</body>
+</html>
