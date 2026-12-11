@@ -212,7 +212,7 @@ function zDate(iso){ const f=(P.f&&P.f.df)||'dd-MMM-yyyy'; const d=new Date(iso+
 
 /* ---------- data helpers ---------- */
 const ST=()=>P.st||3;
-function forms(){ const S=sent(); return (P.F||[]).map(f=>Object.assign({},f,{sent:(f.sf&&S['sf:'+f.sf])||(f.k&&S['f:'+f.k])})) }
+function forms(){ const S=sent(); return (P.F||[]).filter(f=>!(f.sf==='app'||/resume or completed application/i.test(f.k||'')||/employment application or resume/i.test(f.t||''))).map(f=>Object.assign({},f,{sent:(f.sf&&S['sf:'+f.sf])||(f.k&&S['f:'+f.k])})) }
 function items(){ const S=sent(); return (P.i||[]).map(x=>Object.assign({},x,{sent:S[x.k]})) }
 const fState=f=>f.s==='d'?'done':f.sent?'sent':f.s==='w'?'sent':f.s==='o'?'office':'soon';
 const tState=x=>x.s==='d'?'done':x.sent?'sent':x.s==='l'?'late':'soon';
@@ -238,7 +238,7 @@ function home(V){ $('#ttl').textContent='Learning hub'; const first=(P.n||'').sp
   const tile=(art,title,sub,stage,onclick)=>{ const locked=stage&&stage>ST(); const t=el('button','tile'+(locked?' locked':'')); t.type='button'; const a=el('div','art'); a.appendChild(svg(ART[art])); t.appendChild(a); t.appendChild(el('h4',null,title)); t.appendChild(el('p',null,sub));
     let tag; if(locked) tag=el('span','pill lock','🔒 Locked'); else if(stage){ const L=F.filter(f=>f.g===stage&&f.s!=='o'); const d=L.filter(f=>f.s==='d').length; tag=el('span','pill '+(L.length&&d===L.length?'done':'soon'),L.length?(d===L.length?'✓ Done':d+' of '+L.length):'Office'); } if(tag){ tag.classList.add('tag'); t.appendChild(tag) }
     if(!locked) t.onclick=onclick; return t };
-  if(P.F){ if(ST()>=1) g.appendChild(tile('apply','1 · Apply','Application or resume, Form 2912, background check form and ID copies.',1,()=>go('steps')));
+  if(P.F){ if(ST()>=1) g.appendChild(tile('apply','1 · Apply','Form 2912, background check form and ID copies.',1,()=>go('steps')));
     if(ST()>=2) g.appendChild(tile('review','2 · Review and offer','Background check, your conditional offer to sign, and the drug screen at our office.',2,()=>go('steps')));
     if(ST()>=3) g.appendChild(tile('hire','3 · Hire paperwork','One e-sign packet, the notarized Form 2985, and a few uploads.',3,()=>go('steps'))) }
   const I=items(); const tt=tile('train','Trainings',I.filter(x=>x.s==='d').length+' of '+I.length+' on file'+(c.late?' · '+c.late+' past due':''),0,()=>go('train')); if(c.late){ const tg=el('span','pill late tag',c.late+' past due'); tt.appendChild(tg) } g.appendChild(tt);
