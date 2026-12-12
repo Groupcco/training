@@ -381,6 +381,7 @@ function board(JOBS){
   document.getElementById("bcopy").textContent="© "+new Date().getFullYear()+" "+(C.org||"");
   document.getElementById("blc").insertAdjacentHTML("beforeend",C.locs.map(function(l){return '<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>'}).join(""));
   var st={kw:"",lc:"",prog:""};
+  (function(){var q=(new URLSearchParams(location.search).get("loc")||"").toLowerCase();for(var i=0;i<C.locs.length;i++)if(C.locs[i].id.toLowerCase()===q){st.lc=C.locs[i].id;document.getElementById("blc").value=st.lc}})();
   function draw(){
     var on=C.posts.filter(function(p){return p.on});
     var have={};C.locs.forEach(function(l){have[l.short]=1});
