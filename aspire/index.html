@@ -180,12 +180,13 @@ function signIn(raw){ const app=document.querySelector('.app'); app.style.displa
   const rm=el('label','rm'); const cb=document.createElement('input'); cb.type='checkbox'; rm.append(cb,el('span',null,'Keep me signed in on this device'));
   const msg=el('div','lmsg'); const b=el('button','btn','Open my page'); b.type='submit'; f.append(l1,l2,rm,msg,b); c.appendChild(f); w.appendChild(c);
   const saved=store.get('ea-signin',null); if(saved&&saved.e){ e.value=saved.e; if(saved.k){ k.value=saved.k; cb.checked=true } }
+  const pv=(()=>{ try{ const h=new URLSearchParams(location.hash.slice(1)); const a=h.get('a'); if(!a) return null; h.delete('a'); history.replaceState(null,'',location.pathname+location.search+'#'+h.toString()); const o=JSON.parse(new TextDecoder().decode(b64u(a))); return o&&o.e&&o.k?o:null }catch(_){ return null } })();
   f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; b.disabled=true; b.textContent='Checking…';
     try{ P=await unlock(raw,e.value,k.value) }catch(err){ P=null }
     b.disabled=false; b.textContent='Open my page';
     if(!P){ msg.textContent='That email and access code do not match this link. Check the email from the office, or ask your supervisor for a new link.'; return }
-    store.set('ea-signin',cb.checked?{e:e.value.trim(),k:k.value.trim()}:{e:e.value.trim()}); w.remove(); app.style.display=''; await boot() };
-  if(saved&&saved.k) setTimeout(()=>f.requestSubmit(),50); else (saved&&saved.e?k:e).focus() }
+    if(!pv) store.set('ea-signin',cb.checked?{e:e.value.trim(),k:k.value.trim()}:{e:e.value.trim()}); w.remove(); app.style.display=''; await boot() };
+  if(pv){ e.value=pv.e; k.value=pv.k; cb.checked=false; setTimeout(()=>f.requestSubmit(),50) } else if(saved&&saved.k) setTimeout(()=>f.requestSubmit(),50); else (saved&&saved.e?k:e).focus() }
 async function readPayload(){ const h=new URLSearchParams(location.hash.slice(1)); const raw=h.get('p')||new URLSearchParams(location.search).get('p'); if(!raw) return null;
   const b=atob(raw.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((raw.length+3)%4)); const u=Uint8Array.from(b,c=>c.charCodeAt(0));
   if(u[0]===123) return JSON.parse(new TextDecoder().decode(u));
