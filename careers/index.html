@@ -369,13 +369,14 @@ function board(JOBS){
   var roleOf=function(p){return C.roles[p.role]||{title:p.role,summary:"",quals:[],duties:[],status:"",reports:""}};
   var locOf=function(p){for(var i=0;i<C.locs.length;i++)if(C.locs[i].id===p.loc)return C.locs[i];return{name:"",city:"",program:"",short:""}};
   var fill=function(t,l){return String(t||"").split("{org}").join(l.name)};
-  var logo=function(l){return okImg(l.logo)?'<img class="lg" src="'+l.logo+'" alt="'+esc(l.name)+' logo">':'<span class="lg ini">'+esc(l.name.split(/\s+/).filter(function(w){return /^[A-Z]/.test(w)}).slice(0,2).map(function(w){return w[0]}).join(""))+'</span>'};
+  var ini=function(l){return esc(l.name.split(/\s+/).filter(function(w){return /^[A-Z]/.test(w)}).slice(0,2).map(function(w){return w[0]}).join(""))};
+  var logo=function(l){var src=okImg(l.logo)?l.logo:(/^[\w-]+$/.test(l.id)?"logos/"+l.id+".webp":"");return src?'<img class="lg" src="'+src+'" alt="'+esc(l.name)+' logo" onerror="this.outerHTML=\'<span class=&quot;lg ini&quot;>'+ini(l)+'</span>\'">':'<span class="lg ini">'+esc(l.name.split(/\s+/).filter(function(w){return /^[A-Z]/.test(w)}).slice(0,2).map(function(w){return w[0]}).join(""))+'</span>'};
   var web=function(l){return /^https:\/\/[^\s"<>]+$/.test(l.web||"")?l.web:""};
   var title=function(p){return roleOf(p).title+" — "+locOf(p).name+" ("+locOf(p).city+")"};
   var applyUrl=function(p){return BASE+"?job="+encodeURIComponent(title(p))};
   var ago=function(d){if(!d)return"";var n=Math.floor((Date.now()-new Date(d+"T12:00"))/864e5);return n<=0?"Posted today":n===1?"Posted 1 day ago":n<30?"Posted "+n+" days ago":"Posted 30+ days ago"};
   var shifts=function(p){return ["Weekdays","Day","Evening","Overnight","Weekends","Holidays","On call"].filter(function(k){return new RegExp(k==="On call"?"on.?call":k==="Weekdays"?"weekday|monday":"\\b"+k,"i").test(p.shifts||"")})};
-  if(okImg(C.brandLogo)){var bl=document.getElementById("bLogo");bl.src=C.brandLogo;bl.alt=(C.org||"")+" logo";bl.hidden=false}
+  var bl=document.getElementById("bLogo");bl.src=okImg(C.brandLogo)?C.brandLogo:"logos/brand.webp";bl.alt=(C.org||"")+" logo";bl.hidden=false;bl.onerror=function(){bl.hidden=true};
   document.getElementById("bOrg").textContent=C.org||"Careers";document.title="Careers | "+(C.org||"");
   document.getElementById("bcopy").textContent="© "+new Date().getFullYear()+" "+(C.org||"");
   document.getElementById("blc").insertAdjacentHTML("beforeend",C.locs.map(function(l){return '<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>'}).join(""));
