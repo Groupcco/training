@@ -213,7 +213,7 @@ function zDate(iso){ const f=(P.f&&P.f.df)||'dd-MMM-yyyy'; const d=new Date(iso+
 
 /* ---------- data helpers ---------- */
 const ST=()=>P.st||3;
-function forms(){ const S=sent(); return (P.F||[]).filter(f=>!(f.sf==='app'||/resume or completed application/i.test(f.k||'')||/employment application or resume/i.test(f.t||''))).map(f=>Object.assign({},f,{sent:(f.sf&&S['sf:'+f.sf])||(f.k&&S['f:'+f.k])})) }
+function forms(){ const S=sent(); return (P.F||[]).filter(f=>!(f.sf==='app'||/resume or completed application/i.test(f.k||'')||/employment application or resume/i.test(f.t||''))).map(f=>Object.assign({},f,{sent:(f.sf&&S['sf:'+f.sf])||(f.k&&S['f:'+f.k])},(f.sf==='f12'||f.sf==='f71')?{w:''}:{})) }
 function items(){ const S=sent(); return (P.i||[]).map(x=>Object.assign({},x,{sent:S[x.k]})) }
 const fState=f=>f.s==='d'?'done':f.sent?'sent':f.s==='w'?'sent':f.s==='o'?'office':'soon';
 const tState=x=>x.s==='d'?'done':x.sent?'sent':x.s==='l'?'late':'soon';
@@ -239,7 +239,7 @@ function home(V){ $('#ttl').textContent='Learning hub'; const first=(P.n||'').sp
   const tile=(art,title,sub,stage,onclick)=>{ const locked=stage&&stage>ST(); const t=el('button','tile'+(locked?' locked':'')); t.type='button'; const a=el('div','art'); a.appendChild(svg(ART[art])); t.appendChild(a); t.appendChild(el('h4',null,title)); t.appendChild(el('p',null,sub));
     let tag; if(locked) tag=el('span','pill lock','🔒 Locked'); else if(stage){ const L=F.filter(f=>f.g===stage&&f.s!=='o'); const d=L.filter(f=>f.s==='d').length; tag=el('span','pill '+(L.length&&d===L.length?'done':'soon'),L.length?(d===L.length?'✓ Done':d+' of '+L.length):'Office'); } if(tag){ tag.classList.add('tag'); t.appendChild(tag) }
     if(!locked) t.onclick=onclick; return t };
-  if(P.F){ if(ST()>=1) g.appendChild(tile('apply','1 · Apply','Form 2912, background check form and ID copies.',1,()=>go('steps')));
+  if(P.F){ if(ST()>=1) g.appendChild(tile('apply','1 · Pre-hire paperwork','Form 2912, background check form and ID copies.',1,()=>go('steps')));
     if(ST()>=2) g.appendChild(tile('review','2 · Review and offer','Background check, your offer to sign, your W-4, I-9 and direct deposit, and the drug screen.',2,()=>go('steps')));
     if(ST()>=3) g.appendChild(tile('hire','3 · Hire paperwork','One e-sign packet, the notarized Form 2985, and a few uploads.',3,()=>go('steps'))) }
   const I=items(); const tt=tile('train','Trainings',I.filter(x=>x.s==='d').length+' of '+I.length+' on file'+(c.late?' · '+c.late+' past due':''),0,()=>go('train')); if(c.late){ const tg=el('span','pill late tag',c.late+' past due'); tt.appendChild(tg) } g.appendChild(tt);
@@ -249,7 +249,7 @@ function home(V){ $('#ttl').textContent='Learning hub'; const first=(P.n||'').sp
 /* ---------- my steps ---------- */
 function steps(V){ $('#ttl').textContent='My onboarding'; const F=forms();
   if(!P.F){ V.appendChild(el('div','card','Your paperwork is handled with the office. Your trainings are under Trainings.')); return }
-  [[1,'Apply','Send in your forms and ID copies.'],[2,'Review and offer','Once your background check clears: sign your conditional offer, and fill out your W-4, I-9 and direct deposit here.'],[3,'Hire paperwork','Sign your hire packet, get Form 2985 notarized and upload a few documents.']].forEach(([g,t,sub])=>{ if(g>ST()) return; const L=F.filter(f=>f.g===g); const locked=false; const done=L.length&&L.filter(f=>f.s!=='o').every(f=>f.s==='d');
+  [[1,'Pre-hire paperwork','Your background check forms and ID copies.'],[2,'Review and offer','Once your background check clears: sign your conditional offer, and fill out your W-4, I-9 and direct deposit here.'],[3,'Hire paperwork','Sign your hire packet, get Form 2985 notarized and upload a few documents.']].forEach(([g,t,sub])=>{ if(g>ST()) return; const L=F.filter(f=>f.g===g); const locked=false; const done=L.length&&L.filter(f=>f.s!=='o').every(f=>f.s==='d');
     const s=el('div','step'+(locked?' lock':done?' done':'')); s.appendChild(el('div','num',done?'✓':String(g))); const b=el('div'); b.appendChild(el('h4',null,t)); b.appendChild(el('div','hint',locked?'🔒 '+(g===2?'Opens after you finish step 1.':'Opens as soon as you sign your conditional offer.'):sub)); s.appendChild(b);
     if(!locked) L.forEach(f=>{ const st=fState(f); const r=el('div','fitem'); const l=el('div'); l.style.flex='1 1 260px'; l.appendChild(el('div','t',f.t)); if(st!=='done'&&f.w) l.appendChild(el('div','w',f.w));
       const a=el('div','acts'); if(st!=='done'){ if(f.l){ const o=el('a','btn ghost','↗ '+(f.lt||'Open')); o.href=f.l; o.target='_blank'; o.rel='noopener'; a.appendChild(o) } if(f.sf){ const w=el('button','btn','✍ Fill out on screen'); w.type='button'; w.onclick=()=>sform(f.sf); a.appendChild(w) } if(f.up&&f.k){ const u=el('button',f.sf?'btn ghost':'btn','⬆ Upload'+(/resume/i.test(f.t)?' resume':'')); u.type='button'; u.onclick=()=>upload({k:f.k,t:f.t,form:true}); a.appendChild(u) } } if(a.childNodes.length) l.appendChild(a);
