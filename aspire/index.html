@@ -23,6 +23,15 @@ button,a{font:inherit}
 .nav svg{width:20px;height:20px;flex:none}
 .nav:hover{background:var(--navy2);color:#fff}
 .nav.on{background:var(--yellow);color:var(--navy)}
+.nav .chev{margin-left:auto;padding:0 6px;font-size:.9rem;opacity:.8}
+.subnav{display:flex;flex-direction:column;gap:2px;margin:2px 0 6px 22px;padding-left:10px;border-left:2px solid rgba(255,255,255,.18)}
+.subnav .sub{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#cfd8ea;padding:7px 10px;border-radius:10px;cursor:pointer;font-weight:700;font-size:.88rem;text-align:left}
+.subnav .sub:hover{background:var(--navy2);color:#fff}
+.subnav .sub.on{background:rgba(255,255,255,.14);color:#fff}
+.subnav .sub.lk{opacity:.55}
+.subnav .sn{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:.75rem;flex:none}
+.subnav .lki{margin-left:auto;font-size:.8rem}
+.fitem.lkd{opacity:.6}
 .nav .cnt{margin-left:auto;background:var(--red);color:#fff;border-radius:99px;font-size:.72rem;padding:1px 8px}
 .side .foot{margin-top:auto;font-size:.8rem;color:#8e9ab3;padding:0 6px}
 main{min-width:0}
@@ -224,9 +233,12 @@ function nextUp(){ const F=forms().filter(f=>f.g<=ST()); const f=F.find(f=>f.s==
 
 /* ---------- shell ---------- */
 function shell(){ const nav=$('#nav'); nav.textContent=''; const c=counts();
-  [['home','Home'],['steps','My onboarding'],['train','Trainings'],['help','Help']].forEach(([k,t])=>{ const b=el('button','nav'+(view===k?' on':'')); b.type='button'; b.appendChild(svg(IC[k])); b.appendChild(el('span',null,t)); if(k==='train'&&c.late) b.appendChild(el('span','cnt',String(c.late))); b.onclick=()=>go(k); nav.appendChild(b) });
+  [['home','Home'],['steps','My onboarding'],['train','Trainings'],['help','Help']].forEach(([k,t])=>{ const b=el('button','nav'+(view===k?' on':'')); b.type='button'; b.appendChild(svg(IC[k])); b.appendChild(el('span',null,t)); if(k==='train'&&c.late) b.appendChild(el('span','cnt',String(c.late)));
+    if(k==='steps'&&P.F){ const cv=el('span','chev',subOpen?'▾':'▸'); cv.title=subOpen?'Hide steps':'Show steps'; cv.onclick=ev=>{ ev.stopPropagation(); subOpen=!subOpen; shell() }; b.appendChild(cv) }
+    b.onclick=()=>go(k); nav.appendChild(b);
+    if(k==='steps'&&P.F&&subOpen){ const sub=el('div','subnav'); STEPS.forEach(([g,t])=>{ const lk=g>ST(); const x=el('button','sub'+(lk?' lk':'')+(view==='steps'&&focusStep===g?' on':'')); x.type='button'; x.appendChild(el('span','sn',String(g))); x.appendChild(el('span',null,t)); if(lk) x.appendChild(el('span','lki','🔒')); x.title=lk?STEP_LOCK[g]:t; x.onclick=()=>{ focusStep=g; go('steps') }; sub.appendChild(x) }); nav.appendChild(sub) } });
   const first=(P.n||'').split(' ')[0]; $('#who').textContent=''; $('#who').appendChild(el('span',null,P.n)); $('#who').appendChild(el('div','av',(first[0]||'?').toUpperCase()+((P.n||'').split(' ').slice(-1)[0]||'')[0].toUpperCase())) }
-function go(v){ clearInterval(timer); view=v; shell(); const V=$('#view'); V.textContent=''; window.scrollTo(0,0); ({home,steps,train:trainings,help})[v](V) }
+function go(v){ clearInterval(timer); if(v!=='steps') focusStep=0; view=v; shell(); const V=$('#view'); V.textContent=''; window.scrollTo(0,0); ({home,steps,train:trainings,help})[v](V) }
 
 /* ---------- home ---------- */
 function home(V){ $('#ttl').textContent='Learning hub'; const first=(P.n||'').split(' ')[0]; const c=counts(); const pct=c.tot?Math.round(100*c.done/c.tot):0;
@@ -247,14 +259,18 @@ function home(V){ $('#ttl').textContent='Learning hub'; const first=(P.n||'').sp
   V.appendChild(g) }
 
 /* ---------- my steps ---------- */
+const STEPS=[[1,'Pre-hire paperwork','Your background check forms and ID copies.'],[2,'Review and offer','Your background check cleared. Sign your conditional offer, and fill out your W-4, I-9 and direct deposit here.'],[3,'Hire paperwork','Sign your hire packet, get Form 2985 notarized and upload a few documents.']];
+const STEP_LOCK={2:'Opens when your background check clears. We will email you when it does.',3:'Opens when you sign your conditional offer.'};
+let subOpen=true, focusStep=0;
 function steps(V){ $('#ttl').textContent='My onboarding'; const F=forms();
   if(!P.F){ V.appendChild(el('div','card','Your paperwork is handled with the office. Your trainings are under Trainings.')); return }
-  [[1,'Pre-hire paperwork','Your background check forms and ID copies.'],[2,'Review and offer','Once your background check clears: sign your conditional offer, and fill out your W-4, I-9 and direct deposit here.'],[3,'Hire paperwork','Sign your hire packet, get Form 2985 notarized and upload a few documents.']].forEach(([g,t,sub])=>{ if(g>ST()) return; const L=F.filter(f=>f.g===g); const locked=false; const done=L.length&&L.filter(f=>f.s!=='o').every(f=>f.s==='d');
-    const s=el('div','step'+(locked?' lock':done?' done':'')); s.appendChild(el('div','num',done?'✓':String(g))); const b=el('div'); b.appendChild(el('h4',null,t)); b.appendChild(el('div','hint',locked?'🔒 '+(g===2?'Opens after you finish step 1.':'Opens as soon as you sign your conditional offer.'):sub)); s.appendChild(b);
+  STEPS.forEach(([g,t,sub])=>{ const L=F.filter(f=>f.g===g); const locked=g>ST(); const done=!locked&&L.length&&L.every(f=>f.s==='d');
+    const s=el('div','step'+(locked?' lock':done?' done':'')); s.id='step'+g; s.appendChild(el('div','num',locked?'🔒':done?'✓':String(g))); const b=el('div'); b.appendChild(el('h4',null,t)); b.appendChild(el('div','hint',locked?'🔒 '+STEP_LOCK[g]:sub)); s.appendChild(b);
+    if(locked) L.forEach(f=>{ const r=el('div','fitem lkd'); r.appendChild(el('div','t',f.t)); r.appendChild(el('span','pill office','Locked')); b.appendChild(r) });
     if(!locked) L.forEach(f=>{ const st=fState(f); const r=el('div','fitem'); const l=el('div'); l.style.flex='1 1 260px'; l.appendChild(el('div','t',f.t)); if(st!=='done'&&f.w) l.appendChild(el('div','w',f.w));
       const a=el('div','acts'); if(st!=='done'){ if(f.l){ const o=el('a','btn ghost','↗ '+(f.lt||'Open')); o.href=f.l; o.target='_blank'; o.rel='noopener'; a.appendChild(o) } if(f.sf){ const w=el('button','btn','✍ Fill out on screen'); w.type='button'; w.onclick=()=>sform(f.sf); a.appendChild(w) } if(f.up&&f.k){ const u=el('button',f.sf?'btn ghost':'btn','⬆ Upload'+(/resume/i.test(f.t)?' resume':'')); u.type='button'; u.onclick=()=>upload({k:f.k,t:f.t,form:true}); a.appendChild(u) } } if(a.childNodes.length) l.appendChild(a);
       r.appendChild(l); r.appendChild(el('span','pill '+(st==='office'?'office':st),st==='done'?'✓ Done':f.sent?'Sent '+fD(f.sent):f.s==='w'?'Check your email':st==='office'?'Office step':'To do')); b.appendChild(r) });
-    V.appendChild(s) }) }
+    V.appendChild(s) }); if(focusStep){ const tg=document.getElementById('step'+focusStep); if(tg) setTimeout(()=>tg.scrollIntoView({behavior:'smooth',block:'start'}),60) } }
 
 /* ---------- trainings ---------- */
 function hostLabel(u){ try{ const h=new URL(u).hostname; return /hhs\.texas/.test(h)?'Texas HHS Learning Portal':/connecteam/.test(h)?'Connecteam':/tamu|agrilife/.test(h)?'Texas A&M AgriLife':/4kids4families/.test(h)?'4Kids4Families':/learnworlds|txspc/.test(h)?'Texas Suicide Prevention':h.replace(/^www\./,'') }catch(e){ return 'Online' } }
