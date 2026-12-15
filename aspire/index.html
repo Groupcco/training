@@ -251,16 +251,16 @@ function home(V){ $('#ttl').textContent='Learning hub'; const first=(P.n||'').sp
   const tile=(art,title,sub,stage,onclick)=>{ const locked=stage&&stage>ST(); const t=el('button','tile'+(locked?' locked':'')); t.type='button'; const a=el('div','art'); a.appendChild(svg(ART[art])); t.appendChild(a); t.appendChild(el('h4',null,title)); t.appendChild(el('p',null,sub));
     let tag; if(locked) tag=el('span','pill lock','🔒 Locked'); else if(stage){ const L=F.filter(f=>f.g===stage&&f.s!=='o'); const d=L.filter(f=>f.s==='d').length; tag=el('span','pill '+(L.length&&d===L.length?'done':'soon'),L.length?(d===L.length?'✓ Done':d+' of '+L.length):'Office'); } if(tag){ tag.classList.add('tag'); t.appendChild(tag) }
     if(!locked) t.onclick=onclick; return t };
-  if(P.F){ if(ST()>=1) g.appendChild(tile('apply','1 · Pre-hire paperwork','Form 2912, background check form and ID copies.',1,()=>go('steps')));
-    if(ST()>=2) g.appendChild(tile('review','2 · Review and offer','Background check, your offer to sign, your W-4, I-9 and direct deposit, and the drug screen.',2,()=>go('steps')));
+  if(P.F){ if(ST()>=1) g.appendChild(tile('apply','1 · Pre-hire paperwork','Form 2912, background check form, ID copies and your conditional offer.',1,()=>go('steps')));
+    if(ST()>=2) g.appendChild(tile('review','2 · Review and offer','Your W-4, I-9 and direct deposit.',2,()=>go('steps')));
     if(ST()>=3) g.appendChild(tile('hire','3 · Hire paperwork','One e-sign packet, the notarized Form 2985, and a few uploads.',3,()=>go('steps'))) }
   const I=items(); const tt=tile('train','Trainings',I.filter(x=>x.s==='d').length+' of '+I.length+' on file'+(c.late?' · '+c.late+' past due':''),0,()=>go('train')); if(c.late){ const tg=el('span','pill late tag',c.late+' past due'); tt.appendChild(tg) } g.appendChild(tt);
   g.appendChild(tile('help','Help','How uploads work, who to call, and what happens to your certificates.',0,()=>go('help')));
   V.appendChild(g) }
 
 /* ---------- my steps ---------- */
-const STEPS=[[1,'Pre-hire paperwork','Your background check forms and ID copies.'],[2,'Review and offer','Your background check cleared. Sign your conditional offer, and fill out your W-4, I-9 and direct deposit here.'],[3,'Hire paperwork','Sign your hire packet, get Form 2985 notarized and upload a few documents.']];
-const STEP_LOCK={2:'Opens when your background check clears. We will email you when it does.',3:'Opens when you sign your conditional offer.'};
+const STEPS=[[1,'Pre-hire paperwork','Your background check forms, ID copies and your conditional offer.'],[2,'Review and offer','Your background check cleared. Fill out your W-4, I-9 and direct deposit here.'],[3,'Hire paperwork','Sign your hire packet, get Form 2985 notarized and upload a few documents.']];
+const STEP_LOCK={2:'Opens when your background check clears. We will email you when it does.',3:'Opens when your background check clears and your conditional offer is signed.'};
 let subOpen=true, focusStep=0;
 function steps(V){ $('#ttl').textContent='My onboarding'; const F=forms();
   if(!P.F){ V.appendChild(el('div','card','Your paperwork is handled with the office. Your trainings are under Trainings.')); return }
@@ -314,7 +314,7 @@ async function seal(obj){ const raw=new TextEncoder().encode(JSON.stringify(obj)
   const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)); const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(SEC),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']); const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,u));
   const all=new Uint8Array(29+ct.length); all[0]=z; all.set(salt,1); all.set(iv,17); all.set(ct,29); let b=''; for(let i=0;i<all.length;i++) b+=String.fromCharCode(all[i]); return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') }
-const SF_NAME={app:'Employment application',f12:'Pre-employment affidavit (Form 2912)',f71:'Background check request (Form 2971c)',w4:'Form W-4 (tax withholding)',i9:'Form I-9, Section 1 (work eligibility)',dd:'Direct deposit authorization'};
+const SF_NAME={app:'Employment application',f12:'Pre-employment affidavit (Form 2912)',f71:'Background check request (Form 2971c)',w4:'Form W-4 (tax withholding)',i9:'Form I-9, Section 1 (work eligibility)',dd:'Direct deposit authorization',offer:'Conditional offer letter'};
 const SF_SECRET={w4:['ssn'],i9:['ssn','dob','lpr','anum','i94','pass'],dd:['bank','rt','acct','acctC','bank2','rt2','acct2','acctC2'],f71:['ssn','dob','idNo','idState','drvNo','drvState'],f12:['ans','c1','c1tf','c2','c2tf','adj','conv','dob','addr','aStreet','aCity','aState','aZip']};
 const YN=[['','Choose'],['yes','Yes'],['no','No']];
 function sfBlank(k){ const nm=(P.n||'').trim().split(/\s+/), first=nm[0]||'', last=nm.length>1?nm[nm.length-1]:'', mid=nm.length>2?nm.slice(1,-1).join(' '):''; const em=(store.get('ea-signin',{})||{}).e||'';
@@ -323,8 +323,11 @@ function sfBlank(k){ const nm=(P.n||'').trim().split(/\s+/), first=nm[0]||'', la
   if(k==='w4') return {first:[first,mid].filter(Boolean).join(' '),last};
   if(k==='i9') return {first,last,mi:mid?mid[0]:'',st:'TX',email:em};
   if(k==='dd') return {name:(P.n||'').trim(),acctType:'checking',split:'full',acctType2:'savings'};
+  if(k==='offer') return {name:(P.n||'').trim()};
   return {first,mid,last,email:em,fbi:'init',race:[]} }
-function sfSchema(k,d){ const roles=[['','Choose a job role']].concat((P.roles||[]).map(r=>[r[0],r[1]]));
+const offerInfo=()=>(((P.F||[]).find(f=>f.sf==='offer')||{}).o)||{};
+function sfSchema(k,d){
+  if(k==='offer'){ const O=offerInfo(); return [['note','Read your offer below. If everything looks right, check the box, type your name and sign.'],['h','Conditional offer of employment'+(O.o?' · '+O.o:'')],['note','Position: '+(O.p||'Direct Care Staff')],['note','Pay: '+(O.r||'As discussed')],O.v?['note','Supervisor: '+O.v]:null,['note',O.x||'This offer is conditional on clearing the required background check and drug screen, and on completing your hire paperwork, orientation and pre-service trainings.'],['h','Acceptance'],['chk','acc','I accept this conditional offer of employment and understand the conditions listed above.'],['grid',[['t','name','Your full name']]]] } const roles=[['','Choose a job role']].concat((P.roles||[]).map(r=>[r[0],r[1]]));
   if(k==='app') return [
     ['note','Fill in every section, then sign at the bottom. Do not enter a Social Security number or date of birth here.'],
     ['h','Position'],['grid',[['sel','position','Position applied for',roles.length>1?roles:[['','Choose'],['Direct care staff','Direct care staff'],['Other','Other']]],['sel','empType','Employment wanted',[['','Choose'],['Full-time','Full-time'],['Part-time','Part-time'],['Either','Either']]],['t','avail','Date available to start','date'],['t','shifts','Shifts / days available']]],
@@ -384,6 +387,7 @@ function sfSchema(k,d){ const roles=[['','Choose a job role']].concat((P.roles||
     ['h','Driving and FBI check'],['grid',[['sel','drive','Will you ever drive DFPS clients?',[['','Choose'],['y','Yes'],['n','No']]],d.drive==='y'?['t','drvNo','Driver license number']:null,d.drive==='y'?['t','drvState','License state']:null,['t','email','Your email','email'],['sel','fpc','Best way to reach you to schedule fingerprints',[['','Choose'],['email','Email'],['phone','Phone']]],['sel','fbi','Type of FBI check',[['','Choose'],['init','Initial check'],['24','24-month check'],['prev','Previously completed an FBI fingerprint check through DFPS']]]]]] }
 const okContact=x=>/\d{7,}/.test(String(x.phone||'').replace(/\D/g,''))||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email||'');
 function sfMissing(k,d){ const m=[]; const sig=d.sig&&d.sig.img;
+  if(k==='offer'){ if(!d.acc) m.push('check the box to accept'); if(!(d.name||'').trim()) m.push('your full name') }
   if(k==='app'){ if(!d.position) m.push('position'); if(!d.first||!d.last) m.push('first and last name'); if(!d.phone&&!d.email) m.push('your phone or email'); if(['age21','hs','auth9','bg'].some(x=>!d[x])) m.push('eligibility answers'); if(!d.edu) m.push('education');
     if(!d.noEmp){ const es=(d.emp||[]).filter(e=>e.name); if(!es.length) m.push('at least one employer (or check no previous employment)'); es.forEach(e=>{ if(!okContact(e)) m.push('a phone or email for '+e.name); if(!e.kids) m.push('whether '+e.name+' involved children'); if(!e.ok) m.push('whether we may contact '+e.name) }) }
     const rs=(d.refs||[]).filter(r=>r.name); if(rs.length<3) m.push('3 references'); rs.forEach(r=>{ if(!okContact(r)) m.push('a phone or email for '+r.name); if(!r.rel) m.push('whether '+r.name+' is related') }); if(rs.filter(r=>r.rel==='no').length<2) m.push('at least 2 unrelated references');
@@ -429,7 +433,7 @@ function sform(k){ clearInterval(timer); const dk='ea-form-'+P.c+'-'+k; let d=(k
       if(d.sig&&d.sig.img){ const im=el('img','sigimg'); im.src=d.sig.img; im.alt='Your signature'; tb.appendChild(im) } c.appendChild(tb);
       const msg=el('div','hint'); const r=el('div','row'); const ed=el('button','btn ghost','◀ Edit'); ed.type='button'; ed.onclick=()=>{ review=false; draw() }; const sb=el('button','btn blue','✍ Sign and send'); sb.type='button';
       sb.onclick=async()=>{ sb.disabled=true; ed.disabled=true; msg.style.color=''; msg.textContent='Sending securely…';
-        try{ if(k==='f12') d.addr=[d.aStreet,d.aCity,[d.aState,d.aZip].filter(Boolean).join(' ')].filter(Boolean).join(', '); if(k==='f12'&&d.ans==='never'){ d.c1='None'; d.c2='None'; d.adj='None'; d.conv='None'; d.c1tf=''; d.c2tf='' } const flag=k==='f12'&&d.ans!=='never'?'FLAGGED: Form 2912 answer is not "never charged". Review before hiring.':''; const sealed=await seal({k,v:1,at:new Date().toISOString(),d,flag}); await fsSend({code:P.c,name:P.n,training:SF_NAME[k],kind:'form;'+k+';'+(P.fk&&P.fk[k]||''),completed:today(),score:flag,answers:'ENC:'+sealed}); markSent('sf:'+k); if(k==='app') store.set(dk,null); (SF_SECRET[k]||[]).forEach(x=>d[x]=''); d.sig={};
+        try{ if(k==='f12') d.addr=[d.aStreet,d.aCity,[d.aState,d.aZip].filter(Boolean).join(' ')].filter(Boolean).join(', '); if(k==='f12'&&d.ans==='never'){ d.c1='None'; d.c2='None'; d.adj='None'; d.conv='None'; d.c1tf=''; d.c2tf='' } if(k==='offer') d.o=offerInfo(); const flag=k==='f12'&&d.ans!=='never'?'FLAGGED: Form 2912 answer is not "never charged". Review before hiring.':''; const sealed=await seal({k,v:1,at:new Date().toISOString(),d,flag}); await fsSend({code:P.c,name:P.n,training:SF_NAME[k],kind:'form;'+k+';'+(P.fk&&P.fk[k]||''),completed:today(),score:flag,answers:'ENC:'+sealed}); markSent('sf:'+k); if(k==='app') store.set(dk,null); (SF_SECRET[k]||[]).forEach(x=>d[x]=''); d.sig={};
           c.textContent=''; c.appendChild(el('h2',null,'✓ Signed and sent')); c.appendChild(el('p',null,'The office received it. Once the office tracker files it (usually within the hour), a signed copy is emailed to you. It shows as done here the next time the office sends you your link.')); const b2=el('button','btn','Back to my onboarding'); b2.type='button'; b2.onclick=()=>go('steps'); c.appendChild(b2) }
         catch(e){ sb.disabled=false; ed.disabled=false; msg.style.color='#b3261e'; msg.textContent=e.message||'Could not send. Try again.' } };
       r.append(ed,sb); c.append(r,msg) }
