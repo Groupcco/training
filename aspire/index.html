@@ -221,7 +221,7 @@ function zDate(iso){ const f=(P.f&&P.f.df)||'dd-MMM-yyyy'; const d=new Date(iso+
   return f.replace('yyyy',d.getFullYear()).replace('MMM',M[d.getMonth()]).replace('MM',String(d.getMonth()+1).padStart(2,'0')).replace('dd',String(d.getDate()).padStart(2,'0')) }
 
 /* ---------- data helpers ---------- */
-const ST=()=>P.st||3;
+const ST=()=>{ let v=P.st||4; if(v===3){ const S=sent(); const L=(P.F||[]).filter(f=>f.g===3); if(L.length&&L.every(f=>f.s==='d'||(f.sf&&S['sf:'+f.sf])||(f.k&&S['f:'+f.k]))) v=4 } return v };
 function forms(){ const S=sent(); return (P.F||[]).filter(f=>!(f.sf==='app'||/resume or completed application/i.test(f.k||'')||/employment application or resume/i.test(f.t||''))).map(f=>Object.assign({},f,{sent:(f.sf&&S['sf:'+f.sf])||(f.k&&S['f:'+f.k])},(f.sf==='f12'||f.sf==='f71')?{w:''}:{})) }
 function items(){ const S=sent(); return (P.i||[]).map(x=>Object.assign({},x,{sent:S[x.k]})) }
 const fState=f=>f.s==='d'?'done':f.sent?'sent':f.s==='w'?'sent':f.s==='o'?'office':'soon';
@@ -236,7 +236,7 @@ function shell(){ const nav=$('#nav'); nav.textContent=''; const c=counts();
   [['home','Home'],['steps','My onboarding'],['train','Trainings'],['help','Help']].forEach(([k,t])=>{ const b=el('button','nav'+(view===k?' on':'')); b.type='button'; b.appendChild(svg(IC[k])); b.appendChild(el('span',null,t)); if(k==='train'&&c.late) b.appendChild(el('span','cnt',String(c.late)));
     if(k==='steps'&&P.F){ const cv=el('span','chev',subOpen?'▾':'▸'); cv.title=subOpen?'Hide steps':'Show steps'; cv.onclick=ev=>{ ev.stopPropagation(); subOpen=!subOpen; shell() }; b.appendChild(cv) }
     b.onclick=()=>go(k); nav.appendChild(b);
-    if(k==='steps'&&P.F&&subOpen){ const sub=el('div','subnav'); STEPS.forEach(([g,t])=>{ const lk=g>ST(); const x=el('button','sub'+(lk?' lk':'')+(view==='steps'&&focusStep===g?' on':'')); x.type='button'; x.appendChild(el('span','sn',String(g))); x.appendChild(el('span',null,t)); if(lk) x.appendChild(el('span','lki','🔒')); x.title=lk?STEP_LOCK[g]:t; x.onclick=()=>{ focusStep=g; go('steps') }; sub.appendChild(x) }); nav.appendChild(sub) } });
+    if(k==='steps'&&P.F&&subOpen){ const sub=el('div','subnav'); shownSteps().forEach(([g,t])=>{ const lk=g>ST(); const x=el('button','sub'+(lk?' lk':'')+(view==='steps'&&focusStep===g?' on':'')); x.type='button'; x.appendChild(el('span','sn',String(stepNo(g)))); x.appendChild(el('span',null,t)); if(lk) x.appendChild(el('span','lki','🔒')); x.title=lk?STEP_LOCK[g]:t; x.onclick=()=>{ focusStep=g; go('steps') }; sub.appendChild(x) }); nav.appendChild(sub) } });
   const first=(P.n||'').split(' ')[0]; $('#who').textContent=''; $('#who').appendChild(el('span',null,P.n)); $('#who').appendChild(el('div','av',(first[0]||'?').toUpperCase()+((P.n||'').split(' ').slice(-1)[0]||'')[0].toUpperCase())) }
 function go(v){ clearInterval(timer); if(v!=='steps') focusStep=0; view=v; shell(); const V=$('#view'); V.textContent=''; window.scrollTo(0,0); ({home,steps,train:trainings,help})[v](V) }
 
@@ -251,21 +251,21 @@ function home(V){ $('#ttl').textContent='Learning hub'; const first=(P.n||'').sp
   const tile=(art,title,sub,stage,onclick)=>{ const locked=stage&&stage>ST(); const t=el('button','tile'+(locked?' locked':'')); t.type='button'; const a=el('div','art'); a.appendChild(svg(ART[art])); t.appendChild(a); t.appendChild(el('h4',null,title)); t.appendChild(el('p',null,sub));
     let tag; if(locked) tag=el('span','pill lock','🔒 Locked'); else if(stage){ const L=F.filter(f=>f.g===stage&&f.s!=='o'); const d=L.filter(f=>f.s==='d').length; tag=el('span','pill '+(L.length&&d===L.length?'done':'soon'),L.length?(d===L.length?'✓ Done':d+' of '+L.length):'Office'); } if(tag){ tag.classList.add('tag'); t.appendChild(tag) }
     if(!locked) t.onclick=onclick; return t };
-  if(P.F){ if(ST()>=1) g.appendChild(tile('apply','1 · Pre-hire paperwork','Form 2912, background check form, ID copies and your conditional offer.',1,()=>go('steps')));
-    if(ST()>=2) g.appendChild(tile('review','2 · Review and offer','Your W-4, I-9 and direct deposit.',2,()=>go('steps')));
-    if(ST()>=3) g.appendChild(tile('hire','3 · Hire paperwork','One e-sign packet, the notarized Form 2985, and a few uploads.',3,()=>go('steps'))) }
+  if(P.F){ const TD={1:['apply','Form 2912, background check form, ID copies and your conditional offer.'],2:['review',''],3:['hire','Job description, onboarding acknowledgments and the notarized Form 2985.'],4:['review','Your W-4, I-9 and direct deposit.']}; shownSteps().forEach(([sg,stt])=>{ const x=TD[sg]||['review','']; g.appendChild(tile(x[0],stepNo(sg)+' · '+stt,x[1],sg,()=>{ focusStep=sg; go('steps') })) }) }
   const I=items(); const tt=tile('train','Trainings',I.filter(x=>x.s==='d').length+' of '+I.length+' on file'+(c.late?' · '+c.late+' past due':''),0,()=>go('train')); if(c.late){ const tg=el('span','pill late tag',c.late+' past due'); tt.appendChild(tg) } g.appendChild(tt);
   g.appendChild(tile('help','Help','How uploads work, who to call, and what happens to your certificates.',0,()=>go('help')));
   V.appendChild(g) }
 
 /* ---------- my steps ---------- */
-const STEPS=[[1,'Pre-hire paperwork','Your background check forms, ID copies and your conditional offer.'],[2,'Review and offer','Your background check cleared. Fill out your W-4, I-9 and direct deposit here.'],[3,'Hire paperwork','Sign your hire packet, get Form 2985 notarized and upload a few documents.']];
-const STEP_LOCK={2:'Opens when your background check clears. We will email you when it does.',3:'Opens when your background check clears and your conditional offer is signed.'};
+const STEPS=[[1,'Pre-hire paperwork','Your background check forms, ID copies and your conditional offer.'],[2,'Next steps',''],[3,'Hire paperwork','Your background check cleared. Read and sign each document on screen, and upload your notarized Form 2985.'],[4,'Payroll forms','Fill out your W-4, I-9 and direct deposit on screen. They go to payroll only.']];
+const STEP_LOCK={2:'Opens when your background check clears.',3:'Opens when your background check clears. We will email you when it does.',4:'Opens when your hire paperwork is done.'};
+function shownSteps(){ const F=forms(); return STEPS.filter(([g])=>F.some(f=>f.g===g)) }
+const stepNo=g=>{ const i=shownSteps().findIndex(x=>x[0]===g); return i<0?g:i+1 };
 let subOpen=true, focusStep=0;
 function steps(V){ $('#ttl').textContent='My onboarding'; const F=forms();
   if(!P.F){ V.appendChild(el('div','card','Your paperwork is handled with the office. Your trainings are under Trainings.')); return }
-  STEPS.forEach(([g,t,sub])=>{ const L=F.filter(f=>f.g===g); const locked=g>ST(); const done=!locked&&L.length&&L.every(f=>f.s==='d');
-    const s=el('div','step'+(locked?' lock':done?' done':'')); s.id='step'+g; s.appendChild(el('div','num',locked?'🔒':done?'✓':String(g))); const b=el('div'); b.appendChild(el('h4',null,t)); b.appendChild(el('div','hint',locked?'🔒 '+STEP_LOCK[g]:sub)); s.appendChild(b);
+  shownSteps().forEach(([g,t,sub])=>{ const L=F.filter(f=>f.g===g); const locked=g>ST(); const done=!locked&&L.length&&L.every(f=>f.s==='d');
+    const s=el('div','step'+(locked?' lock':done?' done':'')); s.id='step'+g; s.appendChild(el('div','num',locked?'🔒':done?'✓':String(stepNo(g)))); const b=el('div'); b.appendChild(el('h4',null,t)); b.appendChild(el('div','hint',locked?'🔒 '+STEP_LOCK[g]:sub)); s.appendChild(b);
     if(locked) L.forEach(f=>{ const r=el('div','fitem lkd'); r.appendChild(el('div','t',f.t)); r.appendChild(el('span','pill office','Locked')); b.appendChild(r) });
     if(!locked) L.forEach(f=>{ const st=fState(f); const r=el('div','fitem'); const l=el('div'); l.style.flex='1 1 260px'; l.appendChild(el('div','t',f.t)); if(st!=='done'&&f.w) l.appendChild(el('div','w',f.w));
       const a=el('div','acts'); if(st!=='done'){ if(f.l){ const o=el('a','btn ghost','↗ '+(f.lt||'Open')); o.href=f.l; o.target='_blank'; o.rel='noopener'; a.appendChild(o) } if(f.sf){ const w=el('button','btn','✍ Fill out on screen'); w.type='button'; w.onclick=()=>sform(f.sf); a.appendChild(w) } if(f.up&&f.k){ const u=el('button',f.sf?'btn ghost':'btn','⬆ Upload'+(/resume/i.test(f.t)?' resume':'')); u.type='button'; u.onclick=()=>upload({k:f.k,t:f.t,form:true}); a.appendChild(u) } } if(a.childNodes.length) l.appendChild(a);
@@ -314,7 +314,9 @@ async function seal(obj){ const raw=new TextEncoder().encode(JSON.stringify(obj)
   const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)); const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(SEC),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']); const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,u));
   const all=new Uint8Array(29+ct.length); all[0]=z; all.set(salt,1); all.set(iv,17); all.set(ct,29); let b=''; for(let i=0;i<all.length;i++) b+=String.fromCharCode(all[i]); return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') }
-const SF_NAME={app:'Employment application',f12:'Pre-employment affidavit (Form 2912)',f71:'Background check request (Form 2971c)',w4:'Form W-4 (tax withholding)',i9:'Form I-9, Section 1 (work eligibility)',dd:'Direct deposit authorization',offer:'Conditional offer letter'};
+const SF_NAME={app:'Employment application',f12:'Pre-employment affidavit (Form 2912)',f71:'Background check request (Form 2971c)',w4:'Form W-4 (tax withholding)',i9:'Form I-9, Section 1 (work eligibility)',dd:'Direct deposit authorization',offer:'Conditional offer letter',jd:'Job description',ma_conf:'Confidentiality Agreement',ma_dis:'Disaster and Emergency Acknowledgement',ma_reimb:'Training and Employment Cost Reimbursement Policy',ma_abuse:'Reporting Abuse, Neglect and Exploitation Statement',ma_pol:'Workplace Policies Acknowledgment'};
+let DOCS=null; async function loadDocs(){ if(DOCS) return DOCS; try{ const r=await fetch('../onboarding-docs.json',{cache:'no-cache'}); DOCS=await r.json() }catch(e){ DOCS={} } return DOCS }
+const isDocK=k=>k==='jd'||/^ma_/.test(k);
 const SF_SECRET={w4:['ssn'],i9:['ssn','dob','lpr','anum','i94','pass'],dd:['bank','rt','acct','acctC','bank2','rt2','acct2','acctC2'],f71:['ssn','dob','idNo','idState','drvNo','drvState'],f12:['ans','c1','c1tf','c2','c2tf','adj','conv','dob','addr','aStreet','aCity','aState','aZip']};
 const YN=[['','Choose'],['yes','Yes'],['no','No']];
 function sfBlank(k){ const nm=(P.n||'').trim().split(/\s+/), first=nm[0]||'', last=nm.length>1?nm[nm.length-1]:'', mid=nm.length>2?nm.slice(1,-1).join(' '):''; const em=(store.get('ea-signin',{})||{}).e||'';
@@ -324,9 +326,15 @@ function sfBlank(k){ const nm=(P.n||'').trim().split(/\s+/), first=nm[0]||'', la
   if(k==='i9') return {first,last,mi:mid?mid[0]:'',st:'TX',email:em};
   if(k==='dd') return {name:(P.n||'').trim(),acctType:'checking',split:'full',acctType2:'savings'};
   if(k==='offer') return {name:(P.n||'').trim()};
+  if(isDocK(k)) return {name:(P.n||'').trim(),ok:false,pol:{}};
   return {first,mid,last,email:em,fbi:'init',race:[]} }
 const offerInfo=()=>(((P.F||[]).find(f=>f.sf==='offer')||{}).o)||{};
 function sfSchema(k,d){
+  if(isDocK(k)){ const it=((P.F||[]).find(f=>f.sf===k)||{}).o||{}; const org=it.org||''; const T=t=>String(t||'').replace(/\{org\}/g,org); const D=DOCS||{}; const out=[['note','Read it all the way through, then check the box, type your name and sign at the bottom.']]; const bul=x=>out.push(['p','• '+T(x)]);
+    if(k==='jd'){ const J=(D.JD_ROLES||[]).find(x=>x.k===it.role)||(D.JD_ROLES||[]).find(x=>x.k==='dcs')||{}; out.push(['h','Job description: '+(J.title||'')]); [['Function',J.func],['Reports to',J.sup],['Supervises',J.sups],['Status',J.status]].forEach(([a,b])=>{ if(b) out.push(['p',a+': '+T(b)]) }); out.push(['h','Qualifications']); (J.q||[]).forEach(bul); out.push(['h','Responsibilities']); (J.r||[]).forEach(bul); out.push(['h','Requirements for every employee']); (D.JD_COMMON||[]).forEach(bul); out.push(['chk','ok','I have read the above job description and understand the requirements of the job.']) }
+    else if(k==='ma_pol'){ out.push(['p','By checking each policy below, I agree to abide by it and understand that violations will be taken seriously and could result in termination. I agree to follow all policies and procedures '+org+' has in place at all times.']); (D.MA_POL||[]).forEach(([pk,t,x])=>{ out.push(['h',t]); out.push(['p',T(x)]); out.push(['chkp',pk,'I agree to the '+t+'.']) }) }
+    else { const M=(D.MA_DOCS||[]).find(x=>'ma_'+x.k===k)||{}; (M.body||[]).forEach(t=>{ t=T(t); if(t.startsWith('## ')) out.push(['h',t.slice(3)]); else if(t.startsWith('- ')) out.push(['p','• '+t.slice(2)]); else out.push(['p',t]) }); out.push(['chk','ok',T(M.stmt)||'I have read and understand this document.']) }
+    out.push(['grid',[['t','name','Your full name']]]); return out }
   if(k==='offer'){ const O=offerInfo(); const X=String(O.x||'This offer is conditional on you passing a pre-employment drug test and clearing the required background check, including fingerprints.').split('\n').filter(Boolean).map(t=>/^[A-Z ]+$/.test(t)?['h',t.charAt(0)+t.slice(1).toLowerCase()]:['p',t]); return [['note','Read your offer below. If everything looks right, check the box, type your name and sign.']].concat(X,[O.r?['p','Pay: '+O.r]:null,['h','Acceptance'],['chk','acc','I accept this conditional offer of employment and understand the conditions listed above.'],['grid',[['t','name','Your full name']]]]) } const roles=[['','Choose a job role']].concat((P.roles||[]).map(r=>[r[0],r[1]]));
   if(k==='app') return [
     ['note','Fill in every section, then sign at the bottom. Do not enter a Social Security number or date of birth here.'],
@@ -387,6 +395,7 @@ function sfSchema(k,d){
     ['h','Driving and FBI check'],['grid',[['sel','drive','Will you ever drive DFPS clients?',[['','Choose'],['y','Yes'],['n','No']]],d.drive==='y'?['t','drvNo','Driver license number']:null,d.drive==='y'?['t','drvState','License state']:null,['t','email','Your email','email'],['sel','fpc','Best way to reach you to schedule fingerprints',[['','Choose'],['email','Email'],['phone','Phone']]],['sel','fbi','Type of FBI check',[['','Choose'],['init','Initial check'],['24','24-month check'],['prev','Previously completed an FBI fingerprint check through DFPS']]]]]] }
 const okContact=x=>/\d{7,}/.test(String(x.phone||'').replace(/\D/g,''))||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email||'');
 function sfMissing(k,d){ const m=[]; const sig=d.sig&&d.sig.img;
+  if(isDocK(k)){ if(k==='ma_pol'){ const n=((DOCS&&DOCS.MA_POL)||[]).filter(p=>!(d.pol||{})[p[0]]).length; if(n) m.push(n+' polic'+(n>1?'ies':'y')+' still to check') } else if(!d.ok) m.push('check the box'); if(!(d.name||'').trim()) m.push('your full name') }
   if(k==='offer'){ if(!d.acc) m.push('check the box to accept'); if(!(d.name||'').trim()) m.push('your full name') }
   if(k==='app'){ if(!d.position) m.push('position'); if(!d.first||!d.last) m.push('first and last name'); if(!d.phone&&!d.email) m.push('your phone or email'); if(['age21','hs','auth9','bg'].some(x=>!d[x])) m.push('eligibility answers'); if(!d.edu) m.push('education');
     if(!d.noEmp){ const es=(d.emp||[]).filter(e=>e.name); if(!es.length) m.push('at least one employer (or check no previous employment)'); es.forEach(e=>{ if(!okContact(e)) m.push('a phone or email for '+e.name); if(!e.kids) m.push('whether '+e.name+' involved children'); if(!e.ok) m.push('whether we may contact '+e.name) }) }
@@ -408,7 +417,7 @@ function sigPadEl(cur,onSet){ const w=el('div','sigbox'); const cv=document.crea
   cv.addEventListener('mousedown',start); cv.addEventListener('mousemove',move); window.addEventListener('mouseup',end); cv.addEventListener('touchstart',start,{passive:false}); cv.addEventListener('touchmove',move,{passive:false}); cv.addEventListener('touchend',end);
   const clr=el('button','btn ghost','Clear signature'); clr.type='button'; clr.onclick=()=>{ fill(); drew=false; onSet('') };
   w.append(el('div','hint','Sign with your finger or mouse in the box.'),cv,clr); return w }
-function sform(k){ clearInterval(timer); const dk='ea-form-'+P.c+'-'+k; let d=(k==='app'&&store.get(dk,null))||sfBlank(k); d.sig=d.sig||{}; let review=false;
+function sform(k){ if(isDocK(k)&&!DOCS){ loadDocs().then(()=>sform(k)); return } clearInterval(timer); const dk='ea-form-'+P.c+'-'+k; let d=(k==='app'&&store.get(dk,null))||sfBlank(k); d.sig=d.sig||{}; let review=false;
   const save=()=>{ if(k==='app') store.set(dk,d) };
   const field=(f,obj,re)=>{ if(!f) return null; const [ty,key,lab,a,b]=f;
     if(ty==='chk'){ const l=el('label','att'); const c=document.createElement('input'); c.type='checkbox'; c.checked=!!obj[key]; c.onchange=()=>{ obj[key]=c.checked; save(); re() }; l.append(c,el('span',null,lab)); return l }
@@ -418,7 +427,7 @@ function sform(k){ clearInterval(timer); const dk='ea-form-'+P.c+'-'+k; let d=(k
     l.appendChild(i); return l };
   function draw(){ const V=$('#view'); V.textContent=''; $('#ttl').textContent=SF_NAME[k]; const c=el('div','card sform'); c.appendChild(el('h2',null,SF_NAME[k])); const re=()=>{ const y=window.scrollY; draw(); window.scrollTo(0,y) };
     if(!review){ sfSchema(k,d).forEach(f=>{ if(!f) return; const [ty,a,b,cc,dd]=f;
-        if(ty==='h') c.appendChild(el('h3',null,a)); else if(ty==='note') c.appendChild(el('p','hint',a)); else if(ty==='p'){ const q=el('p',null,a); q.style.cssText='margin:6px 0;line-height:1.55'; c.appendChild(q) }
+        if(ty==='h') c.appendChild(el('h3',null,a)); else if(ty==='note') c.appendChild(el('p','hint',a)); else if(ty==='chkp'){ d.pol=d.pol||{}; const e=field(['chk',a,b],d.pol,re); if(e) c.appendChild(e) } else if(ty==='p'){ const q=el('p',null,a); q.style.cssText='margin:6px 0;line-height:1.55'; c.appendChild(q) }
         else if(ty==='grid'){ const g=el('div','fgrid'); a.forEach(x=>{ const e=field(x,d,re); if(e) g.appendChild(e) }); c.appendChild(g) }
         else if(ty==='multi'){ const w=el('div','fld'); w.appendChild(el('span',null,b)); const r=el('div','mrow'); cc.forEach(([v,t])=>{ const l=el('label','mchk'); const x=document.createElement('input'); x.type='checkbox'; x.checked=(d[a]||[]).includes(v); x.onchange=()=>{ d[a]=(d[a]||[]).filter(q=>q!==v).concat(x.checked?[v]:[]); save() }; l.append(x,el('span',null,t)); r.appendChild(l) }); w.appendChild(r); c.appendChild(w) }
         else if(ty==='rep'){ d[a]=d[a]&&d[a].length?d[a]:[{}]; d[a].forEach((o,i)=>{ const box=el('div','repbox'); box.appendChild(el('b',null,b+' '+(i+1))); const g=el('div','fgrid'); cc.forEach(x=>{ const e=field(x,o,re); if(e) g.appendChild(e) }); box.appendChild(g); if(dd&&d[a].length>1){ const rm=el('button','btn ghost','Remove'); rm.type='button'; rm.onclick=()=>{ d[a].splice(i,1); save(); re() }; box.appendChild(rm) } c.appendChild(box) }); if(dd){ const ad=el('button','btn ghost','+ Add another '+b.toLowerCase()); ad.type='button'; ad.onclick=()=>{ d[a].push({}); save(); re() }; c.appendChild(ad) } }
