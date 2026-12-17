@@ -85,6 +85,13 @@ button:disabled{opacity:.6;cursor:default}
 .apl{display:inline-flex;align-items:center;margin-top:14px;min-height:48px;padding:0 24px;border-radius:99px;background:var(--au);color:var(--cg);font-weight:800;text-decoration:none}
 .jpb{padding:18px 22px 36px}.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.fx div{background:#fff;border:1px solid var(--cl);border-radius:12px;padding:10px 12px;font-size:14px}.fx b{display:block;font-size:12px;color:var(--cm);font-weight:600}
 .jpb h4{font:700 17px "Plus Jakarta Sans",sans-serif;margin:20px 0 6px}.jpb ul{padding-left:20px;margin:0}.jpb li{margin:5px 0}.dis{font-size:13px;color:var(--cm);border-top:1px solid var(--cl);margin-top:20px;padding-top:12px}
+.more{padding:6px 0 46px}.more h2{font:800 24px "Plus Jakarta Sans",sans-serif;margin:0 0 6px;color:var(--cg)}.more>p{color:var(--cm);margin:0 0 14px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.lcard{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--cl);border-radius:18px;padding:14px 16px;text-decoration:none;color:inherit}
+.lcard:hover{box-shadow:0 12px 26px rgba(10,36,25,.12)}.lcard:focus-visible{outline:3px solid var(--au2);outline-offset:2px}
+.lcard b{display:block;font:700 15px "Plus Jakarta Sans",sans-serif}.lcard small{display:block;color:var(--cm);font-size:13px;margin-top:2px}
+.allj{display:inline-block;margin-top:16px;font-weight:700;color:var(--cg)}
+.hweb{color:var(--au2);font-weight:700;white-space:nowrap}
 .bfoot{background:var(--cg);color:#b9cbbf;font-size:14px;padding:22px 0}
 </style>
 </head>
@@ -100,6 +107,7 @@ button:disabled{opacity:.6;cursor:default}
   <div class="chips" id="bchips" role="group" aria-label="Program"></div>
   <div class="cnt" id="bcnt"></div>
   <div class="grid" id="bgrid"></div>
+  <section class="more" id="bmore" hidden></section>
 </div>
 <div class="bfoot"><div class="w" style="max-width:1180px" id="bcopy"></div></div>
 <div class="jov" id="jov" hidden><div class="jp" id="jp" role="dialog" aria-modal="true" aria-label="Job details"></div></div>
@@ -382,8 +390,22 @@ function board(JOBS){
   document.getElementById("blc").insertAdjacentHTML("beforeend",C.locs.map(function(l){return '<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>'}).join(""));
   var st={kw:"",lc:"",prog:""};
   (function(){var q=(new URLSearchParams(location.search).get("loc")||"").toLowerCase();for(var i=0;i<C.locs.length;i++)if(C.locs[i].id.toLowerCase()===q){st.lc=C.locs[i].id;document.getElementById("blc").value=st.lc}})();
+  var H1=document.querySelector("#boardV .top h1"),HP=H1.nextElementSibling,H1d=H1.innerHTML,HPd=HP.innerHTML,bo=document.getElementById("bOrg");
+  var lsrc=function(l){return okImg(l.logo)?l.logo:(/^[\w-]+$/.test(l.id)?"logos/"+l.id+".webp":"")};
+  function setUrl(){try{var u=new URL(location.href);if(st.lc)u.searchParams.set("loc",st.lc);else u.searchParams.delete("loc");history.replaceState(null,"",u)}catch(e){}}
+  function hero(on){var l=st.lc&&C.locs.filter(function(x){return x.id===st.lc})[0];
+    if(!l){H1.innerHTML=H1d;HP.innerHTML=HPd;bl.src=okImg(C.brandLogo)?C.brandLogo:"logos/brand.webp";bl.hidden=false;bo.textContent=C.org||"Careers";document.title="Careers | "+(C.org||"");return}
+    H1.innerHTML='Careers at <em>'+esc(l.name)+'</em>';
+    HP.innerHTML=esc([l.city,PROG[l.short]||l.program].filter(Boolean).join(" \u00b7 "))+'. Browse our open roles, read the full job description, and apply in about 30 minutes.'+(web(l)?' <a class="hweb" href="'+esc(web(l))+'" target="_blank" rel="noopener">Visit our website \u2197</a>':'');
+    var src=lsrc(l);if(src){bl.src=src;bl.hidden=false}bo.textContent=l.name;document.title="Careers | "+l.name;
+    var m=document.getElementById("bmore"),others=C.locs.filter(function(x){return x.id!==l.id});
+    m.hidden=false;m.innerHTML='<h2>Explore other locations</h2><p>'+esc(l.name)+' is part of the '+esc(C.org||"")+' family. See what\u2019s open at our other homes and programs.</p><div class="lgrid">'+
+      others.map(function(x){var n=on.filter(function(p){return p.loc===x.id}).length;return '<a class="lcard" href="?loc='+encodeURIComponent(x.id)+'" data-goloc="'+esc(x.id)+'">'+logo(x)+'<div><b>'+esc(x.name)+'</b><small>'+esc([x.city,PROG[x.short]||x.program].filter(Boolean).join(" \u00b7 "))+'</small><small>'+n+' open job'+(n===1?'':'s')+'</small></div></a>'}).join("")+
+      '</div><a class="allj" href="./" data-goloc="">See every open job \u2192</a>'}
+  document.getElementById("bmore").addEventListener("click",function(e){var a=e.target.closest("[data-goloc]");if(!a)return;e.preventDefault();st.lc=a.dataset.goloc;st.prog="";document.getElementById("blc").value=st.lc;draw();window.scrollTo({top:0,behavior:"smooth"})});
   function draw(){
     var on=C.posts.filter(function(p){return p.on});
+    if(!st.lc)document.getElementById("bmore").hidden=true;hero(on);setUrl();document.getElementById("bchips").hidden=!!st.lc;if(st.lc)st.prog="";
     var have={};C.locs.forEach(function(l){have[l.short]=1});
     document.getElementById("bchips").innerHTML=[["","All jobs"]].concat(Object.keys(PROG).filter(function(k){return have[k]}).map(function(k){return[k,PROG[k]]})).map(function(x){return '<button type="button" data-prog="'+x[0]+'" aria-pressed="'+(st.prog===x[0])+'">'+x[1]+'</button>'}).join("");
     var kw=st.kw.toLowerCase();
