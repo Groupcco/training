@@ -71,7 +71,8 @@ h3.sec span{font-size:.8rem;font-weight:800;color:var(--muted);background:#ece8d
 .ccard .cover{height:132px;background:var(--blue-s);position:relative;display:grid;place-items:center;overflow:hidden}
 .ccard .cover img{width:100%;height:100%;object-fit:cover;display:block}
 .ccard .cover .pill{position:absolute;top:10px;left:10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-.ccard .cover .srcchip{position:absolute;bottom:8px;left:10px;background:rgba(255,255,255,.92);color:#1f2937;font-weight:800;font-size:.72rem;padding:3px 9px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.12);max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard .ccard.locked .cover{filter:grayscale(.85);opacity:.75}
+.cover .srcchip{position:absolute;bottom:8px;left:10px;background:rgba(255,255,255,.92);color:#1f2937;font-weight:800;font-size:.72rem;padding:3px 9px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.12);max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cover .src{font-weight:900;font-size:1.05rem;color:var(--navy);text-align:center;padding:10px}
 .ccard .cover .src small{display:block;font-weight:700;color:var(--muted);font-size:.78rem}
 .ccard .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -231,7 +232,7 @@ const fState=f=>f.s==='d'?'done':f.sent?'sent':f.s==='w'?'sent':f.s==='o'?'offic
 const tState=x=>x.s==='d'?'done':x.sent?'sent':x.s==='l'?'late':'soon';
 function counts(){ const F=forms().filter(f=>f.g<=ST()&&f.s!=='o'); const I=items(); const tot=F.length+I.length; const done=F.filter(f=>f.s==='d').length+I.filter(x=>x.s==='d').length; return {tot,done,late:I.filter(x=>tState(x)==='late').length} }
 function nextUp(){ const F=forms().filter(f=>f.g<=ST()); const f=F.find(f=>f.s==='n'&&!f.sent)||F.find(f=>f.s==='w'&&!f.sent); if(f) return {t:f.t,sub:f.w||'',act:()=>go('steps'),lab:'Open my onboarding'};
-  const I=items().filter(x=>x.s!=='d'&&!x.sent&&x.ty!=='p').sort((a,b)=>(b.c==='hb')-(a.c==='hb')||(a.s==='l'?0:1)-(b.s==='l'?0:1)||String(a.due||'9').localeCompare(String(b.due||'9'))); const x=I[0]; if(!x) return null;
+  const I=items().filter(x=>x.s!=='d'&&!x.sent&&x.ty!=='p'&&!x.lk).sort((a,b)=>(b.c==='hb')-(a.c==='hb')||(a.s==='l'?0:1)-(b.s==='l'?0:1)||String(a.due||'9').localeCompare(String(b.due||'9'))); const x=I[0]; if(!x) return null;
   return {t:x.t,sub:(x.s==='l'?'Past due':x.due?'Due '+fD(x.due):'')+(x.h?' · about '+x.h+(x.h==1?' hour':' hours'):''),act:()=>x.ty==='c'?course(x):upload(x),lab:x.ty==='c'?'▶ Start':'Open',late:x.s==='l',x} }
 
 /* ---------- shell ---------- */
@@ -296,8 +297,9 @@ function tRank(x){ if(x.c==='hb') return -1; const n=String(x.k||'').split('||')
 function ccard(x){ const st=tState(x); const c=el('div','ccard'+(st==='late'?' late':'')); const cv=el('div','cover');
   const K=x.ty==='c'&&C[x.c]; if(K){ const im=el('img'); im.alt=''; im.loading='lazy'; im.src='../exceptional/slides/'+K.pdf+'/s-01.jpg'; cv.appendChild(im) } else if(x.ty==='l'||x.ty==='p'){ const im=el('img'); im.alt=''; im.loading='lazy'; im.src='../covers/'+coverFor(x)+'.jpg'; cv.appendChild(im); cv.appendChild(el('span','srcchip',x.ty==='l'?'🌐 '+hostLabel(x.l||''):'🏫 At the office')) } else { cv.style.background=x.ty==='l'?'#eef6ea':'#fff4e8'; const s=el('div','src'); s.append(x.ty==='l'?'🌐':'🏫'); s.appendChild(el('div',null,x.ty==='l'?hostLabel(x.l||''):'At the office')); s.appendChild(el('small',null,x.ty==='l'?'online training':'with your supervisor')); cv.appendChild(s) }
   cv.appendChild(el('span','pill '+st,st==='done'?'✓ On file':st==='sent'?'Sent '+fD(x.sent):st==='late'?'PAST DUE'+(x.due?' · '+fD(x.due):''):x.due?'Due '+fD(x.due):'To do')); c.appendChild(cv);
-  const b=el('div','body'); b.appendChild(el('h4',null,x.t)); const m=[]; if(x.h) m.push('about '+x.h+(x.h==1?' hour':' hours')); m.push(x.ty==='c'?'built-in · slides and quiz':x.ty==='l'?'online · upload your certificate':'in person'); b.appendChild(el('div','meta',m.join(' · ')));
-  if(st!=='done'){ const a=el('div','acts');
+  const b=el('div','body'); b.appendChild(el('h4',null,x.c==='hb'?'Orientation':x.t)); const m=[]; if(x.h) m.push('about '+x.h+(x.h==1?' hour':' hours')); m.push(x.ty==='c'?((C[x.c]||{}).video!==undefined?'built-in · video and quiz':'built-in · slides and quiz'):x.ty==='l'?'online · upload your certificate':'in person'); b.appendChild(el('div','meta',m.join(' · ')));
+  if(st!=='done'&&x.lk){ const n=el('div','meta','🔒 Opens after the office adds you to the DFPS Caregiver Portal. We will send you a new link when it is ready.'); n.style.cssText='background:#f3f4f6;border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:700;color:#374151'; b.appendChild(n); c.classList.add('locked') }
+  else if(st!=='done'){ const a=el('div','acts');
     if(K){ const bt=el('button','btn',x.sent?'Take it again':'▶ Start'); bt.type='button'; bt.onclick=()=>course(x); a.appendChild(bt) }
     else if(x.ty==='l'){ if(x.l){ const o=el('a','btn ghost','↗ Open'); o.href=x.l; o.target='_blank'; o.rel='noopener'; a.appendChild(o) } const u=el('button','btn blue','⬆ Upload'); u.type='button'; u.onclick=()=>upload(x); a.appendChild(u) }
     else b.appendChild(el('div','meta',x.w||'Your supervisor will schedule this with you.'));
@@ -496,24 +498,33 @@ function upload(x){ clearInterval(timer); $('#ttl').textContent='Upload'; const 
   const r=el('div','row'); const bk=el('button','btn ghost','◀ Back'); bk.type='button'; bk.onclick=()=>go(x.form?'steps':'train'); const op=el('a','btn blue','⬆ Open the upload form'); op.href=url; op.target='_blank'; op.rel='noopener'; const dn=el('button','btn ghost','✓ I submitted it'); dn.type='button'; dn.onclick=()=>{ markSent((x.form?'f:':'')+x.k); go(x.form?'steps':'train') }; r.append(bk,op,dn); c.appendChild(r); V.appendChild(c) }
 
 /* ---------- built-in course ---------- */
+function vidEmbed(u){ u=String(u||''); let m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/); if(m) return 'https://drive.google.com/file/d/'+m[1]+'/preview'; m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/); if(m) return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0'; m=u.match(/vimeo\.com\/(\d+)/); if(m) return 'https://player.vimeo.com/video/'+m[1]; return '' }
 function course(x){ $('#ttl').textContent='Training'; const K=C[x.c]; const sk='ea-crs-'+P.c+'-'+x.c; let st=store.get(sk,null)||{step:0,max:-1,cur:0,att:{},ans:{},tries:0};
-  const save=()=>store.set(sk,st); const N=['Slides','Attest','Quiz','Send'];
+  const save=()=>store.set(sk,st); const isV=K.video!==undefined; const N=[isV?'Video':'Slides','Attest','Quiz','Send'];
   function draw(){ clearInterval(timer); const V=$('#view'); V.textContent=''; const steps=el('div','steps'); N.forEach((n,i)=>steps.appendChild(el('span',i===st.step?'on':i<st.step?'done':'',(i<st.step?'✓ ':'')+n)));
-    const head=el('div','card'); head.appendChild(el('h2',null,K.t)); head.style.marginBottom='0'; head.appendChild(el('div','hint',(K.hrs?'About '+K.hrs+(K.hrs==1?' hour':' hours')+' · ':'')+K.n+' slides · '+K.quiz.length+'-question quiz')); V.appendChild(head); V.appendChild(steps);
+    const head=el('div','card'); head.appendChild(el('h2',null,K.t)); head.style.marginBottom='0'; head.appendChild(el('div','hint',(K.hrs?'About '+K.hrs+(K.hrs==1?' hour':' hours')+' · ':'')+(isV?'video'+(K.vlen?' ('+K.vlen+')':''):K.n+' slides')+' · '+K.quiz.length+'-question quiz')); V.appendChild(head); V.appendChild(steps);
     const c=el('div','card'); V.appendChild(c);
     const back=el('button','btn ghost','◀ Trainings'); back.type='button'; back.onclick=()=>go('train');
-    if(st.step===0){ const n=K.n; c.appendChild(el('div','hint','Slide '+(st.cur+1)+' of '+n)); const bar=el('div','bar'); const bi=el('i'); bi.style.width=((Math.max(st.max,st.cur-1)+1)/n*100)+'%'; bar.appendChild(bi); c.appendChild(bar);
+    if(st.step===0&&isV){ const need=Math.round((K.vmin||45)*60); st.vs=st.vs||0; c.appendChild(el('h2',null,'Watch the training video'));
+      if(!K.video){ c.appendChild(el('p',null,'The video for this training is being added. Please check back soon, or ask the office.')); const r=el('div','row'); r.appendChild(back); c.appendChild(r); return }
+      const emb=vidEmbed(K.video); if(emb){ const fr=document.createElement('iframe'); fr.src=emb; fr.allow='autoplay; fullscreen; encrypted-media; picture-in-picture'; fr.allowFullscreen=true; fr.title=K.t; fr.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;display:block'; c.appendChild(fr) }
+      c.appendChild(el('p','hint','Watch the whole video. Keep this page open while you watch'+(emb?'':' (the video opens in a new tab)')+'. Finish unlocks after about '+Math.round(need/60)+' minutes.'));
+      const bar=el('div','bar'); const bi=el('i'); bar.appendChild(bi); const h=el('span','hint'); const op=el('a','btn ghost','↗ Open the video in a new tab'); op.href=K.video; op.target='_blank'; op.rel='noopener'; const nx=el('button','btn','Finish video ✓'); nx.type='button';
+      const r=el('div','row'); r.append(op,h,nx); c.append(bar,r); const r2=el('div','row'); r2.appendChild(back); c.appendChild(r2);
+      let lastT=Date.now(), lastS=0; const tick=()=>{ const now=Date.now(); if(st.vs<need) st.vs=Math.min(need,st.vs+Math.min(70,(now-lastT)/1000)); lastT=now; if(now-lastS>10000){ lastS=now; save() } const left=Math.max(0,Math.ceil((need-st.vs)/60)); bi.style.width=Math.min(100,st.vs/need*100)+'%'; nx.disabled=st.vs<need; h.textContent=st.vs<need?'Finish unlocks in about '+left+' min':'You can finish now.' }; tick(); timer=setInterval(tick,1000);
+      nx.onclick=()=>{ if(nx.disabled) return; st.step=1; save(); draw(); window.scrollTo(0,0) } }
+    if(st.step===0&&!isV){ const n=K.n; c.appendChild(el('div','hint','Slide '+(st.cur+1)+' of '+n)); const bar=el('div','bar'); const bi=el('i'); bi.style.width=((Math.max(st.max,st.cur-1)+1)/n*100)+'%'; bar.appendChild(bi); c.appendChild(bar);
       const im=el('img','slide'); im.alt='Slide '+(st.cur+1); im.src='../exceptional/slides/'+K.pdf+'/s-'+String(st.cur+1).padStart(2,'0')+'.jpg'; c.appendChild(im);
       if(st.cur+1<n){ const pre=new Image(); pre.src='../exceptional/slides/'+K.pdf+'/s-'+String(st.cur+2).padStart(2,'0')+'.jpg' }
       const r=el('div','row'); const bk=el('button','btn ghost','◀ Back'); bk.type='button'; bk.disabled=st.cur===0; bk.onclick=()=>{ st.cur--; save(); draw() };
       const last=st.cur===n-1; const nx=el('button','btn',last?'Finish slides ✓':'Next ▶'); nx.type='button'; const h=el('span','hint'); r.append(bk,h,nx); c.appendChild(r); const r2=el('div','row'); r2.appendChild(back); c.appendChild(r2);
       const until=st.cur>st.max?Date.now()+(K.minSec||5)*1000:0; const tick=()=>{ const left=Math.ceil((until-Date.now())/1000); nx.disabled=left>0; h.textContent=left>0?'Read this slide. Next unlocks in '+left+' s':'Slides go in order.' }; tick(); timer=setInterval(tick,300);
       nx.onclick=()=>{ if(nx.disabled) return; st.max=Math.max(st.max,st.cur); if(last) st.step=1; else st.cur++; save(); draw(); window.scrollTo(0,0) } }
-    if(st.step===1){ c.appendChild(el('h2',null,'Attest')); const A=[['rev','I viewed every slide of the '+K.t+' training.'],['und','I understand the material and how it applies to my job.'],['own','I will take the quiz myself, without help.']];
+    if(st.step===1){ c.appendChild(el('h2',null,'Attest')); const A=[['rev',isV?'I watched the whole '+K.t+' video.':'I viewed every slide of the '+K.t+' training.'],['und','I understand the material and how it applies to my job.'],['own','I will take the quiz myself, without help.']];
       const go=el('button','btn','Start the quiz ▶'); go.type='button';
       A.forEach(([k,tx])=>{ const l=el('label','att'); const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!st.att[k]; cb.onchange=()=>{ st.att[k]=cb.checked; save(); go.disabled=!A.every(a=>st.att[a[0]]) }; l.append(cb,el('span',null,tx)); c.appendChild(l) });
       go.disabled=!A.every(a=>st.att[a[0]]); go.onclick=()=>{ st.step=2; save(); draw(); window.scrollTo(0,0) };
-      const r=el('div','row'); const bk=el('button','btn ghost','◀ Review slides'); bk.type='button'; bk.onclick=()=>{ st.step=0; st.cur=0; save(); draw() }; r.append(bk,go); c.appendChild(r) }
+      const r=el('div','row'); const bk=el('button','btn ghost',isV?'◀ Back to the video':'◀ Review slides'); bk.type='button'; bk.onclick=()=>{ st.step=0; st.cur=0; save(); draw() }; r.append(bk,go); c.appendChild(r) }
     if(st.step===2){ c.appendChild(el('h2',null,'Knowledge check')); c.appendChild(el('div','hint','Answer all '+K.quiz.length+' questions. You need '+K.pass+' correct to pass. You can try again.'));
       const res=el('div'); c.appendChild(res); const qs=[];
       K.quiz.forEach((q,qi)=>{ const b=el('div','q'); b.appendChild(el('p',null,(qi+1)+'. '+q[0])); q[1].forEach((o,oi)=>{ const l=el('label'); const r=document.createElement('input'); r.type='radio'; r.name='q'+qi; r.checked=st.ans[qi]===oi; r.onchange=()=>{ st.ans[qi]=oi; save() }; l.append(r,el('span',null,o)); b.appendChild(l) }); const w=el('div','why'); b.appendChild(w); qs.push([b,w]); c.appendChild(b) });
