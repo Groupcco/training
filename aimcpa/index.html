@@ -230,7 +230,7 @@ const fState=f=>f.s==='d'?'done':f.sent?'sent':f.s==='w'?'sent':f.s==='o'?'offic
 const tState=x=>x.s==='d'?'done':x.sent?'sent':x.s==='l'?'late':'soon';
 function counts(){ const F=forms().filter(f=>f.g<=ST()&&f.s!=='o'); const I=items(); const tot=F.length+I.length; const done=F.filter(f=>f.s==='d').length+I.filter(x=>x.s==='d').length; return {tot,done,late:I.filter(x=>tState(x)==='late').length} }
 function nextUp(){ const F=forms().filter(f=>f.g<=ST()); const f=F.find(f=>f.s==='n'&&!f.sent)||F.find(f=>f.s==='w'&&!f.sent); if(f) return {t:f.t,sub:f.w||'',act:()=>go('steps'),lab:'Open my onboarding'};
-  const I=items().filter(x=>x.s!=='d'&&!x.sent&&x.ty!=='p').sort((a,b)=>(a.s==='l'?0:1)-(b.s==='l'?0:1)||String(a.due||'9').localeCompare(String(b.due||'9'))); const x=I[0]; if(!x) return null;
+  const I=items().filter(x=>x.s!=='d'&&!x.sent&&x.ty!=='p').sort((a,b)=>(b.c==='hb')-(a.c==='hb')||(a.s==='l'?0:1)-(b.s==='l'?0:1)||String(a.due||'9').localeCompare(String(b.due||'9'))); const x=I[0]; if(!x) return null;
   return {t:x.t,sub:(x.s==='l'?'Past due':x.due?'Due '+fD(x.due):'')+(x.h?' · about '+x.h+(x.h==1?' hour':' hours'):''),act:()=>x.ty==='c'?course(x):upload(x),lab:x.ty==='c'?'▶ Start':'Open',late:x.s==='l',x} }
 
 /* ---------- shell ---------- */
@@ -277,11 +277,11 @@ function steps(V){ $('#ttl').textContent='My onboarding'; const F=forms();
 /* ---------- trainings ---------- */
 function hostLabel(u){ try{ const h=new URL(u).hostname; return /hhs\.texas/.test(h)?'Texas HHS Learning Portal':/connecteam/.test(h)?'Connecteam':/tamu|agrilife/.test(h)?'Texas A&M AgriLife':/4kids4families/.test(h)?'4Kids4Families':/learnworlds|txspc/.test(h)?'Texas Suicide Prevention':h.replace(/^www\./,'') }catch(e){ return 'Online' } }
 function trainings(V){ $('#ttl').textContent='Trainings';
-  const I=items(); const late=I.filter(x=>tState(x)==='late'), todo=I.filter(x=>tState(x)==='soon').sort((a,b)=>String(a.due||'9').localeCompare(String(b.due||'9'))), wait=I.filter(x=>tState(x)==='sent'), done=I.filter(x=>x.s==='d');
+  const I=items().sort((a,b)=>(b.c==='hb')-(a.c==='hb')); const late=I.filter(x=>tState(x)==='late'), todo=I.filter(x=>tState(x)==='soon').sort((a,b)=>(b.c==='hb')-(a.c==='hb')||String(a.due||'9').localeCompare(String(b.due||'9'))), wait=I.filter(x=>tState(x)==='sent'), done=I.filter(x=>x.s==='d');
   if(filt==='todo'&&!late.length&&!todo.length) filt=wait.length?'sent':'done';
   const ch=el('div','chips'); [['todo','To do',late.length+todo.length],['sent','Sent',wait.length],['done','On file',done.length]].forEach(([k,t,n])=>{ const b=el('button','chip'+(filt===k?' on':''),t+' ('+n+')'); b.type='button'; b.onclick=()=>{ filt=k; go('train') }; ch.appendChild(b) }); V.appendChild(ch);
   const show=(title,L)=>{ if(!L.length) return; if(title) V.appendChild(Object.assign(el('h3','sec'),{textContent:title})); const g=el('div','grid'); L.forEach(x=>g.appendChild(ccard(x))); V.appendChild(g) };
-  if(filt==='todo'){ const all=late.concat(todo);
+  if(filt==='todo'){ const all=late.concat(todo).sort((a,b)=>(b.c==='hb')-(a.c==='hb'));
     if(all.some(x=>x.p)){ const PH=[['pre','Before you work with youth (pre-service)','Finish these first. You cannot work with youth until they are done.'],['d30','Within 30 days of hire',''],['d90','Within 90 days of hire',''],['a90','After your first 90 days (within 6 months)',''],['ojt','On the job',''],['ongoing','Ongoing','']];
       PH.forEach(([k,t,sub])=>{ const L=all.filter(x=>(x.p||'ongoing')===k||(k==='ongoing'&&!PH.some(q=>q[0]===x.p))); if(!L.length) return; const h=el('div','phead'+(k==='pre'?' pre':'')); h.appendChild(el('h3',null,t)); const nl=L.filter(x=>tState(x)==='late').length; h.appendChild(el('span','pill '+(nl?'late':'soon'),nl?nl+' past due':L.length+' to do')); V.appendChild(h); if(sub) V.appendChild(el('div','hint',sub)); show('',L) }) }
     else { if(late.length) show('Past due',late); show(late.length?'Coming up':'',todo) }
