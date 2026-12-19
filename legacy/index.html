@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Learning Hub · Legacy Residential Foundations Campus</title>
+<title>Learning Hub · Legacy Foundations Residential Campus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -150,7 +150,7 @@ h3.sec span{font-size:.8rem;font-weight:800;color:var(--muted);background:#ece8d
 </head>
 <body>
 <div class="app">
-  <aside class="side"><div class="brand"><img src="logo.jpg" alt="Legacy Residential Foundations Campus"></div><div id="nav" style="display:contents"></div><div class="foot">Legacy Residential Foundations Campus<br>Staff learning hub</div></aside>
+  <aside class="side"><div class="brand"><img src="logo.jpg" alt="Legacy Foundations Residential Campus"></div><div id="nav" style="display:contents"></div><div class="foot">Legacy Foundations Residential Campus<br>Staff learning hub</div></aside>
   <main><div class="top"><h1 id="ttl">Learning hub</h1><div class="who" id="who"></div></div><div id="view"></div></main>
 </div>
 <script>
@@ -163,7 +163,7 @@ const store={ get(k,def){ try{ const v=localStorage.getItem(k); return v?JSON.pa
 const svg=s=>{ const d=document.createElement('div'); d.innerHTML=s.trim(); return d.firstChild };
 let P=null, C=null, timer=null, view='home', filt='todo';
 
-/* Original artwork in the Legacy Residential Foundations Campus colors. */
+/* Original artwork in the Legacy Foundations Residential Campus colors. */
 const ART={
  apply:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="160" cy="30" r="18" fill="#f5c400" opacity=".35"/><rect x="62" y="14" width="76" height="96" rx="8" fill="#fff" stroke="#14233f" stroke-width="2.5"/><rect x="84" y="8" width="32" height="12" rx="4" fill="#1a9ad6"/><g stroke="#cdd3de" stroke-width="4" stroke-linecap="round"><line x1="76" y1="40" x2="124" y2="40"/><line x1="76" y1="56" x2="118" y2="56"/><line x1="76" y1="72" x2="122" y2="72"/></g><path d="M78 90l8 8 16-18" fill="none" stroke="#4caf3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="128" y="58" width="10" height="46" rx="3" transform="rotate(28 133 81)" fill="#f08a3c"/></svg>',
  review:'<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="28" r="14" fill="#e5545c" opacity=".25"/><rect x="40" y="26" width="92" height="76" rx="10" fill="#fff" stroke="#14233f" stroke-width="2.5"/><g stroke="#cdd3de" stroke-width="4" stroke-linecap="round"><line x1="54" y1="46" x2="112" y2="46"/><line x1="54" y1="62" x2="100" y2="62"/><line x1="54" y1="78" x2="106" y2="78"/></g><circle cx="132" cy="70" r="24" fill="#e4f3fb" stroke="#1a9ad6" stroke-width="6"/><line x1="149" y1="88" x2="168" y2="107" stroke="#14233f" stroke-width="9" stroke-linecap="round"/><path d="M121 70l8 8 14-15" fill="none" stroke="#4caf3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -185,7 +185,7 @@ async function unlock(raw,email,code){ const all=b64u(raw); const z=all[0], salt
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   let u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct)); if(z) u=await inflate(u); return JSON.parse(new TextDecoder().decode(u)) }
 function signIn(raw){ const app=document.querySelector('.app'); app.style.display='none'; const w=el('div','login'); document.body.appendChild(w);
-  const c=el('div','lcard'); const lg=el('img'); lg.src='logo.jpg'; lg.alt='Legacy Residential Foundations Campus'; c.appendChild(lg); c.appendChild(el('h1',null,'Staff learning hub')); c.appendChild(el('p',null,'Sign in with the email address the office has for you and the access code from your email.'));
+  const c=el('div','lcard'); const lg=el('img'); lg.src='logo.jpg'; lg.alt='Legacy Foundations Residential Campus'; c.appendChild(lg); c.appendChild(el('h1',null,'Staff learning hub')); c.appendChild(el('p',null,'Sign in with the email address the office has for you and the access code from your email.'));
   const f=document.createElement('form'); const l1=el('label',null,'Email address'); const e=document.createElement('input'); e.type='email'; e.autocomplete='email'; e.required=true; l1.appendChild(e);
   const l2=el('label',null,'Access code'); const k=document.createElement('input'); k.type='text'; k.autocomplete='one-time-code'; k.placeholder='XXXX-XXXX'; k.required=true; k.style.textTransform='uppercase'; l2.appendChild(k);
   const rm=el('label','rm'); const cb=document.createElement('input'); cb.type='checkbox'; rm.append(cb,el('span',null,'Keep me signed in on this device'));
