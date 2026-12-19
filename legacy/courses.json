@@ -1055,6 +1055,124 @@
   ],
   "n": 16
  },
+ "hb": {
+  "t": "New Employee Orientation: Employee Handbook",
+  "d": "The Legacy New Employee Orientation Flipbook: 24/7 supervision, general policies, attendance, social media and cell phones, discipline and emergency procedures. View all 10 pages in order, then answer the 10 questions. The rest of orientation (home walk-through and sign-off) is done in person with your supervisor.",
+  "hrs": 0,
+  "pass": 10,
+  "credit": "Orientation Certificate",
+  "pdf": "ori-legacy",
+  "minSec": 5,
+  "quiz": [
+   [
+    "When residents are in their bedrooms, how often do staff do continuous checks?",
+    [
+     "Every 5 minutes",
+     "Every 15 minutes",
+     "Every 30 minutes",
+     "Every hour"
+    ],
+    1,
+    "Every 15 minutes. When residents are in bedrooms, staff do 15-minute continuous checks."
+   ],
+   [
+    "Which of these is NOT one of the steps for starting your shift?",
+    [
+     "Clock in using the app",
+     "Wash your hands",
+     "Get the iPad and keys from the previous shift and do the name-to-face check",
+     "Check your personal phone messages"
+    ],
+    3,
+    "The start-of-shift steps are: clock in on the app, wash hands, get the iPad and keys from the previous shift, and complete name-to-face recognition for every child."
+   ],
+   [
+    "During awake hours, how many residents may be in a bedroom at one time?",
+    [
+     "1",
+     "2",
+     "3",
+     "Any number, if the door is open"
+    ],
+    0,
+    "Only 1 resident in a bedroom at a time during awake hours."
+   ],
+   [
+    "All food brought onto the premises must follow which policy?",
+    [
+     "No sugar",
+     "No peanuts / no tree nuts",
+     "No outside food at all",
+     "Low sodium"
+    ],
+    1,
+    "All food entering the premises must follow the no-peanut / no-tree-nut policy. Check dietary guidelines and allergies first."
+   ],
+   [
+    "You should not come to work with a fever of 100.1°F or above, diarrhea, or vomiting.",
+    [
+     "True",
+     "False"
+    ],
+    0,
+    "True. Employees should not work with a fever of 100.1 or above, diarrhea, or vomiting."
+   ],
+   [
+    "Missing more than 1 day of work requires:",
+    [
+     "A text to a coworker",
+     "An excuse from a physician",
+     "Nothing, if you call in",
+     "Using PTO"
+    ],
+    1,
+    "Missing more than 1 day of work requires a physician's excuse."
+   ],
+   [
+    "If you arrive more than 5 minutes early, you should:",
+    [
+     "Clock in right away",
+     "Ring the bell for access, then clock in at the start of your shift",
+     "Wait in your car until someone notices you",
+     "Clock in and start working"
+    ],
+    1,
+    "Do not clock in more than 5 minutes early. Ring the bell for access, then clock in at the start of your shift."
+   ],
+   [
+    "When may staff use a personal device such as a cell phone?",
+    [
+     "During outdoor recreation",
+     "In the front office",
+     "When clocked out or overnight, or to access Extended Reach",
+     "In the operation while in ratio"
+    ],
+    2,
+    "Devices may be used when clocked out or overnight, or to access Extended Reach. Not in ratio, during outdoor recreation, in the front office, or in the bathroom on the clock."
+   ],
+   [
+    "It is OK to post a photo of a resident on social media if you do not include their name.",
+    [
+     "True",
+     "False"
+    ],
+    1,
+    "False. Do not take photos of residents or share them on social media. NO PHOTOS, ever."
+   ],
+   [
+    "If a child is still missing after all hiding spots and immediate outdoor areas are searched, you should:",
+    [
+     "Wait an hour and search again",
+     "Notify the facility director and begin lockdown",
+     "Post on social media",
+     "Call the child's friends"
+    ],
+    1,
+    "Notify the facility director and begin the lockdown procedure. The responsible staff member calls 911 with the child's description."
+   ]
+  ],
+  "n": 10
+ },
  "psy": {
   "t": "Psychotropic Medication Training",
   "hrs": 1,
