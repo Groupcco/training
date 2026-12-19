@@ -243,7 +243,7 @@ const fT=t=>{ const m=/^(\d{1,2}):(\d{2})/.exec(t||''); if(!m) return ''; const 
 function sched(V){ $('#ttl').textContent='My training schedule'; const R=schedReady(); const S=(P.sch||[]).slice().sort((a,b)=>((a.d||'')+(a.a||'')).localeCompare((b.d||'')+(b.a||'')));
   const card=el('div'); card.style.cssText='background:#fff;border:1px solid #e5e1d8;border-radius:16px;padding:18px 20px;max-width:760px';
   const hd=el('div'); hd.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px'; hd.appendChild(el('h2',null,'My training schedule')); const pl=el('span','pill '+(R.ok?'done':'lock'),R.ok?'✓ Ready':'🔒 Locked'); pl.style.marginLeft='auto'; hd.appendChild(pl); card.appendChild(hd);
-  if(!R.ok){ card.appendChild(el('p',null,'Your training schedule will open once you finish the steps below. Trainings you do with your supervisor (like EBI-SAMA and CPR) will be on your schedule.'));
+  if(!R.ok){ card.appendChild(el('p',null,'Your training schedule will open once you finish the steps below.'));
     const L=el('div'); L.style.cssText='display:grid;gap:8px;margin:12px 0';
     const row=(ok,t,st,fn)=>{ const r=el('div'); r.style.cssText='display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid #ece8df;border-radius:10px'+(fn&&!ok?';cursor:pointer':''); r.appendChild(el('span',null,ok?'✅':'⬜')); r.appendChild(el('b',null,t)); const s=el('span',null,st); s.style.cssText='margin-left:auto;font-size:.9rem;color:'+(ok?'#2e7d4f':'#6b6b6b'); r.appendChild(s); if(fn&&!ok) r.onclick=fn; L.appendChild(r) };
     R.steps.forEach(x=>row(x.done,x.t,x.done?'Done':x.left+' of '+x.n+' left',()=>{ focusStep=x.g; go('steps') }));
