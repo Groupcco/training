@@ -282,7 +282,7 @@ function home(V){ $('#ttl').textContent='Learning hub'; const first=(P.n||'').sp
 
 /* ---------- my steps ---------- */
 const STEPS=[[1,'Pre-hire paperwork','Your background check forms, ID copies and your conditional offer.'],[2,'Next steps',''],[3,'Hire paperwork','Your background check cleared. Read and sign each document on screen, upload your notarized Form 2985, and upload your headshot for your staff ID badge.'],[4,'Payroll forms','Fill out your W-4, I-9 and direct deposit on screen. They go to payroll only.'],[5,'Official offer','Read and sign your official offer and hire date.']];
-const STEP_LOCK={2:'Opens when your background check clears.',3:'Opens when your background check clears. We will email you when it does.',4:'Opens after your drug test clears and you are hired.',5:'Opens when your payroll forms and your pre-service trainings are done.'};
+const STEP_LOCK={2:'Opens when your background check clears.',3:'Opens when your background check clears. We will email you when it does.',4:'Opens after your drug test clears and you are hired.',5:'Opens when your pre-service trainings are done.'};
 function shownSteps(){ const F=forms(); return STEPS.filter(([g])=>F.some(f=>f.g===g)) }
 const stepNo=g=>{ const i=shownSteps().findIndex(x=>x[0]===g); return i<0?g:i+1 };
 let subOpen=true, focusStep=0;
