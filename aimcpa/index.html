@@ -227,7 +227,7 @@ const ST=()=>{ let v=P.st||4; const S=sent(); const ok=f=>f.s==='d'||(f.sf&&f.sf
 const INS_K='Current Proof of Auto Insurance';
 function formsRaw(){ const L=(P.F||[]).map(f=>(f.k&&/2985/.test(f.k)&&!f.sf)?Object.assign({},f,{sf:'f85'}):f); if(P.F&&!L.some(f=>f.k===INS_K)) L.push({g:3,t:'Proof of auto insurance',s:'n',w:'Upload your current insurance card or declarations page. Use the policy expiration date as the date. If you do not have car insurance right now, tap "I don\'t have car insurance".',k:INS_K,up:1,sf:'noins'}); return L }
 function forms(){ const S=sent(); return formsRaw().filter(f=>!(f.sf==='app'||/resume or completed application/i.test(f.k||'')||/employment application or resume/i.test(f.t||''))).map(f=>Object.assign({},f,{sent:(f.sf&&f.sf!=='f85'&&S['sf:'+f.sf])||(f.k&&S['f:'+f.k])},(f.sf==='f12'||f.sf==='f71')?{w:''}:{})) }
-function items(){ const S=sent(); return (P.i||[]).map(x=>Object.assign({},x,{sent:S[x.k]})) }
+function items(){ const S=sent(); return (P.i||[]).map(x=>Object.assign({},x,{sent:S[x.k]||x.sent})) }
 const fState=f=>f.s==='d'?'done':f.sent?'sent':f.s==='w'?'sent':f.s==='o'?'office':'soon';
 const tState=x=>x.s==='d'?'done':x.sent?'sent':x.s==='l'?'late':'soon';
 function counts(){ const F=forms().filter(f=>f.g<=ST()&&f.s!=='o'); const I=items(); const tot=F.length+I.length; const done=F.filter(f=>f.s==='d').length+I.filter(x=>x.s==='d').length; return {tot,done,late:I.filter(x=>tState(x)==='late').length} }
@@ -325,6 +325,7 @@ function ccard(x){ const st=tState(x); const c=el('div','ccard'+(st==='late'?' l
   cv.appendChild(el('span','pill '+st,st==='done'?'✓ On file':st==='sent'?'Sent '+fD(x.sent):st==='late'?'PAST DUE'+(x.due?' · '+fD(x.due):''):x.due?'Due '+fD(x.due):'To do')); c.appendChild(cv);
   const b=el('div','body'); b.appendChild(el('h4',null,x.c==='hb'?'Orientation':x.t)); const m=[]; if(x.h) m.push('about '+x.h+(x.h==1?' hour':' hours')); m.push(x.ty==='c'?((C[x.c]||{}).video!==undefined?'built-in · video and quiz':'built-in · slides and quiz'):x.ty==='l'?'online · upload your certificate':'in person'); b.appendChild(el('div','meta',m.join(' · ')));
   if(st!=='done'&&x.lk){ const n=el('div','meta','🔒 Opens after the office adds you to the DFPS Caregiver Portal. We will send you a new link when it is ready.'); n.style.cssText='background:#f3f4f6;border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:700;color:#374151'; b.appendChild(n); c.classList.add('locked') }
+  else if(st!=='done'&&x.c==='hb'&&x.sent){ const n=el('div','meta','✓ You finished the online part. Finish the rest of orientation in person with your supervisor.'); n.style.cssText='background:#eaf6ee;border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:700;color:#1f6b3a'; b.appendChild(n) }
   else if(st!=='done'){ const a=el('div','acts');
     if(K){ const bt=el('button','btn',x.sent?'Take it again':'▶ Start'); bt.type='button'; bt.onclick=()=>course(x); a.appendChild(bt) }
     else if(x.ty==='l'){ if(x.l){ const o=el('a','btn ghost','↗ Open'); o.href=x.l; o.target='_blank'; o.rel='noopener'; a.appendChild(o) } const u=el('button','btn blue','⬆ Upload'); u.type='button'; u.onclick=()=>upload(x); a.appendChild(u) }
