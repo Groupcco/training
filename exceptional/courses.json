@@ -1801,14 +1801,14 @@
  },
  "tq1": {
   "t": "TBRI®: Introduction and Overview (Online part)",
-  "hrs": 2,
+  "hrs": 4.5,
   "pass": 8,
   "credit": "TBRI Quarterly Q1 Online: Introduction and Overview",
   "pdf": "tq1",
   "minSec": 5,
   "n": 1,
   "qtr": 1,
-  "d": "An overview of every part of TBRI®: why children from hard places behave the way they do, the Attachment Cycle, and how the Connecting, Empowering and Correcting Principles work together. Watch both videos, review the workbook and the IDEAL Response one-pager, then answer the 10 questions. This is the online part of the quarter. The hands-on part is done on campus with your TBRI® Practitioner.",
+  "d": "An overview of every part of TBRI®: why children from hard places behave the way they do, the Attachment Cycle, and how the Connecting, Empowering and Correcting Principles work together. Watch both videos (about 4 hours 40 minutes; your progress saves, so you can watch in more than one sitting), review the workbook and the IDEAL Response one-pager, then answer the 10 questions. This is the online part of the quarter. The hands-on part is done on campus with your TBRI® Practitioner.",
   "quiz": [
    [
     "TBRI® was designed especially for children from \"hard places.\" Which of these is an example of a hard place?",
@@ -1923,8 +1923,8 @@
   ],
   "video": "https://drive.google.com/file/d/1_iuCc69tBaNqSrSmeXdDw-AjcEwpDiEj/view",
   "video2": "https://drive.google.com/file/d/1Btfy0qM5WhjwRzhwr4TedQLprXiuTCSq/view",
-  "vlen": "two videos",
-  "vmin": 30
+  "vlen": "two videos, about 4 hours 40 minutes",
+  "vmin": 270
  },
  "tq2": {
   "t": "TBRI®: Empowering Principles (Online part)",
