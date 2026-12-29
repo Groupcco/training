@@ -1798,5 +1798,501 @@
     "HOPE builds protective experiences: dependable relationships, safe and stable environments, engagement and belonging, and emotional growth."
    ]
   ]
+ },
+ "tq1": {
+  "t": "TBRI®: Introduction and Overview (Online part)",
+  "hrs": 2,
+  "pass": 8,
+  "credit": "TBRI Quarterly Q1 Online: Introduction and Overview",
+  "pdf": "tq1",
+  "minSec": 5,
+  "n": 1,
+  "qtr": 1,
+  "d": "An overview of every part of TBRI®: why children from hard places behave the way they do, the Attachment Cycle, and how the Connecting, Empowering and Correcting Principles work together. Watch both videos, review the workbook and the IDEAL Response one-pager, then answer the 10 questions. This is the online part of the quarter. The hands-on part is done on campus with your TBRI® Practitioner.",
+  "quiz": [
+   [
+    "TBRI® was designed especially for children from \"hard places.\" Which of these is an example of a hard place?",
+    [
+     "A child who changed schools once",
+     "Abuse, neglect or multiple home placements",
+     "A child who is an only child",
+     "A child who lives in the country"
+    ],
+    1,
+    "TBRI® was designed for children from hard places such as maltreatment, abuse, neglect, multiple home placements and violence, though the principles help all children."
+   ],
+   [
+    "Which of these is NOT one of the six early risk factors in TBRI®?",
+    [
+     "Difficult birth",
+     "Early hospitalization",
+     "Neglect",
+     "Moving to a new city"
+    ],
+    3,
+    "The six early risk factors are difficult pregnancy, difficult birth, early hospitalization, abuse, neglect and trauma."
+   ],
+   [
+    "What does it mean that the brain is \"plastic\"?",
+    [
+     "It cannot change after age 5",
+     "It can change and adapt throughout the lifespan",
+     "It is damaged by trauma for good",
+     "It only changes during sleep"
+    ],
+    1,
+    "The brain remains plastic throughout life. With help, a child can learn to function in an environment of safety and love."
+   ],
+   [
+    "Which set of TBRI® principles is the foundation (the base of the pyramid)?",
+    [
+     "Correcting",
+     "Empowering",
+     "Connecting",
+     "Responding"
+    ],
+    2,
+    "Connecting is the stable base. Behavior management is much easier when the relationship is rooted in connection and trust."
+   ],
+   [
+    "Making sure a youth has water and a snack every couple of hours is an example of which strategy?",
+    [
+     "Physiological (Empowering)",
+     "Proactive (Correcting)",
+     "Mindfulness (Connecting)",
+     "Protective Engagement"
+    ],
+    0,
+    "Physiological Strategies meet internal needs like hydration, blood sugar and sensory needs. By the time thirst is felt, thinking can already drop about 10%."
+   ],
+   [
+    "When offering a youth a choice, the choice should:",
+    [
+     "Have one right answer and one wrong answer",
+     "Have two options that both the caregiver and youth can be happy with",
+     "Be avoided, because youth should just obey",
+     "Always include a consequence"
+    ],
+    1,
+    "A TBRI® choice has two options both of you can live with, with no \"right\" and \"wrong\" option. It gives the youth a voice."
+   ],
+   [
+    "In the IDEAL Response, \"Immediate\" means responding within about:",
+    [
+     "3 seconds",
+     "3 minutes",
+     "The end of the shift",
+     "The next day"
+    ],
+    0,
+    "Respond within 3 seconds of the behavior when possible. Learning happens best when behavior is addressed right away."
+   ],
+   [
+    "Which statement is \"leveled at the behavior, not the child\"?",
+    [
+     "\"Mean people hit.\"",
+     "\"You are a bad kid.\"",
+     "\"It is not okay to hit.\"",
+     "\"Why are you always like this?\""
+    ],
+    2,
+    "Correction addresses the behavior, not who the child is. \"That behavior wasn't okay, but you are.\""
+   ],
+   [
+    "A youth makes a disrespectful request. You playfully ask, \"Are you askin' or tellin'?\" This is which Level of Response?",
+    [
+     "Level 1: Playful Engagement",
+     "Level 2: Structured Engagement",
+     "Level 3: Calming Engagement",
+     "Level 4: Protective Engagement"
+    ],
+    0,
+    "Playful Engagement redirects without breaking stride. Used consistently, it reduces misbehavior over time."
+   ],
+   [
+    "Level 4, Protective Engagement, should be used:",
+    [
+     "Any time a youth talks back",
+     "Only for violence or aggression, with state- or facility-approved training",
+     "As the first response to every behavior",
+     "Instead of a time-in"
+    ],
+    1,
+    "Protective Engagement is reserved for violence or aggression. The goal is always to return to Playful Engagement."
+   ]
+  ],
+  "video": "https://drive.google.com/file/d/1_iuCc69tBaNqSrSmeXdDw-AjcEwpDiEj/view",
+  "video2": "https://drive.google.com/file/d/1Btfy0qM5WhjwRzhwr4TedQLprXiuTCSq/view",
+  "vlen": "two videos",
+  "vmin": 30
+ },
+ "tq2": {
+  "t": "TBRI®: Empowering Principles (Online part)",
+  "hrs": 2,
+  "pass": 8,
+  "credit": "TBRI Quarterly Q2 Online: Empowering",
+  "pdf": "tq2",
+  "minSec": 5,
+  "n": 12,
+  "qtr": 2,
+  "d": "The Empowering Principles prepare a youth's body and brain for success by meeting physical and environmental needs. One of the most important outcomes is teaching self-regulation. This module covers Physiological Strategies (the body) and Ecological Strategies (the environment). This is the online part of the quarter. The hands-on part is done on campus with your TBRI® Practitioner.",
+  "quiz": [
+   [
+    "The main goal of the Empowering Principles is to:",
+    [
+     "Punish unsafe behavior quickly",
+     "Meet a youth's physical and environmental needs so the body and brain are ready to learn and self-regulate",
+     "Give youth rewards for good behavior",
+     "Teach youth to follow rules without questions"
+    ],
+    1,
+    "Empowering prepares the body and brain for success. A key outcome is teaching self-regulation."
+   ],
+   [
+    "Which pair are the two types of Empowering strategies?",
+    [
+     "Proactive and Responsive",
+     "Engagement and Mindfulness",
+     "Physiological and Ecological",
+     "Playful and Protective"
+    ],
+    2,
+    "Physiological strategies focus on the body; Ecological strategies focus on the environment."
+   ],
+   [
+    "A youth gets irritable every afternoon around 3:00. An Empowering first step is to:",
+    [
+     "Give a consequence",
+     "Check whether they need water or a snack",
+     "Ignore it",
+     "Send them to their room"
+    ],
+    1,
+    "Low blood sugar and thirst often show up as behavior. Offer water and a healthy snack about every two hours."
+   ],
+   [
+    "By the time a person feels thirsty, thinking ability may already be down by about:",
+    [
+     "1%",
+     "10%",
+     "50%",
+     "None; thirst does not affect thinking"
+    ],
+    1,
+    "By the time thirst is felt, people can lose up to 2% of body weight and about 10% of cognitive functioning."
+   ],
+   [
+    "A youth covers their ears at loud noises and refuses shirts with tags. This is an example of:",
+    [
+     "Sensory seeking",
+     "Sensory defensive",
+     "Willful defiance",
+     "A Life Value Term"
+    ],
+    1,
+    "Disliking loud noise, tags, bright light or certain foods are sensory defensive behaviors."
+   ],
+   [
+    "A youth constantly spins, wants bear hugs and loves roughhousing. This is:",
+    [
+     "Sensory seeking",
+     "Sensory defensive",
+     "Calming Engagement",
+     "A transition problem only"
+    ],
+    0,
+    "Spinning, wanting tight hugs, roughhousing and fidgeting are sensory seeking behaviors."
+   ],
+   [
+    "Bedtime is a hard transition. Which is an Ecological strategy?",
+    [
+     "Give warnings like \"5 more minutes,\" then \"3 more minutes\"",
+     "Turn the lights off without warning",
+     "Take away tomorrow's outing",
+     "Yell \"bedtime now\""
+    ],
+    0,
+    "Frequent reminders, letting the youth set a timer, or offering a choice of times make transitions smoother."
+   ],
+   [
+    "Which is an example of an Ecological strategy?",
+    [
+     "Predictable morning and evening routines",
+     "A high-five",
+     "An IDEAL Response",
+     "Level 4 Protective Engagement"
+    ],
+    0,
+    "Ecological strategies use the environment: safe spaces, transitions, routines, rituals and artifacts."
+   ],
+   [
+    "How often should youth get physical activity, according to the Empowering tips?",
+    [
+     "Once a week",
+     "About every two hours",
+     "Only on weekends",
+     "Only when they ask"
+    ],
+    1,
+    "Engage sensory needs with physical activity at least every two hours."
+   ],
+   [
+    "Keeping a behavior diary of when episodes happen helps you:",
+    [
+     "Prove the youth is bad",
+     "Spot patterns (time of day, transitions, sensory triggers) so you can be proactive instead of reactive",
+     "Write up the youth for discipline",
+     "Skip the service plan"
+    ],
+    1,
+    "Being a detective about timing and triggers lets you meet the need before the behavior happens."
+   ]
+  ]
+ },
+ "tq3": {
+  "t": "TBRI®: Connecting Principles (Online part)",
+  "hrs": 2,
+  "pass": 8,
+  "credit": "TBRI Quarterly Q3 Online: Connecting",
+  "pdf": "tq3",
+  "minSec": 5,
+  "n": 13,
+  "qtr": 3,
+  "d": "The Connecting Principles are the heart of TBRI®: they build trust and felt-safety so every other strategy works. This module covers the Attachment Cycle, Mindfulness, and the five Engagement Strategies (Healthy Touch, Valuing Eye Contact, Authoritative Voice, Behavioral Matching and Playful Interaction). Review the Engagement Strategies one-pager, then answer the 10 questions. This is the online part of the quarter. The hands-on part is done on campus with your TBRI® Practitioner.",
+  "quiz": [
+   [
+    "The Engagement Strategies are part of which set of TBRI® principles?",
+    [
+     "Correcting Principles",
+     "Empowering Principles",
+     "Connecting Principles",
+     "Protective Principles"
+    ],
+    2,
+    "The Engagement Strategies are part of the Connecting Principles, which build trust and connection."
+   ],
+   [
+    "Which is NOT one of the five Engagement Strategies?",
+    [
+     "Healthy Touch",
+     "Valuing Eye Contact",
+     "Behavioral Matching",
+     "Time-out in another room"
+    ],
+    3,
+    "The five are Healthy Touch, Valuing Eye Contact, Authoritative Voice, Behavioral Matching and Playful Interaction. TBRI® uses time-in, not time-out."
+   ],
+   [
+    "Which is an example of Healthy Touch?",
+    [
+     "Grabbing a youth's arm to make them move",
+     "A high-five or a hand on the shoulder",
+     "Holding a youth's face so they look at you",
+     "No touch of any kind, ever"
+    ],
+    1,
+    "Healthy Touch includes a high-five, a hand on the shoulder, or symbolic touch, always appropriate and respectful."
+   ],
+   [
+    "A youth will not look at you while you are talking. What does TBRI® say about eye contact?",
+    [
+     "Make them look at you before you continue",
+     "Value eye contact, but never force it",
+     "Eye contact does not matter",
+     "Raise your voice until they look"
+    ],
+    1,
+    "Look at the youth when you speak and invite eye contact, but do not force it."
+   ],
+   [
+    "You need to tell a youth something from across the room. The TBRI® way is to:",
+    [
+     "Yell so they can hear you",
+     "Walk over, get on their level and speak to them",
+     "Text them",
+     "Wait until the next shift"
+    ],
+    1,
+    "Valuing Eye Contact means going to the youth and speaking face to face, not yelling from across the room."
+   ],
+   [
+    "When you are correcting a behavior, your Authoritative Voice should be:",
+    [
+     "Higher pitch, louder, faster",
+     "Lower pitch, softer, slower",
+     "A shout, so they know it is serious",
+     "Silent"
+    ],
+    1,
+    "For correction, lower the pitch and volume and slow the pace. Playful talk is higher, louder and faster."
+   ],
+   [
+    "Sitting on the floor the same way a youth is sitting, or picking the same color marker, is:",
+    [
+     "Behavioral Matching",
+     "Sharing Power",
+     "Calming Engagement",
+     "A Life Value Term"
+    ],
+    0,
+    "Behavioral Matching means doing what the youth is doing: sitting the same way, choosing the same color, toy or sticker."
+   ],
+   [
+    "In the Attachment Cycle, trust is built when:",
+    [
+     "A child's needs are expressed and met, over and over",
+     "A child learns to handle everything alone",
+     "Rules are strict and never change",
+     "A child is rewarded with prizes"
+    ],
+    0,
+    "Need expressed, need met, comfort. Repeated many times, this builds trust, self-worth, voice and self-regulation."
+   ],
+   [
+    "Mindfulness Strategies ask caregivers to:",
+    [
+     "Ignore their own feelings at work",
+     "Be aware of what they bring to the interaction, including their own relationship history",
+     "Meditate before every shift",
+     "Let youth make all the rules"
+    ],
+    1,
+    "Mindfulness means knowing your own history and triggers, so you can stay calm and respond instead of react."
+   ],
+   [
+    "Bedtime is a hard transition for a youth. The one-pager suggests you:",
+    [
+     "Use all five strategies at once",
+     "Pick one Engagement Strategy and use it before, during and after bedtime",
+     "Skip bedtime routines",
+     "Send the youth to bed early"
+    ],
+    1,
+    "Choose one strategy to practice consistently around that hard time to build connection and felt-safety."
+   ]
+  ]
+ },
+ "tq4": {
+  "t": "TBRI®: Correcting Principles (Online part)",
+  "hrs": 2,
+  "pass": 8,
+  "credit": "TBRI Quarterly Q4 Online: Correcting",
+  "pdf": "tq4",
+  "minSec": 5,
+  "n": 11,
+  "qtr": 4,
+  "d": "The Correcting Principles help youth learn better ways to get their needs met and get along with others, while staying connected. This module covers Proactive Strategies (Life Value Terms and Behavioral Scripts: choices, compromises, re-dos) and Responsive Strategies (the IDEAL Response and the Levels of Response). Review the IDEAL Response one-pager and the key points, then answer the 10 questions. This is the online part of the quarter. The hands-on part is done on campus with your TBRI® Practitioner.",
+  "quiz": [
+   [
+    "The goal of the Correcting Principles is to:",
+    [
+     "Make youth afraid of breaking rules",
+     "Help youth learn appropriate ways to get their needs met while staying connected",
+     "Give the biggest consequence possible",
+     "Let youth do whatever they want"
+    ],
+    1,
+    "Correcting helps youth learn better ways to get needs met and get along with others, so they feel safe and empowered."
+   ],
+   [
+    "Life Value Terms like \"Use your words\" and \"With respect\" are best taught:",
+    [
+     "In the middle of a meltdown",
+     "During calm times, proactively",
+     "Only by the therapist",
+     "Never; they are optional"
+    ],
+    1,
+    "Proactive strategies are taught and practiced during calm moments, so they work during hard ones."
+   ],
+   [
+    "TBRI® prefers which of these?",
+    [
+     "Time-out away from the adult",
+     "Time-in, keeping the youth close",
+     "Sending the youth to their room alone",
+     "Taking away all privileges"
+    ],
+    1,
+    "Time-ins keep the youth close for support. The adult is an advocate, not an adversary."
+   ],
+   [
+    "Which is a good TBRI® choice?",
+    [
+     "\"Clean your room or you lose your phone.\"",
+     "\"Do you want to do homework at the table or on the couch?\"",
+     "\"Do it now or else.\"",
+     "\"You can pick, but there is a right answer.\""
+    ],
+    1,
+    "Two options you can both accept, with no threat and no wrong answer."
+   ],
+   [
+    "A youth asks rudely for a snack. You say, \"Can you try that again with respect?\" and they ask nicely. This is:",
+    [
+     "A re-do",
+     "A consequence",
+     "Protective Engagement",
+     "A time-out"
+    ],
+    0,
+    "A re-do lets the youth practice the right way, which builds new patterns."
+   ],
+   [
+    "With teenagers, a re-do may work better if it is:",
+    [
+     "Physical and in front of peers",
+     "Verbal, to avoid shaming them",
+     "Skipped entirely",
+     "Done the next day"
+    ],
+    1,
+    "For adolescents, a simple verbal re-do avoids shame."
+   ],
+   [
+    "In the IDEAL Response, \"Efficient\" means:",
+    [
+     "Use the lowest Level of Response that gets behavior back on track",
+     "Respond as strongly as possible",
+     "Finish the shift faster",
+     "Write the incident report first"
+    ],
+    0,
+    "Over-responding can push a youth into worse behavior. Start at the lowest level possible."
+   ],
+   [
+    "\"Direct\" in the IDEAL Response means you:",
+    [
+     "Shout instructions from across the room",
+     "Get on the youth's level, make eye contact and use healthy touch if appropriate",
+     "Email the caseworker",
+     "Let another staff handle it"
+    ],
+    1,
+    "Direct uses the Engagement Strategies to stay connected while correcting."
+   ],
+   [
+    "Level 2, Structured Engagement, includes:",
+    [
+     "Offering two choices or a compromise, or a re-do",
+     "Physical restraint",
+     "Ignoring the behavior",
+     "Calling the police"
+    ],
+    0,
+    "Structured Engagement pauses the situation and uses choices, compromises and re-dos."
+   ],
+   [
+    "After a behavior episode is resolved, TBRI® says:",
+    [
+     "Keep reminding the youth what they did",
+     "\"When it's over, it's over\": return to playful, warm connection",
+     "Stay cold so they learn",
+     "Avoid the youth for the rest of the shift"
+    ],
+    1,
+    "The goal is always to return to Playful Engagement so both the youth and adult feel connected."
+   ]
+  ]
  }
 }
