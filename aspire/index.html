@@ -184,7 +184,7 @@ async function unlock(raw,email,code){ const all=b64u(raw); const z=all[0], salt
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(sec),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   let u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct)); if(z) u=await inflate(u); return JSON.parse(new TextDecoder().decode(u)) }
-function signIn(raw){ const app=document.querySelector('.app'); app.style.display='none'; const w=el('div','login'); document.body.appendChild(w);
+function signIn(raw){ const linkRaw=raw; const app=document.querySelector('.app'); app.style.display='none'; const w=el('div','login'); document.body.appendChild(w);
   const c=el('div','lcard'); const lg=el('img'); lg.src='logo.jpg'; lg.alt='Aspire 2 Dream'; c.appendChild(lg); c.appendChild(el('h1',null,'Staff learning hub')); c.appendChild(el('p',null,'Sign in with the email address the office has for you and the access code from your email.'));
   const f=document.createElement('form'); const l1=el('label',null,'Email address'); const e=document.createElement('input'); e.type='email'; e.autocomplete='email'; e.required=true; l1.appendChild(e);
   const l2=el('label',null,'Access code'); const k=document.createElement('input'); k.type='text'; k.autocomplete='one-time-code'; k.placeholder='XXXX-XXXX'; k.required=true; k.style.textTransform='uppercase'; l2.appendChild(k);
@@ -193,9 +193,13 @@ function signIn(raw){ const app=document.querySelector('.app'); app.style.displa
   const saved=store.get('ea-signin',null); if(saved&&saved.e){ e.value=saved.e; if(saved.k){ k.value=saved.k; cb.checked=true } }
   const pv=(()=>{ try{ const h=new URLSearchParams(location.hash.slice(1)); const a=h.get('a'); if(!a) return null; h.delete('a'); history.replaceState(null,'',location.pathname+location.search+'#'+h.toString()); const o=JSON.parse(new TextDecoder().decode(b64u(a))); return o&&o.e&&o.k?o:null }catch(_){ return null } })();
   f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; b.disabled=true; b.textContent='Checking…';
+    raw=linkRaw; let nf=false;
+    if(!raw){ /* Employee login from the website: find this person's locked page by their email */ try{ const h=await hubKey(e.value); const r=await fetch('k/'+h+'.txt',{cache:'no-cache'}); if(r.ok) raw=(await r.text()).trim(); }catch(_){} if(!raw) raw=store.get('ea-link',null); if(!raw) nf=true }
+    if(nf){ b.disabled=false; b.textContent='Open my page'; msg.textContent='We could not find a page for that email address yet. Check the spelling, use the link in your email from the office, or ask your supervisor.'; return }
     try{ P=await unlock(raw,e.value,k.value) }catch(err){ P=null }
     b.disabled=false; b.textContent='Open my page';
-    if(!P){ msg.textContent='That email and access code do not match this link. Check the email from the office, or ask your supervisor for a new link.'; return }
+    if(!P){ msg.textContent=linkRaw?'That email and access code do not match this link. Check the email from the office, or ask your supervisor for a new link.':'That email and access code do not match. Check the access code in your email from the office, or ask your supervisor.'; return }
+    try{ store.set('ea-link',raw) }catch(_){}
     if(!pv) store.set('ea-signin',cb.checked?{e:e.value.trim(),k:k.value.trim()}:{e:e.value.trim()}); w.remove(); app.style.display=''; await boot() };
   if(pv){ e.value=pv.e; k.value=pv.k; cb.checked=false; setTimeout(()=>f.requestSubmit(),50) } else if(saved&&saved.k) setTimeout(()=>f.requestSubmit(),50); else (saved&&saved.e?k:e).focus() }
 async function readPayload(){ const h=new URLSearchParams(location.hash.slice(1)); const raw=h.get('p')||new URLSearchParams(location.search).get('p'); if(!raw) return null;
@@ -582,7 +586,9 @@ function course(x){ $('#ttl').textContent='Training'; const K=C[x.c]; const sk='
 
 
 async function boot(){ try{ C=await (await fetch('courses.json',{cache:'no-cache'})).json() }catch(e){ C={} } go('home') }
+async function hubKey(em){ const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('a2d-hub|'+String(em||'').trim().toLowerCase())); return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,'0')).join('') }
 async function start(){ const h=new URLSearchParams(location.hash.slice(1)); const enc=h.get('e'); if(enc){ signIn(enc); return } P=null;
+  if(!h.has('p')&&!new URLSearchParams(location.search).get('p')){ signIn(null); return }
   if(!P){ document.querySelector('.app').innerHTML=''; document.querySelector('.app').style.display='block'; const e=el('div','err'); e.appendChild(el('b',null,'This link is not complete.')); e.appendChild(el('div',null,'Open the full link from your email, or ask your supervisor to send it again.')); document.querySelector('.app').appendChild(e); return }
   await boot() }
 start();
